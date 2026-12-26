@@ -54,6 +54,8 @@ export interface PetaBaliProps {
   index: IndexBatas | null
   /** Kode Region yang aktif sebagai Area, atau null. */
   area: string | null
+  /** true = tata letak ponsel: kanvas interaktif diberi toleransi sentuh lebih longgar. */
+  sempit?: boolean
   /** Saat Panel Daftar tertutup, highlight Area disembunyikan dan Badge Area tampil. */
   panelTerbuka: boolean
   /** Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk Badge Area. */
@@ -72,6 +74,7 @@ export interface PetaBaliProps {
 export function PetaBali({
   index,
   area,
+  sempit = false,
   panelTerbuka,
   jumlahArtikelArea,
   onBukaPanel,
@@ -125,6 +128,9 @@ export function PetaBali({
       maxZoom: 17,
       zoomControl: false,
       attributionControl: true,
+      // Renderer kanvas: `tolerance` memperluas area sentuh di sekitar batas
+      // Region sehingga tap dengan jari tetap mengenai desa/kelurahan kecil.
+      renderer: L.canvas({ padding: 0.5, tolerance: 0 }),
     })
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -143,6 +149,22 @@ export function PetaBali({
       sedangDimuat.clear()
     }
   }, [siap])
+
+  // Toleransi sentuh hanya dilonggarkan di layar sempit:
+  // - `tolerance` renderer kanvas memperluas area klik di sekitar batas Region;
+  // - `clickTolerance` drag membuat jari yang bergeser beberapa piksel saat tap
+  //   tidak dianggap menggeser peta, sehingga tap Region tidak hilang.
+  useEffect(() => {
+    const peta = petaRef.current
+    if (!siap || !peta) return
+    if (peta.options.renderer) peta.options.renderer.options.tolerance = sempit ? 8 : 0
+    const draggable = (
+      peta.dragging as unknown as {
+        _draggable?: { options: { clickTolerance: number } }
+      }
+    )._draggable
+    if (draggable) draggable.options.clickTolerance = sempit ? 8 : 3
+  }, [siap, sempit])
 
   useEffect(() => {
     const peta = petaRef.current

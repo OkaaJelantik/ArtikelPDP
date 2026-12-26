@@ -15,6 +15,11 @@ export interface RegionDipilih {
 export interface PropsPetaAdapter {
   /** Kode Region yang aktif sebagai Area, atau null. */
   area: string | null
+  /**
+   * Tata letak Katalog saat ini: `sempit` = ponsel (peta penuh + bottom sheet),
+   * `lebar` = desktop. Adapter boleh menyesuaikan kontrolnya; default `lebar`.
+   */
+  tampilan?: 'sempit' | 'lebar'
   /** Nama Region aktif untuk tampilan (dari data batas), atau null bila belum diketahui. */
   namaArea: string | null
   /** Apakah Panel Daftar sedang terbuka. Saat false, highlight Area disembunyikan. */

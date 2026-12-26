@@ -86,9 +86,52 @@ Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
 itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
 (`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea, onPilihRegion,
-onHapusArea, onBukaPanel }`; test menginjeksi peta palsu lewat prop ini, sedangkan default-nya
+onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop ini, sedangkan default-nya
 `AreaPeta` (Leaflet). Prop `peta` (ReactNode) tetap didukung sebagai slot statis untuk kompatibilitas
 (tanpa badge/bilah buka panel).
+
+## Tata letak responsif & seam viewport
+
+- Breakpoint memakai `lg` Tailwind (64rem = 1024px): viewport < 64rem disebut **sempit** (ponsel).
+  `Katalog` menerima prop `adapterViewport` (`AdapterViewport`: `sempit()`, `langgan(listener)`)
+  dari `src/lib/adapter-viewport.ts`; default-nya `adapterViewportBrowser()` yang memakai
+  `window.matchMedia('(max-width: 1023.98px)')`. `useSempit(adapter)` berlangganan perubahan
+  (rotasi/ubah ukuran jendela). Test menginjeksi `buatAdapterViewport(...)` dari
+  `src/test/adapter-viewport-palsu.ts`; di jsdom tanpa matchMedia default-nya desktop sehingga
+  test lama tetap menguji tata letak desktop. `adapterViewport` juga diteruskan ke adapter peta
+  sebagai `tampilan: 'sempit' | 'lebar'`.
+- **Sempit**: `PanelNavigasi` menjadi top bar ringkas (48px + safe-area atas) berisi emblem/judul
+  "Katalog Budaya Bali" dan item "Artikel" aktif; akar Katalog memakai kolom `h-dvh` dengan peta
+  di atas (`AreaPeta` tidak lagi `hidden lg:block`) dan Panel Daftar sebagai **bottom sheet**
+  shadcn `Sheet` (`side="bottom"`, `modal={false}`, `showOverlay={false}`), default terbuka.
+  Sheet bukan modal: peta di atasnya tetap terlihat dan bisa di-tap/di-zoom saat sheet terbuka;
+  interaksi di luar sheet tidak menutupnya (tutup lewat tombol `aria-label` "Tutup Panel Daftar"
+  di header Panel Daftar, atau Escape). Tinggi sheet dan ruang yang disisihkan peta sama-sama
+  memakai variabel CSS `--tinggi-sheet-ponsel` (62dvh, maks 560px) sehingga atlas Bali dan atribusi
+  Leaflet tetap di area peta yang terlihat; saat panel tertutup peta menyisihkan ruang untuk bilah
+  bawah (`--tinggi-bilah-buka`).
+- **Sempit, panel tertutup**: Badge Area tetap overlay Leaflet di centroid Region (nantinya ikut
+  filter aktif, termasuk 0) dan bilah bawah "Buka Panel Daftar" (shadcn `Button`, `aria-label`
+  "Buka Panel Daftar") selalu tampil; mengetuk salah satunya membuka sheet dan menampilkan highlight
+  Area lagi. Tanpa Area, menutup sheet tidak menampilkan badge, bilah buka panel tetap ada. Area
+  tetap tersimpan di URL karena buka/tutup panel hanya state lokal.
+- Panel Daftar memakai prop `varian="lembar"` di sheet (lebar penuh, tanpa border kanan, gagang
+  seret dekoratif) dan `FilterKatalog` varian `lembar` menampilkan chip kategori sebagai rel gulir
+  horizontal satu baris; di desktop chip tetap membungkus. `PanelDaftar`/`FilterKatalog` tidak
+  mengubah state & URL Katalog.
+- **Sentuhan**: di sempit, `PetaBali` memakai renderer kanvas Leaflet dengan `tolerance` 8px dan
+  melonggarkan `clickTolerance` drag menjadi 8px agar tap jari yang bergeser sedikit tetap memilih
+  Region (bukan dianggap geser peta); klik/tap dibatalkan saat peta benar-benar digeser. Klik/tap
+  Region lain menggantikan Area, tap Region yang sama atau "Hapus Area" menghapusnya. Tidak ada
+  pin/marker Artikel, kotak bebas, atau perubahan teks atribusi OSM/OCHA.
+- **Z-index**: `AreaPeta` memakai `isolate` sehingga pane/kontrol Leaflet (z-index internal) tidak
+  bisa menimpa sheet (`z-50`); bilah "Buka Panel Daftar" di ponsel `z-[1100]`. Atribusi di ponsel
+  hanya lewat kontrol atribusi Leaflet (© OpenStreetMap + OCHA/BPS CC BY 3.0 IGO); catatan footer
+  peta yang menduplikasi atribusi hanya tampil di desktop. `index.html` memakai
+  `viewport-fit=cover` agar padding `env(safe-area-inset-*)` bekerja.
+- **Desktop** (≥ 64rem): tidak ada sheet; Panel Navigasi tetap panel kiri 84px, Panel Daftar
+  inline di kiri peta, dan perilaku #3–#7 tidak berubah. Saat viewport berubah, `Katalog` berpindah
+  tata letak tanpa kehilangan state Area/filter/panel.
 
 ## Area dan Region
 
@@ -140,11 +183,14 @@ onHapusArea, onBukaPanel }`; test menginjeksi peta palsu lewat prop ini, sedangk
 
 - `src/components/AreaPeta.tsx` — panel peta; memuat `index.json` batas wilayah lalu merender
   `PetaBali` (Leaflet + tile OSM). Overlay Area aktif (Badge nama Region + Button "Hapus Area",
-  shadcn/ui) tampil di atas panel, plus tombol "Buka Panel Daftar" saat Panel Daftar tertutup.
-  Tidak ada pin/marker Artikel dan tidak ada gambar kotak/polygon bebas.
+  shadcn/ui) tampil di atas peta. Di desktop, tombol "Buka Panel Daftar" tampil di kiri atas saat
+  Panel Daftar tertutup; di ponsel buka panel memakai bilah bawah milik `Katalog`. Catatan footer
+  atribusi hanya tampil di desktop (ponsel memakai kontrol atribusi Leaflet). Tidak ada
+  pin/marker Artikel dan tidak ada gambar kotak/polygon bebas.
 - `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
   memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah, serta
-  membuat polygon Region dapat diklik (kursor pointer, `interactive: true`) dan memanggil
+  membuat polygon Region dapat diklik/di-tap (kursor pointer, `interactive: true`, renderer kanvas
+  dengan toleransi sentuh di layar sempit) dan memanggil
   `onPilihRegion`. Highlight Area aktif hanya tampil saat Panel Daftar terbuka dan diterapkan
   ulang saat `area`/status panel berubah, saat Area dipulihkan dari URL (kabupaten Area ikut
   dimuat walau belum masuk viewport), dan saat file kabupaten baru selesai dimuat belakangan.
@@ -165,12 +211,16 @@ onHapusArea, onBukaPanel }`; test menginjeksi peta palsu lewat prop ini, sedangk
 ## Struktur
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
-  `data`, slot `peta`, `adapterPeta`, dan `adapterUrl` lewat props, serta menyimpan state lokal
-  buka/tutup panel. Panel Daftar hanya dirender saat terbuka.
-- `src/components/PanelNavigasi.tsx` — nav kiri: logo "Budaya" + item "Artikel" aktif.
+  `data`, slot `peta`, `adapterPeta`, `adapterUrl`, dan `adapterViewport` lewat props, serta
+  menyimpan state lokal buka/tutup panel. Di sempit merender top bar, peta, bilah "Buka Panel
+  Daftar", dan Sheet non-modal; di desktop merender panel samping. Panel Daftar hanya dirender
+  saat terbuka.
+- `src/components/PanelNavigasi.tsx` — nav kiri desktop (logo "Budaya" + item "Artikel" aktif)
+  atau top bar ringkas ponsel (judul "Katalog Budaya Bali" + item "Artikel" aktif).
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
-  tutup panel.
-- `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui).
+  tutup panel; varian `samping` (desktop) atau `lembar` (isi bottom sheet ponsel).
+- `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui);
+  varian `lembar` membuat chip jadi rel gulir horizontal.
 - `src/components/PesanKosong.tsx` — empty state yang menjelaskan filter/pencarian/Area + aksi
   "Atur Ulang Filter" dan (saat Area aktif) "Hapus Area & Lihat Semua".
 - `src/components/KartuArtikel.tsx` — kartu Artikel = tautan ke budayabali.com (tab baru).
@@ -187,11 +237,17 @@ onHapusArea, onBukaPanel }`; test menginjeksi peta palsu lewat prop ini, sedangk
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
+- `src/lib/adapter-viewport.ts` — seam viewport: `AdapterViewport`, `adapterViewportBrowser`
+  (matchMedia), `useSempit`.
 - `src/components/ui/*` — komponen shadcn/ui (`button`, `card`, `badge`, `input`, `select`,
-  `scroll-area`, `sheet`, `separator`, `toggle-group`, `skeleton`) siap untuk tiket lanjutan.
+  `scroll-area`, `sheet`, `separator`, `toggle-group`, `skeleton`). `sheet.tsx` ditambah prop
+  `showOverlay` agar bottom sheet ponsel bisa non-modal tanpa lapisan penghalang.
 - `src/test/` — setup Vitest + fixture + adapter palsu (`adapter-url-palsu`, `peta-palsu`,
-  `fetch-batas`). `peta-palsu` melaporkan centroid tiap Region dan mensimulasikan highlight,
-  Badge Area, serta tombol "Buka Panel Daftar". Test Katalog merender dengan fixture lewat props.
+  `adapter-viewport-palsu`, `fetch-batas`). `peta-palsu` melaporkan centroid tiap Region dan
+  mensimulasikan highlight, Badge Area, serta tombol "Buka Panel Daftar" (disembunyikan saat
+  `tampilan === 'sempit'` karena bilahnya milik Katalog). Test Katalog merender dengan fixture
+  lewat props; `src/components/KatalogResponsif.test.tsx` menguji layout ponsel, sheet, badge,
+  tap Region, filter/empty state, dan seam viewport.
 
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, segara, map-*).

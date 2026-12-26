@@ -2,11 +2,58 @@ import { BookOpen, Flower2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 
-/** Panel Navigasi kiri (v1): logo/judul + item "Artikel" aktif. */
-export function PanelNavigasi() {
+export interface PanelNavigasiProps {
+  /** true di layar sempit (< breakpoint `lg`): tampil sebagai top bar ringkas. */
+  sempit?: boolean
+}
+
+/** Panel Navigasi: panel kiri di desktop, top bar ringkas di layar sempit (v1). */
+export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
+  if (sempit) {
+    return (
+      <nav
+        aria-label="Panel Navigasi"
+        data-tampilan="sempit"
+        className="shrink-0 bg-sidebar text-sidebar-foreground"
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      >
+        <div className="flex h-12 items-center justify-between gap-3 px-4">
+          <a
+            href="/"
+            aria-label="Beranda ArtikelPDP"
+            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60"
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-terra text-ivory shadow-sm"
+            >
+              <Flower2 className="size-4" strokeWidth={1.75} />
+            </span>
+            <span className="truncate font-serif text-sm font-semibold tracking-wide">
+              Katalog Budaya Bali
+            </span>
+          </a>
+
+          <Button
+            asChild
+            variant="ghost"
+            aria-current="page"
+            className="h-8 shrink-0 gap-1.5 rounded-lg bg-sidebar-accent px-3 text-xs font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          >
+            <a href="/">
+              <BookOpen className="size-4 text-terra" strokeWidth={1.8} aria-hidden="true" />
+              Artikel
+            </a>
+          </Button>
+        </div>
+      </nav>
+    )
+  }
+
   return (
     <nav
       aria-label="Panel Navigasi"
+      data-tampilan="samping"
       className="flex w-[84px] shrink-0 flex-col items-center gap-5 bg-sidebar px-3 py-5 text-sidebar-foreground"
     >
       <a

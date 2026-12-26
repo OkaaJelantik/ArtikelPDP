@@ -16,6 +16,7 @@ import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 export function AreaPeta({
   area,
   namaArea,
+  tampilan = 'lebar',
   panelTerbuka,
   jumlahArtikelArea,
   onPilihRegion,
@@ -23,6 +24,7 @@ export function AreaPeta({
   onBukaPanel,
 }: PropsPetaAdapter) {
   const [index, setIndex] = useState<IndexBatas | null>(null)
+  const sempit = tampilan === 'sempit'
 
   useEffect(() => {
     let aktif = true
@@ -42,18 +44,25 @@ export function AreaPeta({
     <section
       aria-label="Area Peta"
       data-slot="slot-peta"
-      className="relative hidden min-w-0 flex-1 overflow-hidden bg-map-sea lg:block"
+      className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden bg-map-sea"
     >
       <PetaBali
         index={index}
         area={area}
+        sempit={sempit}
         panelTerbuka={panelTerbuka}
         jumlahArtikelArea={jumlahArtikelArea}
         onBukaPanel={onBukaPanel}
         onPilihRegion={onPilihRegion}
       />
 
-      <div className="pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5">
+      <div
+        className={
+          sempit
+            ? 'pointer-events-none absolute top-3 left-3 z-[500] flex flex-col items-start gap-1.5'
+            : 'pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5'
+        }
+      >
         {area || !panelTerbuka ? (
           <div className="pointer-events-auto flex items-center gap-1.5">
             {panelTerbuka ? (
@@ -75,17 +84,19 @@ export function AreaPeta({
               </div>
             ) : (
               <>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  title="Buka Panel Daftar"
-                  onClick={onBukaPanel}
-                  className="shadow-md"
-                >
-                  <PanelLeftOpen aria-hidden="true" />
-                  Buka Panel Daftar
-                </Button>
+                {sempit ? null : (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    title="Buka Panel Daftar"
+                    onClick={onBukaPanel}
+                    className="shadow-md"
+                  >
+                    <PanelLeftOpen aria-hidden="true" />
+                    Buka Panel Daftar
+                  </Button>
+                )}
                 {area ? (
                   <Button
                     type="button"
@@ -93,7 +104,7 @@ export function AreaPeta({
                     size="sm"
                     title="Hapus Area"
                     onClick={onHapusArea}
-                    className="h-7 gap-1 px-2 text-xs shadow-md"
+                    className="h-8 gap-1 px-2.5 text-xs shadow-md"
                   >
                     <X aria-hidden="true" className="size-3.5" />
                     Hapus Area
@@ -114,42 +125,44 @@ export function AreaPeta({
         ) : null}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
-        <div className="pointer-events-auto max-w-[calc(100%-9rem)] rounded-lg border border-basalt/10 bg-white/90 px-3 py-2 text-[11px] leading-snug text-ink-muted shadow-sm backdrop-blur-sm">
-          <p>
-            <span className="font-medium text-ink-secondary">Batas wilayah:</span>{' '}
-            <a
-              href="https://data.humdata.org/dataset/cod-ab-idn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2"
-            >
-              OCHA/BPS — HDX COD-AB Indonesia (Admin 4)
-            </a>
-            ,{' '}
-            <a
-              href="https://creativecommons.org/licenses/by/3.0/igo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2"
-            >
-              CC BY 3.0 IGO
-            </a>
-          </p>
-          <p>
-            Peta: ©{' '}
-            <a
-              href="https://www.openstreetmap.org/copyright"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2"
-            >
-              OpenStreetMap
-            </a>{' '}
-            contributors
-          </p>
+      {sempit ? null : (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
+          <div className="pointer-events-auto max-w-[calc(100%-9rem)] rounded-lg border border-basalt/10 bg-white/90 px-3 py-2 text-[11px] leading-snug text-ink-muted shadow-sm backdrop-blur-sm">
+            <p>
+              <span className="font-medium text-ink-secondary">Batas wilayah:</span>{' '}
+              <a
+                href="https://data.humdata.org/dataset/cod-ab-idn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                OCHA/BPS — HDX COD-AB Indonesia (Admin 4)
+              </a>
+              ,{' '}
+              <a
+                href="https://creativecommons.org/licenses/by/3.0/igo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                CC BY 3.0 IGO
+              </a>
+            </p>
+            <p>
+              Peta: ©{' '}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                OpenStreetMap
+              </a>{' '}
+              contributors
+            </p>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }

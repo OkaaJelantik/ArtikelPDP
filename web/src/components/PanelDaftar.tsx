@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/lib/utils'
 import type { Artikel } from '@/types'
 import { jumlahLokasiUmum, LOKASI_UMUM } from '@/lib/artikel'
 import type { KategoriCount, SortArtikel } from '@/lib/katalog'
@@ -25,6 +26,11 @@ export interface PanelDaftarProps {
   onTutup: () => void
   /** Nama Area aktif untuk tampilan (dari data batas); null bila tidak ada Area. */
   areaNama?: string | null
+  /**
+   * `samping` = panel kiri desktop; `lembar` = isi bottom sheet ponsel
+   * (lebar penuh, tanpa border kanan, dengan gagang seret dekoratif).
+   */
+  varian?: 'samping' | 'lembar'
 }
 
 /** Panel Daftar: judul katalog + daftar kartu Artikel yang bisa digulir. */
@@ -42,16 +48,32 @@ export function PanelDaftar({
   onHapusAreaLihatSemua,
   onTutup,
   areaNama = null,
+  varian = 'samping',
 }: PanelDaftarProps) {
   const jumlahUmum = jumlahLokasiUmum(artikel)
+  const dalamLembar = varian === 'lembar'
 
   return (
     <section
       aria-label="Panel Daftar"
-      className="flex h-full w-full max-w-[520px] shrink-0 flex-col border-r border-border bg-ivory md:w-[440px]"
+      data-varian={varian}
+      className={cn(
+        'flex min-h-0 w-full min-w-0 flex-col bg-ivory',
+        dalamLembar
+          ? 'h-full flex-1 border-0'
+          : 'h-full max-w-[520px] shrink-0 border-r border-border md:w-[440px]',
+      )}
     >
-      <header className="flex items-start justify-between gap-2 px-5 pt-5 pb-4">
-        <div className="flex flex-col gap-1.5">
+      {dalamLembar ? (
+        <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-9 shrink-0 rounded-full bg-basalt/15" />
+      ) : null}
+      <header
+        className={cn(
+          'flex items-start justify-between gap-2 px-5 pb-4',
+          dalamLembar ? 'pt-3' : 'pt-5',
+        )}
+      >
+        <div className="flex min-w-0 flex-col gap-1.5">
           <h1 className="font-serif text-xl leading-tight font-semibold tracking-tight text-basalt">
             Katalog Artikel
           </h1>
@@ -85,6 +107,7 @@ export function PanelDaftar({
         onQChange={onQChange}
         sort={sort}
         onSortChange={onSortChange}
+        varian={varian}
       />
 
       <ScrollArea className="min-h-0 flex-1">

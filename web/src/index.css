@@ -24,6 +24,11 @@
     --map-boundary: #B7AC99;
     --hairline: #00000017;
 
+    /* Tata letak ponsel: tinggi bottom sheet Panel Daftar dan bilah buka panel.
+       Dipakai juga oleh Katalog untuk menyisihkan ruang peta di atas sheet. */
+    --tinggi-sheet-ponsel: min(62dvh, 560px);
+    --tinggi-bilah-buka: calc(5.75rem + env(safe-area-inset-bottom));
+
     /* Pemetaan ke variabel tema shadcn */
     --background: var(--ivory);
     --foreground: var(--basalt);
@@ -130,4 +135,20 @@
         font-synthesis: none;
         text-rendering: optimizeLegibility;
     }
+}
+
+/* Atribusi Leaflet lebih ringkas di layar sempit agar peta tetap lega. */
+@media (max-width: 1023.98px) {
+    .leaflet-container .leaflet-control-attribution {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+}
+
+/* Radix ScrollArea membungkus isi dengan div display:table (min-width:100%).
+   Di bottom sheet sempit pembungkus itu melebar mengikuti min-content kartu
+   sehingga teks kartu terpotong; buat isi mengikuti lebar viewport. */
+[data-slot="scroll-area-viewport"] > div[role="presentation"] {
+    display: block !important;
+    min-width: 0 !important;
 }

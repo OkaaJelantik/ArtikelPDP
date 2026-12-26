@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { LABEL_SORT, SORT_ARTIKEL, type KategoriCount, type SortArtikel } from '@/lib/katalog'
+import { cn } from '@/lib/utils'
 
 export interface FilterKatalogProps {
   kategoriTersedia: readonly KategoriCount[]
@@ -19,6 +20,8 @@ export interface FilterKatalogProps {
   onQChange: (q: string) => void
   sort: SortArtikel
   onSortChange: (sort: SortArtikel) => void
+  /** `lembar` = di dalam bottom sheet ponsel: chip jadi rel gulir horizontal. */
+  varian?: 'samping' | 'lembar'
 }
 
 /** Kontrol filter Katalog: chip kategori multi-pilih (tanpa chip lokasi). */
@@ -30,9 +33,12 @@ export function FilterKatalog({
   onQChange,
   sort,
   onSortChange,
+  varian = 'samping',
 }: FilterKatalogProps) {
+  const dalamLembar = varian === 'lembar'
+
   return (
-    <div className="flex flex-col gap-3 px-5 pb-4">
+    <div className={cn('flex flex-col gap-3 pb-4', dalamLembar ? 'px-4' : 'px-5')}>
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-ink-muted"
@@ -67,7 +73,12 @@ export function FilterKatalog({
           onValueChange={onKategoriChange}
           variant="outline"
           size="sm"
-          className="min-w-0 flex-wrap"
+          className={cn(
+            'min-w-0',
+            dalamLembar
+              ? 'flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+              : 'flex-wrap',
+          )}
         >
           {kategoriTersedia.map((kategori) => (
             <ToggleGroupItem

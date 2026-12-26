@@ -35,6 +35,7 @@ export function buatPetaPalsu(
   return function PetaPalsu({
     area,
     namaArea,
+    tampilan = 'lebar',
     panelTerbuka,
     jumlahArtikelArea,
     onPilihRegion,
@@ -70,9 +71,11 @@ export function buatPetaPalsu(
                 {jumlahArtikelArea} artikel
               </button>
             ) : null}
-            <button type="button" onClick={onBukaPanel}>
-              Buka Panel Daftar
-            </button>
+            {tampilan === 'sempit' ? null : (
+              <button type="button" onClick={onBukaPanel}>
+                Buka Panel Daftar
+              </button>
+            )}
           </>
         )}
         <button type="button" onClick={onHapusArea} disabled={!area}>

@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ChevronUp, List } from 'lucide-react'
 import type { DataWeb } from '@/types'
 import { daftarKategori, filterArtikel, sortArtikel } from '@/lib/katalog'
 import { muatNamaRegion, normalisasiKodeArea } from '@/lib/area'
 import { parseStateUrl, serializeStateUrl, type KatalogState } from '@/lib/state-url'
 import { adapterUrlBrowser, type AdapterUrlState } from '@/lib/adapter-url'
+import { adapterViewportBrowser, useSempit, type AdapterViewport } from '@/lib/adapter-viewport'
 import type { AdapterPeta, RegionDipilih } from '@/lib/adapter-peta'
+import { cn } from '@/lib/utils'
 import { aksiAturUlangFilter, aksiHapusAreaLihatSemua, hitungJumlahBadgeArea } from '@/lib/panel-daftar'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { PanelNavigasi } from '@/components/PanelNavigasi'
 import { PanelDaftar } from '@/components/PanelDaftar'
 import { AreaPeta } from '@/components/AreaPeta'
@@ -17,17 +22,36 @@ export interface KatalogProps {
   peta?: ReactNode
   /**
    * Adapter peta yang menerima state Area + panel (highlight, Badge Area,
-   * jumlah Artikel Area) dan callback `onPilihRegion`/`onHapusArea`/`onBukaPanel`.
+   * jumlah Artikel Area, tata letak) dan callback
+   * `onPilihRegion`/`onHapusArea`/`onBukaPanel`.
    * Default: `AreaPeta` (Leaflet). Test menginjeksi peta palsu lewat prop ini.
    */
   adapterPeta?: AdapterPeta
   /** Adapter URL/history; default memakai window.location + history + popstate. */
   adapterUrl?: AdapterUrlState
+  /**
+   * Adapter viewport untuk seam responsif; default memakai `matchMedia`
+   * (lebar < breakpoint `lg` = layar sempit/ponsel). Test menginjeksi adapter
+   * palsu lewat prop ini.
+   */
+  adapterViewport?: AdapterViewport
 }
 
 /** Kerangka Katalog: Panel Navigasi + Panel Daftar + area peta. */
-export function Katalog({ data, peta, adapterPeta, adapterUrl }: KatalogProps) {
+export function Katalog({
+  data,
+  peta,
+  adapterPeta,
+  adapterUrl,
+  adapterViewport,
+}: KatalogProps) {
   const adapter = useMemo(() => adapterUrl ?? adapterUrlBrowser(), [adapterUrl])
+  const viewport = useMemo(
+    () => adapterViewport ?? adapterViewportBrowser(),
+    [adapterViewport],
+  )
+  const sempit = useSempit(viewport)
+  const tampilan = sempit ? 'sempit' : 'lebar'
   const [state, setState] = useState<KatalogState>(() => parseStateUrl(adapter.baca()))
   const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
   // Buka/tutup Panel Daftar adalah state lokal, bukan bagian URL; default terbuka.
@@ -101,6 +125,7 @@ export function Katalog({ data, peta, adapterPeta, adapterUrl }: KatalogProps) {
     <PetaInteraktif
       area={state.area}
       namaArea={namaArea}
+      tampilan={tampilan}
       panelTerbuka={panelTerbuka}
       jumlahArtikelArea={jumlahArtikelArea}
       onPilihRegion={pilihRegion}
@@ -109,28 +134,116 @@ export function Katalog({ data, peta, adapterPeta, adapterUrl }: KatalogProps) {
     />
   )
 
+  function panelDaftar(varian: 'samping' | 'lembar') {
+    return (
+      <PanelDaftar
+        artikel={artikel}
+        totalArtikel={data.totalArtikel}
+        kategoriTersedia={kategoriTersedia}
+        kategoriTerpilih={state.kategori}
+        onKategoriChange={(kategori) => perbarui({ kategori })}
+        q={state.q}
+        // Mengetik tidak perlu menambah satu entri riwayat per huruf.
+        onQChange={(q) => perbarui({ q }, { replace: true })}
+        sort={state.sort}
+        onSortChange={(sort) => perbarui({ sort })}
+        areaNama={state.area ? (namaArea ?? state.area) : null}
+        onReset={() => perbarui(aksiAturUlangFilter(state))}
+        onHapusAreaLihatSemua={() => perbarui(aksiHapusAreaLihatSemua(state))}
+        onTutup={() => setPanelTerbuka(false)}
+        varian={varian}
+      />
+    )
+  }
+
+  if (sempit) {
+    return (
+      <div
+        data-tampilan="sempit"
+        className="flex h-dvh flex-col overflow-hidden bg-ivory text-basalt"
+      >
+        <PanelNavigasi sempit />
+        <main
+          className={cn(
+            'relative flex min-h-0 min-w-0 flex-1 flex-col',
+            // Sisihkan ruang bottom sheet (atau bilah buka panel) agar peta
+            // tidak tertutup dan atribusi Leaflet tetap terlihat.
+            panelTerbuka
+              ? 'pb-[var(--tinggi-sheet-ponsel)]'
+              : 'pb-[var(--tinggi-bilah-buka)]',
+          )}
+        >
+          {isiPeta}
+
+          {!panelTerbuka ? (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1100] flex p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <Button
+                type="button"
+                variant="secondary"
+                aria-label="Buka Panel Daftar"
+                onClick={() => setPanelTerbuka(true)}
+                className="pointer-events-auto h-auto w-full items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-left whitespace-normal shadow-[0_6px_16px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10 hover:bg-white"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-terra-soft text-terra-dark"
+                  >
+                    <List className="size-4" />
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="font-serif text-sm font-semibold text-basalt">
+                      Buka Panel Daftar
+                    </span>
+                    <span className="truncate text-[11px] text-ink-muted">
+                      {state.area
+                        ? `${jumlahArtikelArea} Artikel di Area`
+                        : 'Filter, cari, dan urutkan Artikel'}
+                    </span>
+                  </span>
+                </span>
+                <ChevronUp aria-hidden="true" className="size-4 shrink-0 text-ink-muted" />
+              </Button>
+            </div>
+          ) : null}
+
+          <Sheet
+            open={panelTerbuka}
+            onOpenChange={(buka) => setPanelTerbuka(buka)}
+            modal={false}
+          >
+            <SheetContent
+              side="bottom"
+              showCloseButton={false}
+              showOverlay={false}
+              // Bottom sheet adalah panel inline non-modal: jangan memindahkan fokus
+              // ke tombol tutup saat sheet terbuka agar peta/fokus pengguna tidak terganggu.
+              onOpenAutoFocus={(event) => event.preventDefault()}
+              // Peta di atas sheet tetap bisa di-tap saat sheet terbuka (non-modal):
+              // jangan tutup sheet saat pengguna berinteraksi dengan peta.
+              onInteractOutside={(event) => event.preventDefault()}
+              className="gap-0 overflow-hidden rounded-t-2xl bg-ivory p-0 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(28,25,23,0.16)] data-[side=bottom]:h-[var(--tinggi-sheet-ponsel)] data-[side=bottom]:max-h-[calc(100dvh-3rem)]"
+            >
+              <SheetTitle className="sr-only">Panel Daftar</SheetTitle>
+              <SheetDescription className="sr-only">
+                Daftar Artikel budaya Bali beserta filter, pencarian, dan urutan.
+              </SheetDescription>
+              {panelTerbuka ? panelDaftar('lembar') : null}
+            </SheetContent>
+          </Sheet>
+        </main>
+      </div>
+    )
+  }
+
   return (
-    <div className="flex h-dvh overflow-hidden bg-ivory text-basalt">
+    <div
+      data-tampilan="lebar"
+      className="flex h-dvh overflow-hidden bg-ivory text-basalt"
+    >
       <PanelNavigasi />
       <main className="flex min-w-0 flex-1">
-        {panelTerbuka ? (
-          <PanelDaftar
-            artikel={artikel}
-            totalArtikel={data.totalArtikel}
-            kategoriTersedia={kategoriTersedia}
-            kategoriTerpilih={state.kategori}
-            onKategoriChange={(kategori) => perbarui({ kategori })}
-            q={state.q}
-            // Mengetik tidak perlu menambah satu entri riwayat per huruf.
-            onQChange={(q) => perbarui({ q }, { replace: true })}
-            sort={state.sort}
-            onSortChange={(sort) => perbarui({ sort })}
-            areaNama={state.area ? (namaArea ?? state.area) : null}
-            onReset={() => perbarui(aksiAturUlangFilter(state))}
-            onHapusAreaLihatSemua={() => perbarui(aksiHapusAreaLihatSemua(state))}
-            onTutup={() => setPanelTerbuka(false)}
-          />
-        ) : null}
+        {panelTerbuka ? panelDaftar('samping') : null}
         {isiPeta}
       </main>
     </div>
