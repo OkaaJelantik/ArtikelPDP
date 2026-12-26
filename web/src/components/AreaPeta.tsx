@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { X } from 'lucide-react'
+import { PanelLeftOpen, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PetaBali } from '@/components/peta/PetaBali'
@@ -9,9 +9,19 @@ import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 /**
  * Area peta Katalog: Leaflet + tile OpenStreetMap, batas desa/kelurahan Bali
  * (HDX COD-AB Admin 4) yang dimuat per kabupaten, tanpa pin/marker Artikel.
- * Saat ada Area aktif, tampilkan label Area (dari data batas) + tombol hapus.
+ * Saat ada Area aktif, tampilkan label Area (dari data batas) + tombol hapus;
+ * saat Panel Daftar tertutup, peta menampilkan Badge Area di centroid Region
+ * dan bilah "Buka Panel Daftar".
  */
-export function AreaPeta({ area, namaArea, onPilihRegion, onHapusArea }: PropsPetaAdapter) {
+export function AreaPeta({
+  area,
+  namaArea,
+  panelTerbuka,
+  jumlahArtikelArea,
+  onPilihRegion,
+  onHapusArea,
+  onBukaPanel,
+}: PropsPetaAdapter) {
   const [index, setIndex] = useState<IndexBatas | null>(null)
 
   useEffect(() => {
@@ -34,25 +44,63 @@ export function AreaPeta({ area, namaArea, onPilihRegion, onHapusArea }: PropsPe
       data-slot="slot-peta"
       className="relative hidden min-w-0 flex-1 overflow-hidden bg-map-sea lg:block"
     >
-      <PetaBali index={index} area={area} onPilihRegion={onPilihRegion} />
+      <PetaBali
+        index={index}
+        area={area}
+        panelTerbuka={panelTerbuka}
+        jumlahArtikelArea={jumlahArtikelArea}
+        onBukaPanel={onBukaPanel}
+        onPilihRegion={onPilihRegion}
+      />
 
       <div className="pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5">
-        {area ? (
-          <div className="pointer-events-auto flex items-center gap-1.5 rounded-md bg-white/90 p-1 pl-2 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm">
-            <Badge className="h-auto rounded-md bg-terra px-2 py-1 text-[11px] font-semibold text-primary-foreground">
-              Area aktif · {namaArea ?? area}
-            </Badge>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              title="Hapus Area"
-              onClick={onHapusArea}
-              className="h-7 gap-1 px-2 text-xs"
-            >
-              <X aria-hidden="true" className="size-3.5" />
-              Hapus Area
-            </Button>
+        {area || !panelTerbuka ? (
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            {panelTerbuka ? (
+              <div className="flex items-center gap-1.5 rounded-md bg-white/90 p-1 pl-2 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm">
+                <Badge className="h-auto rounded-md bg-terra px-2 py-1 text-[11px] font-semibold text-primary-foreground">
+                  Area aktif · {namaArea ?? area}
+                </Badge>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  title="Hapus Area"
+                  onClick={onHapusArea}
+                  className="h-7 gap-1 px-2 text-xs"
+                >
+                  <X aria-hidden="true" className="size-3.5" />
+                  Hapus Area
+                </Button>
+              </div>
+            ) : (
+              <>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  title="Buka Panel Daftar"
+                  onClick={onBukaPanel}
+                  className="shadow-md"
+                >
+                  <PanelLeftOpen aria-hidden="true" />
+                  Buka Panel Daftar
+                </Button>
+                {area ? (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    title="Hapus Area"
+                    onClick={onHapusArea}
+                    className="h-7 gap-1 px-2 text-xs shadow-md"
+                  >
+                    <X aria-hidden="true" className="size-3.5" />
+                    Hapus Area
+                  </Button>
+                ) : null}
+              </>
+            )}
           </div>
         ) : null}
 

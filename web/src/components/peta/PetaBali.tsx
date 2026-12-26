@@ -13,6 +13,7 @@ import {
   type PropertiBatas,
 } from '@/lib/batas-wilayah'
 import { kodeKabupatenDariArea } from '@/lib/area'
+import { centroidRegionDariKoleksi } from '@/lib/centroid'
 import type { RegionDipilih } from '@/lib/adapter-peta'
 
 const GAYA_BATAS: L.PathOptions = {
@@ -41,14 +42,24 @@ function tampilkanSeluruhBali(peta: L.Map | null) {
   peta?.fitBounds(BATAS_BALI, { padding: [12, 12] })
 }
 
-function gayaFitur(kode: string | undefined, area: string | null): L.PathOptions {
-  return kode && area && kode === area ? GAYA_AREA_AKTIF : GAYA_BATAS
+function gayaFitur(
+  kode: string | undefined,
+  area: string | null,
+  panelTerbuka: boolean,
+): L.PathOptions {
+  return kode && area && panelTerbuka && kode === area ? GAYA_AREA_AKTIF : GAYA_BATAS
 }
 
 export interface PetaBaliProps {
   index: IndexBatas | null
   /** Kode Region yang aktif sebagai Area, atau null. */
   area: string | null
+  /** Saat Panel Daftar tertutup, highlight Area disembunyikan dan Badge Area tampil. */
+  panelTerbuka: boolean
+  /** Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk Badge Area. */
+  jumlahArtikelArea: number
+  /** Dipanggil saat Badge Area diklik untuk membuka kembali Panel Daftar. */
+  onBukaPanel?: () => void
   /** Dipanggil saat polygon Region diklik (klik region yang sama ditangani Katalog). */
   onPilihRegion?: (region: RegionDipilih) => void
 }
@@ -58,22 +69,35 @@ export interface PetaBaliProps {
  * kabupaten/kota dan baru di-fetch saat bbox kabupaten itu masuk viewport peta.
  * Tidak ada marker/pin Artikel. Polygon Region dapat diklik untuk menjadi Area.
  */
-export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
+export function PetaBali({
+  index,
+  area,
+  panelTerbuka,
+  jumlahArtikelArea,
+  onBukaPanel,
+  onPilihRegion,
+}: PetaBaliProps) {
   const wadahRef = useRef<HTMLDivElement>(null)
   const petaRef = useRef<L.Map | null>(null)
   const lapisanRef = useRef(new Map<string, L.GeoJSON<PropertiBatas>>())
+  const koleksiRef = useRef(new Map<string, KoleksiBatas>())
   const sedangDimuatRef = useRef(new Set<string>())
   const muatKabupatenRef = useRef<((kab: KabupatenBatas) => Promise<void>) | null>(null)
   const areaRef = useRef(area)
+  const panelRef = useRef(panelTerbuka)
   const pilihRef = useRef(onPilihRegion)
+  const bukaPanelRef = useRef(onBukaPanel)
   const [siap, setSiap] = useState(false)
+  const [versiKoleksi, setVersiKoleksi] = useState(0)
 
   // Sinkronkan nilai terbaru ke ref lewat effect (bukan saat render) agar
   // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
   useEffect(() => {
     areaRef.current = area
+    panelRef.current = panelTerbuka
     pilihRef.current = onPilihRegion
-  }, [area, onPilihRegion])
+    bukaPanelRef.current = onBukaPanel
+  }, [area, panelTerbuka, onPilihRegion, onBukaPanel])
 
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
   // Di jsdom/lingkungan tanpa layout, peta tidak pernah dibuat.
@@ -125,6 +149,7 @@ export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
     if (!siap || !index || !peta) return
     let aktif = true
     const lapisan = lapisanRef.current
+    const koleksiTersimpan = koleksiRef.current
     const sedangDimuat = sedangDimuatRef.current
     const grup = L.layerGroup().addTo(peta)
 
@@ -135,7 +160,8 @@ export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
         const koleksi: KoleksiBatas = await ambilBatasKabupaten(kab.berkas)
         if (!aktif) return
         const lapisanKab = L.geoJSON<PropertiBatas>(koleksi, {
-          style: (fitur) => gayaFitur(fitur?.properties?.kode, areaRef.current),
+          style: (fitur) =>
+            gayaFitur(fitur?.properties?.kode, areaRef.current, panelRef.current),
           interactive: true,
           onEachFeature: (fitur, layer) => {
             layer.on('click', () => {
@@ -147,6 +173,8 @@ export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
         })
         lapisanKab.addTo(grup)
         lapisan.set(kab.kode, lapisanKab)
+        koleksiRef.current.set(kab.kode, koleksi)
+        setVersiKoleksi((versi) => versi + 1)
       } catch {
         // Coba lagi saat peta digeser/di-zoom berikutnya.
       } finally {
@@ -172,9 +200,18 @@ export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
       peta.off('moveend zoomend', muatYangTerlihat)
       grup.remove()
       lapisan.clear()
+      koleksiTersimpan.clear()
       sedangDimuat.clear()
     }
   }, [siap, index])
+
+  // Ukuran peta berubah saat Panel Daftar ditutup/dibuka; beri tahu Leaflet
+  // agar polygon dan posisi Badge Area dihitung ulang untuk lebar baru.
+  useEffect(() => {
+    if (!siap) return
+    const bingkai = requestAnimationFrame(() => petaRef.current?.invalidateSize())
+    return () => cancelAnimationFrame(bingkai)
+  }, [siap, panelTerbuka])
 
   // Area yang dipulihkan dari URL tetap dimuat kabupatennya walau belum terlihat
   // di viewport, sehingga highlight tidak menunggu peta digeser.
@@ -187,10 +224,56 @@ export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
   }, [siap, index, area])
 
   // Highlight Area aktif baik yang dipilih lewat klik maupun dipulihkan dari URL,
-  // termasuk file kabupaten yang baru selesai dimuat belakangan.
+  // termasuk file kabupaten yang baru selesai dimuat belakangan. Saat Panel
+  // Daftar tertutup, polygon kembali ke style biasa.
   useEffect(() => {
     for (const lapisanKab of lapisanRef.current.values()) lapisanKab.resetStyle()
-  }, [area])
+  }, [area, panelTerbuka])
+
+  // Badge Area: overlay Leaflet di centroid Region saat Panel Daftar tertutup.
+  // Centroid dihitung dari geometri file batas kabupaten Area yang sudah dimuat.
+  // Klik membuka kembali Panel Daftar; Area tetap tersimpan di Katalog/URL.
+  useEffect(() => {
+    const peta = petaRef.current
+    if (!siap || !peta || panelTerbuka || !area) return
+    const kodeKabupaten = kodeKabupatenDariArea(area)
+    const koleksi = kodeKabupaten ? koleksiRef.current.get(kodeKabupaten) : undefined
+    if (!koleksi) return
+    const centroidArea = centroidRegionDariKoleksi(koleksi, area)
+    if (!centroidArea) return
+
+    const tombol = document.createElement('button')
+    tombol.type = 'button'
+    tombol.className =
+      'absolute cursor-pointer rounded-full bg-terra px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-md ring-2 ring-white/80 transition hover:bg-terra-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-terra/50'
+    tombol.style.transform = 'translate(-50%, -50%)'
+    tombol.setAttribute('aria-label', `Badge Area: ${jumlahArtikelArea} artikel`)
+    tombol.title = `Buka Panel Daftar — ${jumlahArtikelArea} artikel`
+    tombol.textContent = `${jumlahArtikelArea} artikel`
+
+    const ikon = L.divIcon({
+      className: 'badge-area',
+      html: tombol,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+    })
+    const penanda = L.marker([centroidArea.lat, centroidArea.lng], {
+      icon: ikon,
+      interactive: true,
+      keyboard: false,
+      zIndexOffset: 1000,
+    }).addTo(peta)
+    const buka = (event: Event) => {
+      event.stopPropagation()
+      bukaPanelRef.current?.()
+    }
+    tombol.addEventListener('click', buka)
+
+    return () => {
+      tombol.removeEventListener('click', buka)
+      penanda.remove()
+    }
+  }, [siap, panelTerbuka, area, jumlahArtikelArea, versiKoleksi])
 
   return (
     <div className="absolute inset-0">

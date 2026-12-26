@@ -7,6 +7,8 @@ export interface PesanKosongProps {
   /** Nama Area aktif; null bila tidak ada Area yang menyaring. */
   area?: string | null
   onReset: () => void
+  /** Aksi "Hapus Area & Lihat Semua": menghapus Area dan mereset filter. */
+  onHapusAreaLihatSemua?: () => void
 }
 
 function gabungPenyebab(penyebab: readonly string[]): string {
@@ -15,8 +17,14 @@ function gabungPenyebab(penyebab: readonly string[]): string {
   return `${penyebab.slice(0, -1).join(', ')}, dan ${penyebab.at(-1)}`
 }
 
-/** Empty state Katalog: menjelaskan penyebab hasil kosong dan menawarkan reset filter. */
-export function PesanKosong({ kategori, q, area = null, onReset }: PesanKosongProps) {
+/** Empty state Katalog: menjelaskan penyebab hasil kosong dan menawarkan aksi pemulihan. */
+export function PesanKosong({
+  kategori,
+  q,
+  area = null,
+  onReset,
+  onHapusAreaLihatSemua,
+}: PesanKosongProps) {
   const kataKunci = q.trim()
   const adaFilter = kategori.length > 0 || kataKunci.length > 0
   const adaArea = Boolean(area)
@@ -25,6 +33,8 @@ export function PesanKosong({ kategori, q, area = null, onReset }: PesanKosongPr
   if (kategori.length > 0) penyebab.push(`kategori ${kategori.join(', ')}`)
   if (kataKunci.length > 0) penyebab.push(`pencarian “${kataKunci}”`)
   const adaPenyebab = penyebab.length > 0
+  const tampilkanReset = adaFilter || adaArea
+  const tampilkanHapusArea = adaArea && onHapusAreaLihatSemua
 
   return (
     <div
@@ -47,10 +57,19 @@ export function PesanKosong({ kategori, q, area = null, onReset }: PesanKosongPr
             }`
           : 'Belum ada Artikel untuk ditampilkan.'}
       </p>
-      {adaFilter ? (
-        <Button variant="outline" size="sm" onClick={onReset} className="mt-1 bg-white">
-          Atur Ulang Filter
-        </Button>
+      {tampilkanReset || tampilkanHapusArea ? (
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+          {tampilkanReset ? (
+            <Button variant="outline" size="sm" onClick={onReset} className="bg-white">
+              Atur Ulang Filter
+            </Button>
+          ) : null}
+          {tampilkanHapusArea ? (
+            <Button variant="outline" size="sm" onClick={onHapusAreaLihatSemua} className="bg-white">
+              Hapus Area &amp; Lihat Semua
+            </Button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   )

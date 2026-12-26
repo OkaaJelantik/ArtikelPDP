@@ -9,14 +9,25 @@ export interface RegionDipilih {
 /**
  * Kontrak adapter peta Katalog. Produksi memakai `AreaPeta` (Leaflet); test
  * menginjeksi adapter palsu untuk mensimulasikan klik Region tanpa Leaflet.
+ * Adapter juga menggambar Badge Area di centroid Region (saat panel tertutup)
+ * dan bilah "Buka Panel Daftar", lalu memanggil `onBukaPanel` saat diklik.
  */
 export interface PropsPetaAdapter {
   /** Kode Region yang aktif sebagai Area, atau null. */
   area: string | null
   /** Nama Region aktif untuk tampilan (dari data batas), atau null bila belum diketahui. */
   namaArea: string | null
+  /** Apakah Panel Daftar sedang terbuka. Saat false, highlight Area disembunyikan. */
+  panelTerbuka: boolean
+  /**
+   * Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk teks Badge Area.
+   * Tanpa Area nilainya 0 dan badge tidak ditampilkan.
+   */
+  jumlahArtikelArea: number
   onPilihRegion: (region: RegionDipilih) => void
   onHapusArea: () => void
+  /** Dipanggil saat Badge Area atau bilah "Buka Panel Daftar" diklik. */
+  onBukaPanel: () => void
 }
 
 export type AdapterPeta = ComponentType<PropsPetaAdapter>

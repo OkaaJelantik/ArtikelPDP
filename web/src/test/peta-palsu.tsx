@@ -1,18 +1,49 @@
-import type { AdapterPeta, PropsPetaAdapter } from '@/lib/adapter-peta'
+import type { AdapterPeta, PropsPetaAdapter, RegionDipilih } from '@/lib/adapter-peta'
+import type { TitikLokasi } from '@/types'
 
-export const REGION_PALSU = {
-  bedulu: { kode: '51.04.02.2007', nama: 'Bedulu' },
-  mas: { kode: '51.04.05.2002', nama: 'Mas' },
-} as const
+export interface RegionPalsu extends RegionDipilih {
+  /**
+   * Posisi centroid yang dilaporkan adapter palsu untuk Region ini. Peta asli
+   * menghitungnya dari geometri batas; di sini nilainya tetap agar test bisa
+   * memastikan Badge Area ditempatkan di centroid yang dilaporkan adapter.
+   */
+  centroid: TitikLokasi
+}
+
+export const REGION_PALSU: { bedulu: RegionPalsu; mas: RegionPalsu } = {
+  bedulu: {
+    kode: '51.04.02.2007',
+    nama: 'Bedulu',
+    centroid: { lat: -8.52015, lng: 115.29015 },
+  },
+  mas: {
+    kode: '51.04.05.2002',
+    nama: 'Mas',
+    centroid: { lat: -8.5001, lng: 115.2601 },
+  },
+}
 
 /**
  * Adapter peta palsu untuk Seam 2: tombol Region mensimulasikan klik polygon
- * di peta (menandai Region aktif) dan tombol "Hapus Area" mensimulasikan clear.
+ * di peta (menandai Region aktif saat Panel Daftar terbuka), tombol "Hapus
+ * Area" mensimulasikan clear, Badge Area dilaporkan di centroid Region saat
+ * panel tertutup, dan "Buka Panel Daftar" mensimulasikan bilah buka panel.
  */
 export function buatPetaPalsu(
-  region: readonly { kode: string; nama: string }[] = [REGION_PALSU.bedulu, REGION_PALSU.mas],
+  region: readonly RegionPalsu[] = [REGION_PALSU.bedulu, REGION_PALSU.mas],
 ): AdapterPeta {
-  return function PetaPalsu({ area, namaArea, onPilihRegion, onHapusArea }: PropsPetaAdapter) {
+  return function PetaPalsu({
+    area,
+    namaArea,
+    panelTerbuka,
+    jumlahArtikelArea,
+    onPilihRegion,
+    onHapusArea,
+    onBukaPanel,
+  }: PropsPetaAdapter) {
+    const areaAktif = region.find((r) => r.kode === area) ?? null
+    const tampilkanHighlight = panelTerbuka && areaAktif !== null
+
     return (
       <section aria-label="Peta">
         {region.map((r) => (
@@ -20,13 +51,30 @@ export function buatPetaPalsu(
             key={r.kode}
             type="button"
             aria-label={`Region ${r.nama}`}
-            aria-pressed={area === r.kode}
+            aria-pressed={tampilkanHighlight && area === r.kode}
             onClick={() => onPilihRegion(r)}
           >
             {r.nama}
           </button>
         ))}
-        <p>{area ? `Area aktif · ${namaArea ?? area}` : 'Tanpa Area'}</p>
+        <p>{tampilkanHighlight ? `Area aktif · ${namaArea ?? area}` : 'Tanpa Area'}</p>
+        {panelTerbuka ? null : (
+          <>
+            {areaAktif ? (
+              <button
+                type="button"
+                aria-label={`Badge Area: ${jumlahArtikelArea} artikel`}
+                data-centroid={`${areaAktif.centroid.lat},${areaAktif.centroid.lng}`}
+                onClick={onBukaPanel}
+              >
+                {jumlahArtikelArea} artikel
+              </button>
+            ) : null}
+            <button type="button" onClick={onBukaPanel}>
+              Buka Panel Daftar
+            </button>
+          </>
+        )}
         <button type="button" onClick={onHapusArea} disabled={!area}>
           Hapus Area
         </button>

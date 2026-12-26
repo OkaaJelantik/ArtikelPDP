@@ -79,12 +79,16 @@ dianggap Area aktif: daftar kosong dengan empty state, nama Region jatuh ke kode
 dihapus — tidak pernah membuat aplikasi gagal. Parameter URL lain dipertahankan apa adanya setelah
 keempat parameter kanonik.
 
+Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal `Katalog`
+(default terbuka) sehingga refresh selalu mengembalikan panel terbuka, sedangkan `area` tetap di URL.
+
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
 itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
-(`AdapterPeta`) dengan props `{ area, namaArea, onPilihRegion, onHapusArea }`; test menginjeksi peta
-palsu lewat prop ini, sedangkan default-nya `AreaPeta` (Leaflet). Prop `peta` (ReactNode) tetap
-didukung sebagai slot statis untuk kompatibilitas.
+(`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea, onPilihRegion,
+onHapusArea, onBukaPanel }`; test menginjeksi peta palsu lewat prop ini, sedangkan default-nya
+`AreaPeta` (Leaflet). Prop `peta` (ReactNode) tetap didukung sebagai slot statis untuk kompatibilitas
+(tanpa badge/bilah buka panel).
 
 ## Area dan Region
 
@@ -94,8 +98,10 @@ didukung sebagai slot statis untuk kompatibilitas.
   sama atau tombol "Hapus Area" menghapus Area (parameter `area` hilang dari URL).
 - Area digabung dengan filter kategori, pencarian, dan sort (#4). Artikel tanpa `region` (termasuk
   "Bali (Umum)", `null`, atau luar Bali) hanya muncul saat tidak ada Area aktif. Saat Area aktif
-  dan hasil kosong, empty state menjelaskan Area sebagai penyebab dan kontrol Area tetap tampil;
-  aksi reset+hapus Area di empty state menyusul di #7.
+  dan hasil kosong, empty state menjelaskan Area sebagai penyebab dan kontrol Area tetap tampil.
+- Area tetap tersimpan saat Panel Daftar dibuka-tutup, berganti lewat klik Region lain, atau
+  dihapus lewat tombol hapus / aksi empty state; `?area` tidak ikut berubah hanya karena panel
+  ditutup atau dibuka.
 - Nama Region untuk tampilan di-resolve dari data batas, bukan dari daftar Artikel: 4 digit awal
   kode desa menentukan file kabupaten (`51.04.02.2007` → `5104.geojson`), lalu nama diambil dari
   fitur `kode` tersebut. Resolusi ini berjalan di `Katalog` terpisah dari kesiapan Leaflet,
@@ -105,18 +111,45 @@ didukung sebagai slot statis untuk kompatibilitas.
   nama Region di koleksi batas, dan loader nama Region; `filterArtikel` di `src/lib/katalog.ts`
   menerima `area`.
 
+## Panel Daftar, Badge Area, dan empty state
+
+- Tombol close `×` di header Panel Daftar (shadcn `Button`, `aria-label` "Tutup Panel Daftar")
+  menutup panel. Saat Area aktif, polygon Area kehilangan highlight terakota (kembali ke style
+  batas biasa) dan **Badge Area** muncul di centroid Region dengan teks "N artikel". Tanpa Area,
+  panel tetap tersembunyi tetapi tidak ada badge. Panel tertutup tidak mengubah `?area`.
+- `N` adalah jumlah Artikel yang lolos filter aktif (Area + kategori + pencarian; sort tidak
+  memengaruhi), termasuk 0 → "0 artikel". Badge ikut berubah bila filter/Area berubah lewat URL
+  (back/forward) saat panel tertutup.
+- Badge Area adalah overlay Leaflet (`L.marker` + `L.divIcon` berisi tombol) di centroid geometri
+  Region, sehingga tetap menempel saat peta digeser/di-zoom dan dapat diklik
+  (`aria-label` "Badge Area: N artikel"). Klik badge atau tombol "Buka Panel Daftar" di peta
+  membuka kembali Panel Daftar dan menampilkan highlight Area. Default produksi tetap `AreaPeta`.
+- Centroid dihitung dari geometri batas wilayah (centroid luas poligon/multipolygon, lubang
+  dikurangkan), bukan tengah bbox, lewat `src/lib/centroid.ts`.
+- Empty state saat Area aktif + filter menghasilkan 0 Artikel menampilkan dua aksi:
+  - **Atur Ulang Filter** — reset kategori, pencarian, dan sort ke default; Area tetap.
+  - **Hapus Area & Lihat Semua** — menghapus Area **dan** mereset kategori/pencarian/sort agar
+    seluruh Artikel kembali terlihat (dipilih karena label "Lihat Semua").
+  Saat hanya filter (tanpa Area) yang membuat kosong, hanya "Atur Ulang Filter" yang tampil.
+- Logika murni terkait ada di `src/lib/centroid.ts` (`centroidGeometri`,
+  `centroidRegionDariKoleksi`) dan `src/lib/panel-daftar.ts` (`aksiAturUlangFilter`,
+  `aksiHapusAreaLihatSemua`, `hitungJumlahBadgeArea`); perilaku utamanya diuji lewat render
+  `Katalog` dengan adapter peta palsu (`src/components/KatalogPanel.test.tsx`).
+
 ## Peta & batas wilayah
 
 - `src/components/AreaPeta.tsx` — panel peta; memuat `index.json` batas wilayah lalu merender
   `PetaBali` (Leaflet + tile OSM). Overlay Area aktif (Badge nama Region + Button "Hapus Area",
-  shadcn/ui) tampil di atas panel. Tidak ada pin/marker Artikel dan tidak ada gambar kotak/polygon
-  bebas.
+  shadcn/ui) tampil di atas panel, plus tombol "Buka Panel Daftar" saat Panel Daftar tertutup.
+  Tidak ada pin/marker Artikel dan tidak ada gambar kotak/polygon bebas.
 - `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
   memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah, serta
   membuat polygon Region dapat diklik (kursor pointer, `interactive: true`) dan memanggil
-  `onPilihRegion`. Highlight Area aktif diterapkan ulang saat `area` berubah, saat Area dipulihkan
-  dari URL (kabupaten Area ikut dimuat walau belum masuk viewport), dan saat file kabupaten baru
-  selesai dimuat belakangan.
+  `onPilihRegion`. Highlight Area aktif hanya tampil saat Panel Daftar terbuka dan diterapkan
+  ulang saat `area`/status panel berubah, saat Area dipulihkan dari URL (kabupaten Area ikut
+  dimuat walau belum masuk viewport), dan saat file kabupaten baru selesai dimuat belakangan.
+  Saat panel tertutup, PetaBali menampilkan Badge Area di centroid Region (overlay Leaflet) dan
+  memanggil `onBukaPanel` saat diklik.
 - `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox.
 - `public/batas-wilayah/` — data statis turunan HDX COD-AB Admin 4 (OCHA/BPS, CC BY 3.0 IGO):
   `index.json` + 9 file `<kodeKab>.geojson` (716 desa/kelurahan, disederhanakan 10% dengan
@@ -132,11 +165,14 @@ didukung sebagai slot statis untuk kompatibilitas.
 ## Struktur
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
-  `data`, slot `peta`, dan `adapterUrl` lewat props, sehingga test dan tiket lanjutan bisa menginjeksinya.
+  `data`, slot `peta`, `adapterPeta`, dan `adapterUrl` lewat props, serta menyimpan state lokal
+  buka/tutup panel. Panel Daftar hanya dirender saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri: logo "Budaya" + item "Artikel" aktif.
-- `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state.
+- `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
+  tutup panel.
 - `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui).
-- `src/components/PesanKosong.tsx` — empty state yang menjelaskan filter/pencarian + reset.
+- `src/components/PesanKosong.tsx` — empty state yang menjelaskan filter/pencarian/Area + aksi
+  "Atur Ulang Filter" dan (saat Area aktif) "Hapus Area & Lihat Semua".
 - `src/components/KartuArtikel.tsx` — kartu Artikel = tautan ke budayabali.com (tab baru).
 - `src/components/AreaPeta.tsx` — area peta (lihat "Peta & batas wilayah").
 - `src/lib/artikel.ts` — logika murni: format tanggal `id-ID`, lokasi tampil, urutan terbaru,
@@ -145,13 +181,17 @@ didukung sebagai slot statis untuk kompatibilitas.
 - `src/lib/area.ts` — logika murni Area: validasi kode Kemendagri, kode kabupaten dari 4 digit
   awal, resolve nama Region dari data batas (`muatNamaRegion`).
 - `src/lib/adapter-peta.ts` — kontrak adapter peta (`AdapterPeta`, `PropsPetaAdapter`,
-  `RegionDipilih`).
+  `RegionDipilih`). `PropsPetaAdapter` memuat `panelTerbuka`, `jumlahArtikelArea`, dan
+  `onBukaPanel` di samping `area`, `namaArea`, `onPilihRegion`, `onHapusArea`.
+- `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
+- `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
 - `src/components/ui/*` — komponen shadcn/ui (`button`, `card`, `badge`, `input`, `select`,
   `scroll-area`, `sheet`, `separator`, `toggle-group`, `skeleton`) siap untuk tiket lanjutan.
 - `src/test/` — setup Vitest + fixture + adapter palsu (`adapter-url-palsu`, `peta-palsu`,
-  `fetch-batas`). Test Katalog merender dengan fixture lewat props.
+  `fetch-batas`). `peta-palsu` melaporkan centroid tiap Region dan mensimulasikan highlight,
+  Badge Area, serta tombol "Buka Panel Daftar". Test Katalog merender dengan fixture lewat props.
 
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, segara, map-*).
