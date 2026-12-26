@@ -31,8 +31,8 @@ Build tidak memanggil jaringan: font `Inter` dan `Source Serif 4` dibundel dari
 {
   "dibuat": "2026-12-26T13:27:00.000Z",
   "totalArtikel": 1080,
-  "denganTitikLokasi": 0,
-  "tanpaTitikLokasi": 1080,
+  "denganTitikLokasi": 525,
+  "tanpaTitikLokasi": 555,
   "artikel": [
     {
       "id": 1071,
@@ -43,15 +43,15 @@ Build tidak memanggil jaringan: font `Inter` dan `Source Serif 4` dibundel dari
       "tanggal": "2026-12-08",
       "lokasi": null,
       "url": "https://budayabali.com/id/…",
-      "titikLokasi": null,
-      "region": null
+      "titikLokasi": { "lat": -8.5291115, "lng": 115.2970269 },
+      "region": { "kode": "51.04.02.2007", "nama": "Bedulu" }
     }
   ]
 }
 ```
 
 - Field Artikel mengikuti nama kolom DB; `titikLokasi` dan `region` adalah field turunan
-  (camelCase) yang masih `null` sampai tiket geocoding/peta mengisinya.
+  (camelCase) yang diisi dari cache geocoding + titik-dalam-poligon saat ekspor.
 - `titikLokasi`: `{ lat, lng }`; `region`: `{ kode, nama }` (kode Kemendagri).
 - Hanya Artikel `status = 'publish'` yang diekspor, urut tanggal terbaru lalu `id` terbesar.
 - `denganTitikLokasi`/`tanpaTitikLokasi` dihitung dari field `titikLokasi`.
@@ -76,6 +76,23 @@ URL lain (mis. `area` untuk tiket #6) dipertahankan apa adanya.
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
 itu dipakai `window.location.search` + `history` + `popstate`.
+## Peta & batas wilayah
+
+- `src/components/AreaPeta.tsx` — panel peta; memuat `index.json` batas wilayah lalu merender
+  `PetaBali` (Leaflet + tile OSM). Tidak ada pin/marker Artikel.
+- `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
+  dan memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah.
+- `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox.
+- `public/batas-wilayah/` — data statis turunan HDX COD-AB Admin 4 (OCHA/BPS, CC BY 3.0 IGO):
+  `index.json` + 9 file `<kodeKab>.geojson` (716 desa/kelurahan, disederhanakan 10% dengan
+  mapshaper `keep-shapes`, 44–219 KB per file). Tiap fitur berproperti
+  `{ kode, nama, kabupaten, kecamatan, kodeSumber }`; `kode` = kode Kemendagri resmi bertitik
+  (hasil pencocokan nama+kecamatan+kabupaten dengan daftar kode Kemendagri 2025; `kodeSumber` =
+  `adm4_srcid` HDX tanpa `ID`). Dimuat per kabupaten saat bbox kabupaten masuk viewport.
+- Atribusi tampil di kontrol atribusi Leaflet (© OpenStreetMap contributors + OCHA/BPS
+  CC BY 3.0 IGO) dan catatan footer panel peta.
+- `src/data/artikel.json` diisi `titikLokasi`/`region` oleh `node src/cli.mjs export-web`
+  memakai `data/geocoding/lokasi.json` + `public/batas-wilayah/`. Ekspor tidak memanggil jaringan.
 
 ## Struktur
 
@@ -86,7 +103,7 @@ itu dipakai `window.location.search` + `history` + `popstate`.
 - `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui).
 - `src/components/PesanKosong.tsx` — empty state yang menjelaskan filter/pencarian + reset.
 - `src/components/KartuArtikel.tsx` — kartu Artikel = tautan ke budayabali.com (tab baru).
-- `src/components/AreaPeta.tsx` — placeholder area peta (diganti tiket peta/Area).
+- `src/components/AreaPeta.tsx` — area peta (lihat "Peta & batas wilayah").
 - `src/lib/artikel.ts` — logika murni: format tanggal `id-ID`, lokasi tampil, urutan terbaru,
   nada warna kategori.
 - `src/lib/katalog.ts` — logika murni: daftar kategori, filter kategori+pencarian, sort.

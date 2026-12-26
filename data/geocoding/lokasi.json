@@ -1,0 +1,5742 @@
+{
+  "lokasi": {
+    "Aan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5039985,
+        "lng": 115.3808379
+      },
+      "kandidat": [
+        {
+          "nama": "Aan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5039985,
+          "lng": 115.3808379,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447497",
+          "display": "Aan, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Ababi, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4075272,
+        "lng": 115.5880757
+      },
+      "kandidat": [
+        {
+          "nama": "Ababi",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4075272,
+          "lng": 115.5880757,
+          "kecamatan": "Abang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447574",
+          "display": "Ababi, Abang, Karangasem, Bali, 80852, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Abiansemal, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5371385,
+        "lng": 115.2149261
+      },
+      "kandidat": [
+        {
+          "nama": "Abiansemal",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5371385,
+          "lng": 115.2149261,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447966",
+          "display": "Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Akah, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5143166,
+        "lng": 115.400095
+      },
+      "kandidat": [
+        {
+          "nama": "Akah",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5143166,
+          "lng": 115.400095,
+          "kecamatan": "Klungkung",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447496",
+          "display": "Akah, Klungkung, Kabupaten Klungkung, Bali, 80716, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Ambengan, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1845405,
+        "lng": 115.1203658
+      },
+      "kandidat": [
+        {
+          "nama": "Ambengan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1845405,
+          "lng": 115.1203658,
+          "kecamatan": "Sukasada",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447842",
+          "display": "Ambengan, Sukasada, Buleleng, Bali, 81161, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Angantaka, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.582806,
+        "lng": 115.243833
+      },
+      "kandidat": [
+        {
+          "nama": "Angantaka",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.582806,
+          "lng": 115.243833,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447964",
+          "display": "Angantaka, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Angantelu, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Angseri, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3450334,
+        "lng": 115.1539825
+      },
+      "kandidat": [
+        {
+          "nama": "Angseri",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3450334,
+          "lng": 115.1539825,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447436",
+          "display": "Angseri, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Antap, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.523092,
+        "lng": 115.0047344
+      },
+      "kandidat": [
+        {
+          "nama": "Antap",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.523092,
+          "lng": 115.0047344,
+          "kecamatan": "Selemadeg",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447435",
+          "display": "Antap, Selemadeg, Tabanan, Bali, 82164, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Apuan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.373601,
+        "lng": 115.1706286
+      },
+      "kandidat": [
+        {
+          "nama": "Apuan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.373601,
+          "lng": 115.1706286,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447432",
+          "display": "Apuan, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Asak, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Babahan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.391556,
+        "lng": 115.1527945
+      },
+      "kandidat": [
+        {
+          "nama": "Babahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.391556,
+          "lng": 115.1527945,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447431",
+          "display": "Babahan, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Badung": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Baha, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.522547,
+        "lng": 115.1868245
+      },
+      "kandidat": [
+        {
+          "nama": "Baha",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.522547,
+          "lng": 115.1868245,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447962",
+          "display": "Baha, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bakas, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5241554,
+        "lng": 115.3656642
+      },
+      "kandidat": [
+        {
+          "nama": "Bakas",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5241554,
+          "lng": 115.3656642,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447495",
+          "display": "Bakas, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Balangan, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Bali (Umum)": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "umum",
+      "sumber": "atribut"
+    },
+    "Balingkang, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Baluk Rening, Jembrana": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Bangli": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Banjar, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2119276,
+        "lng": 114.9653562
+      },
+      "kandidat": [
+        {
+          "nama": "Banjar",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2119276,
+          "lng": 114.9653562,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447838",
+          "display": "Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Banjarangkan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5546313,
+        "lng": 115.3715284
+      },
+      "kandidat": [
+        {
+          "nama": "Banjarangkan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5546313,
+          "lng": 115.3715284,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447494",
+          "display": "Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Banyuasri, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1177026,
+        "lng": 115.0788883
+      },
+      "kandidat": [
+        {
+          "nama": "Banyuasri",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1177026,
+          "lng": 115.0788883,
+          "kecamatan": "Buleleng",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447832",
+          "display": "Banyuasri, Buleleng, Bali, 81116, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Banyuning, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1103352,
+        "lng": 115.1016473
+      },
+      "kandidat": [
+        {
+          "nama": "Banyuning",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1103352,
+          "lng": 115.1016473,
+          "kecamatan": "Buleleng",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447830",
+          "display": "Banyuning, Buleleng, Bali, 81119, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Banyupoh, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.18799,
+        "lng": 114.6795631
+      },
+      "kandidat": [
+        {
+          "nama": "Banyupoh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.18799,
+          "lng": 114.6795631,
+          "kecamatan": "Gerokgak",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447829",
+          "display": "Banyupoh, Gerokgak, Buleleng, Bali, 81155, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Basangambu, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Batuagung, Jembrana": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Batuan Kaler, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5714665,
+        "lng": 115.2763316
+      },
+      "kandidat": [
+        {
+          "nama": "Batuan Kaler",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5714665,
+          "lng": 115.2763316,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447692",
+          "display": "Batuan Kaler, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Batuan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.585558,
+        "lng": 115.2763519
+      },
+      "kandidat": [
+        {
+          "nama": "Batuan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.585558,
+          "lng": 115.2763519,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447693",
+          "display": "Batuan, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Batubulan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.62104,
+        "lng": 115.2583766
+      },
+      "kandidat": [
+        {
+          "nama": "Batubulan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.62104,
+          "lng": 115.2583766,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447691",
+          "display": "Batubulan, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Batukaru, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Batur Tengah, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2718844,
+        "lng": 115.3607813
+      },
+      "kandidat": [
+        {
+          "nama": "Batur Tengah",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2718844,
+          "lng": 115.3607813,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447904",
+          "display": "Batur Tengah, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Batur, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Baturiti, Tabanan": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [
+        {
+          "nama": "Baturiti",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5305603,
+          "lng": 115.0816418,
+          "kecamatan": "Kerambitan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447420",
+          "display": "Baturiti, Kerambitan, Tabanan, Bali, 82161, Indonesia"
+        },
+        {
+          "nama": "Baturiti",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3327775,
+          "lng": 115.1888416,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447419",
+          "display": "Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "beberapa-desa",
+      "sumber": "nominatim"
+    },
+    "Batuyang, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Bayan, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Bayung Gede, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2957418,
+        "lng": 115.3378406
+      },
+      "kandidat": [
+        {
+          "nama": "Bayung Gede",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2957418,
+          "lng": 115.3378406,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447901",
+          "display": "Bayung Gede, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bebalang, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4777356,
+        "lng": 115.3525617
+      },
+      "kandidat": [
+        {
+          "nama": "Bebalang",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4777356,
+          "lng": 115.3525617,
+          "kecamatan": "Bangli",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447900",
+          "display": "Bebalang, Bangli, Bali, 80614, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bebandem, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4290044,
+        "lng": 115.5566353
+      },
+      "kandidat": [
+        {
+          "nama": "Bebandem",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4290044,
+          "lng": 115.5566353,
+          "kecamatan": "Bebandem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447567",
+          "display": "Bebandem, Karangasem, Bali, 80861, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bedha, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Bedugul, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.284796,
+        "lng": 115.1712763
+      },
+      "kandidat": [
+        {
+          "nama": "Bedugul",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.284796,
+          "lng": 115.1712763,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "node/13267721283",
+          "display": "Bedugul, Batunya, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Bedulu, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5291115,
+        "lng": 115.2970269
+      },
+      "kandidat": [
+        {
+          "nama": "Bedulu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5291115,
+          "lng": 115.2970269,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447689",
+          "display": "Bedulu, Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Belega, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5660395,
+        "lng": 115.3103527
+      },
+      "kandidat": [
+        {
+          "nama": "Belega",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5660395,
+          "lng": 115.3103527,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447688",
+          "display": "Belega, Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Belimbing, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4081625,
+        "lng": 115.0277396
+      },
+      "kandidat": [
+        {
+          "nama": "Belimbing",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4081625,
+          "lng": 115.0277396,
+          "kecamatan": "Pupuan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447416",
+          "display": "Belimbing, Pupuan, Tabanan, Bali, 82163, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Belok Sidan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3068815,
+        "lng": 115.2407124
+      },
+      "kandidat": [
+        {
+          "nama": "Belok/Sidan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3068815,
+          "lng": 115.2407124,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447961",
+          "display": "Belok/Sidan, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bengkala, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1039172,
+        "lng": 115.1718011
+      },
+      "kandidat": [
+        {
+          "nama": "Bengkala",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1039172,
+          "lng": 115.1718011,
+          "kecamatan": "Kubutambahan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447826",
+          "display": "Bengkala, Kubutambahan, Buleleng, Bali, 81172, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Benoa, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.8033275,
+        "lng": 115.209695
+      },
+      "kandidat": [
+        {
+          "nama": "Benoa",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.8033275,
+          "lng": 115.209695,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/7760985",
+          "display": "Benoa, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Beraban, Tabanan": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [
+        {
+          "nama": "Beraban",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.614716,
+          "lng": 115.0996086,
+          "kecamatan": "Kediri",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447411",
+          "display": "Beraban, Kediri, Tabanan, Bali, 82121, Indonesia"
+        },
+        {
+          "nama": "Beraban",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5518987,
+          "lng": 115.0366478,
+          "kecamatan": "Selemadeg Timur",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447412",
+          "display": "Beraban, Selemadeg Timur, Tabanan, Bali, 82160, Indonesia"
+        }
+      ],
+      "alasan": "beberapa-desa",
+      "sumber": "nominatim"
+    },
+    "Besakih, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3575455,
+        "lng": 115.4644903
+      },
+      "kandidat": [
+        {
+          "nama": "Besakih",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3575455,
+          "lng": 115.4644903,
+          "kecamatan": "Rendang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447566",
+          "display": "Besakih, Rendang, Karangasem, Bali, 80863, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bindu, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5487455,
+        "lng": 115.2311577
+      },
+      "kandidat": [
+        {
+          "nama": "Bindu",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.5487455,
+          "lng": 115.2311577,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "node/9647864004",
+          "display": "Bindu, Mekar Bhuwana, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Blahbatuh, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5635325,
+        "lng": 115.2999093
+      },
+      "kandidat": [
+        {
+          "nama": "Blahbatuh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5635325,
+          "lng": 115.2999093,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447685",
+          "display": "Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Blahkiuh, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.507662,
+        "lng": 115.2096238
+      },
+      "kandidat": [
+        {
+          "nama": "Blahkiuh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.507662,
+          "lng": 115.2096238,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447960",
+          "display": "Blahkiuh, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bongan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.565291,
+        "lng": 115.1109652
+      },
+      "kandidat": [
+        {
+          "nama": "Bongan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.565291,
+          "lng": 115.1109652,
+          "kecamatan": "Tabanan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447407",
+          "display": "Bongan, Tabanan, Bali, 82112, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bongkasa, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5095378,
+        "lng": 115.2317831
+      },
+      "kandidat": [
+        {
+          "nama": "Bongkasa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5095378,
+          "lng": 115.2317831,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447959",
+          "display": "Bongkasa, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bresela, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4276507,
+        "lng": 115.2699043
+      },
+      "kandidat": [
+        {
+          "nama": "Bresela",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4276507,
+          "lng": 115.2699043,
+          "kecamatan": "Payangan",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447683",
+          "display": "Bresela, Payangan, Gianyar, Bali, 80572, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Buahan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3959179,
+        "lng": 115.2340947
+      },
+      "kandidat": [
+        {
+          "nama": "Buahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3959179,
+          "lng": 115.2340947,
+          "kecamatan": "Payangan",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447682",
+          "display": "Buahan, Payangan, Gianyar, Bali, 80572, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Buahan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.497782,
+        "lng": 115.1467508
+      },
+      "kandidat": [
+        {
+          "nama": "Buahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.497782,
+          "lng": 115.1467508,
+          "kecamatan": "Tabanan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447406",
+          "display": "Buahan, Tabanan, Bali, 82115, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bualu, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Budakeling, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.426772,
+        "lng": 115.5769064
+      },
+      "kandidat": [
+        {
+          "nama": "Budakeling",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.426772,
+          "lng": 115.5769064,
+          "kecamatan": "Bebandem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447564",
+          "display": "Budakeling, Bebandem, Karangasem, Bali, 80861, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bugbug, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4973091,
+        "lng": 115.5926613
+      },
+      "kandidat": [
+        {
+          "nama": "Bugbug",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4973091,
+          "lng": 115.5926613,
+          "kecamatan": "Karangasem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447563",
+          "display": "Bugbug, Karangasem, Bali, 80811, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Buleleng": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Bulian, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1050185,
+        "lng": 115.1992419
+      },
+      "kandidat": [
+        {
+          "nama": "Bulian",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1050185,
+          "lng": 115.1992419,
+          "kecamatan": "Kubutambahan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447817",
+          "display": "Bulian, Kubutambahan, Buleleng, Bali, 81172, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bungaya, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4548092,
+        "lng": 115.5743041
+      },
+      "kandidat": [
+        {
+          "nama": "Bungaya",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4548092,
+          "lng": 115.5743041,
+          "kecamatan": "Bebandem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447561",
+          "display": "Bungaya, Bebandem, Karangasem, Bali, 80861, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Bunutan, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.366869,
+        "lng": 115.665662
+      },
+      "kandidat": [
+        {
+          "nama": "Bunutan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.366869,
+          "lng": 115.665662,
+          "kecamatan": "Abang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447559",
+          "display": "Bunutan, Abang, Karangasem, Bali, 80852, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Buruan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5449005,
+        "lng": 115.3015273
+      },
+      "kandidat": [
+        {
+          "nama": "Buruan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5449005,
+          "lng": 115.3015273,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447679",
+          "display": "Buruan, Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Candikuning, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2748114,
+        "lng": 115.1616644
+      },
+      "kandidat": [
+        {
+          "nama": "Candikuning",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2748114,
+          "lng": 115.1616644,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447403",
+          "display": "Candikuning, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Canggu, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6399025,
+        "lng": 115.1436048
+      },
+      "kandidat": [
+        {
+          "nama": "Canggu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6399025,
+          "lng": 115.1436048,
+          "kecamatan": "Kuta Utara",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/17840125",
+          "display": "Canggu, Kuta Utara, Badung, Bali, 80363, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Carangsari, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4517649,
+        "lng": 115.2226239
+      },
+      "kandidat": [
+        {
+          "nama": "Carangsari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4517649,
+          "lng": 115.2226239,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447956",
+          "display": "Carangsari, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Cau Belayu, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.466765,
+        "lng": 115.2015792
+      },
+      "kandidat": [
+        {
+          "nama": "Cau Belayu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.466765,
+          "lng": 115.2015792,
+          "kecamatan": "Marga",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447402",
+          "display": "Cau Belayu, Marga, Tabanan, Bali, 82181, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Celuk, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.599121,
+        "lng": 115.2696526
+      },
+      "kandidat": [
+        {
+          "nama": "Celuk",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.599121,
+          "lng": 115.2696526,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447678",
+          "display": "Celuk, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Cemagi, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6324905,
+        "lng": 115.109925
+      },
+      "kandidat": [
+        {
+          "nama": "Cemagi",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6324905,
+          "lng": 115.109925,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447955",
+          "display": "Cemagi, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Cucukan, Klungkung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Dalung, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6184254,
+        "lng": 115.168572
+      },
+      "kandidat": [
+        {
+          "nama": "Dalung",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6184254,
+          "lng": 115.168572,
+          "kecamatan": "Kuta Utara",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447954",
+          "display": "Dalung, Kuta Utara, Badung, Bali, 80363, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Dangin Puri Kangin, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.646423,
+        "lng": 115.2233593
+      },
+      "kandidat": [
+        {
+          "nama": "Dangin Puri Kangin",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.646423,
+          "lng": 115.2233593,
+          "kecamatan": "Denpasar Utara",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447303",
+          "display": "Dangin Puri Kangin, Denpasar Utara, Denpasar, Bali, 80233, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Darmasaba, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.580835,
+        "lng": 115.2024831
+      },
+      "kandidat": [
+        {
+          "nama": "Darmasaba",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.580835,
+          "lng": 115.2024831,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447953",
+          "display": "Darmasaba, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Dausa, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1863723,
+        "lng": 115.2910643
+      },
+      "kandidat": [
+        {
+          "nama": "Dausa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1863723,
+          "lng": 115.2910643,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447887",
+          "display": "Dausa, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Denpasar": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Dukuh Penaban, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Ekasari, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2264925,
+        "lng": 114.5475098
+      },
+      "kandidat": [
+        {
+          "nama": "Ekasari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2264925,
+          "lng": 114.5475098,
+          "kecamatan": "Melaya",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447578",
+          "display": "Ekasari, Melaya, Jembrana, Bali, 82252, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Gelgel, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.564204,
+        "lng": 115.4088964
+      },
+      "kandidat": [
+        {
+          "nama": "Gelgel",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.564204,
+          "lng": 115.4088964,
+          "kecamatan": "Klungkung",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447485",
+          "display": "Gelgel, Klungkung, Kabupaten Klungkung, Bali, 80716, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Gerenceng, Denpasar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Gerih, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Gerokgak, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2165709,
+        "lng": 114.7690502
+      },
+      "kandidat": [
+        {
+          "nama": "Gerokgak",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2165709,
+          "lng": 114.7690502,
+          "kecamatan": "Gerokgak",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447809",
+          "display": "Gerokgak, Buleleng, Bali, 81155, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Gianyar": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Gunaksa, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5490738,
+        "lng": 115.431096
+      },
+      "kandidat": [
+        {
+          "nama": "Gunaksa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5490738,
+          "lng": 115.431096,
+          "kecamatan": "Dawan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447483",
+          "display": "Gunaksa, Dawan, Kabupaten Klungkung, Bali, 80761, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Guwang, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.614768,
+        "lng": 115.2862445
+      },
+      "kandidat": [
+        {
+          "nama": "Guwang",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.614768,
+          "lng": 115.2862445,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447676",
+          "display": "Guwang, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Jasri, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Jatiluwih, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3574015,
+        "lng": 115.1187934
+      },
+      "kandidat": [
+        {
+          "nama": "Jatiluwih",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3574015,
+          "lng": 115.1187934,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447390",
+          "display": "Jatiluwih, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Jawa Timur": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "luar-bali",
+      "sumber": "atribut"
+    },
+    "Jehem, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4355257,
+        "lng": 115.3759052
+      },
+      "kandidat": [
+        {
+          "nama": "Jehem",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4355257,
+          "lng": 115.3759052,
+          "kecamatan": "Tembuku",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447884",
+          "display": "Jehem, Tembuku, Bangli, Bali, 80671, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Jembrana": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Jimbaran, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.789683,
+        "lng": 115.1624963
+      },
+      "kandidat": [
+        {
+          "nama": "Jimbaran",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.789683,
+          "lng": 115.1624963,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447949",
+          "display": "Jimbaran, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Jungutan, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3915209,
+        "lng": 115.5202258
+      },
+      "kandidat": [
+        {
+          "nama": "Jungutan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3915209,
+          "lng": 115.5202258,
+          "kecamatan": "Bebandem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447551",
+          "display": "Jungutan, Bebandem, Karangasem, Bali, 80861, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kaliasem, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1792366,
+        "lng": 115.0212645
+      },
+      "kandidat": [
+        {
+          "nama": "Kaliasem",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1792366,
+          "lng": 115.0212645,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447798",
+          "display": "Kaliasem, Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kamasan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5478078,
+        "lng": 115.4078038
+      },
+      "kandidat": [
+        {
+          "nama": "Kamasan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5478078,
+          "lng": 115.4078038,
+          "kecamatan": "Klungkung",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447480",
+          "display": "Kamasan, Klungkung, Kabupaten Klungkung, Bali, 80716, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kapal, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.567691,
+        "lng": 115.1844046
+      },
+      "kandidat": [
+        {
+          "nama": "Kapal",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.567691,
+          "lng": 115.1844046,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447948",
+          "display": "Kapal, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Karangasem": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Kedewatan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4766577,
+        "lng": 115.2501069
+      },
+      "kandidat": [
+        {
+          "nama": "Kedewatan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4766577,
+          "lng": 115.2501069,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447675",
+          "display": "Kedewatan, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kediri, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5631975,
+        "lng": 115.1322426
+      },
+      "kandidat": [
+        {
+          "nama": "Kediri",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5631975,
+          "lng": 115.1322426,
+          "kecamatan": "Kediri",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447384",
+          "display": "Kediri, Tabanan, Bali, 82121, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kedis, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2867459,
+        "lng": 115.0062426
+      },
+      "kandidat": [
+        {
+          "nama": "Kedis",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2867459,
+          "lng": 115.0062426,
+          "kecamatan": "Busungbiu",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447787",
+          "display": "Kedis, Busungbiu, Buleleng, Bali, 81154, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kedisan, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2858835,
+        "lng": 115.3685883
+      },
+      "kandidat": [
+        {
+          "nama": "Kedisan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2858835,
+          "lng": 115.3685883,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447880",
+          "display": "Kedisan, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kedonganan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.763202,
+        "lng": 115.1756614
+      },
+      "kandidat": [
+        {
+          "nama": "Kedonganan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.763202,
+          "lng": 115.1756614,
+          "kecamatan": "Kuta",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447947",
+          "display": "Kedonganan, Kuta, Badung, Bali, 80361, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kelating, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.571505,
+        "lng": 115.0614356
+      },
+      "kandidat": [
+        {
+          "nama": "Kelating",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.571505,
+          "lng": 115.0614356,
+          "kecamatan": "Kerambitan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447383",
+          "display": "Kelating, Kerambitan, Tabanan, Bali, 82161, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Keliki, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4437635,
+        "lng": 115.262587
+      },
+      "kandidat": [
+        {
+          "nama": "Keliki",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4437635,
+          "lng": 115.262587,
+          "kecamatan": "Tegallalang",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447673",
+          "display": "Keliki, Tegallalang, Gianyar, Bali, 80561, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kelusa, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4505405,
+        "lng": 115.2542164
+      },
+      "kandidat": [
+        {
+          "nama": "Kelusa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4505405,
+          "lng": 115.2542164,
+          "kecamatan": "Payangan",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447672",
+          "display": "Kelusa, Payangan, Gianyar, Bali, 80572, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kembang Merta, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Kerambitan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.550891,
+        "lng": 115.0764445
+      },
+      "kandidat": [
+        {
+          "nama": "Kerambitan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.550891,
+          "lng": 115.0764445,
+          "kecamatan": "Kerambitan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447382",
+          "display": "Kerambitan, Tabanan, Bali, 82161, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kerobokan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6526514,
+        "lng": 115.1625665
+      },
+      "kandidat": [
+        {
+          "nama": "Kerobokan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6526514,
+          "lng": 115.1625665,
+          "kecamatan": "Kuta Utara",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/17841136",
+          "display": "Kerobokan, Kuta Utara, Badung, Bali, 80363, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kerta, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.343683,
+        "lng": 115.2760703
+      },
+      "kandidat": [
+        {
+          "nama": "Kerta",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.343683,
+          "lng": 115.2760703,
+          "kecamatan": "Payangan",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447668",
+          "display": "Kerta, Payangan, Gianyar, Bali, 80572, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kesiman, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6551658,
+        "lng": 115.246005
+      },
+      "kandidat": [
+        {
+          "nama": "Kesiman",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6551658,
+          "lng": 115.246005,
+          "kecamatan": "Denpasar Timur",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447296",
+          "display": "Kesiman, Denpasar Timur, Denpasar, Bali, 80237, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Ketewel, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.632139,
+        "lng": 115.2860034
+      },
+      "kandidat": [
+        {
+          "nama": "Ketewel",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.632139,
+          "lng": 115.2860034,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447667",
+          "display": "Ketewel, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kiadan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.303184,
+        "lng": 115.219953
+      },
+      "kandidat": [
+        {
+          "nama": "Kiadan",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.303184,
+          "lng": 115.219953,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "node/13267721263",
+          "display": "Kiadan, Pelaga, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Kintamani, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2537155,
+        "lng": 115.3221385
+      },
+      "kandidat": [
+        {
+          "nama": "Kintamani",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2537155,
+          "lng": 115.3221385,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447879",
+          "display": "Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Klungkung": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Kubontingguh, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Kubutambahan, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.0801021,
+        "lng": 115.1941243
+      },
+      "kandidat": [
+        {
+          "nama": "Kubutambahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.0801021,
+          "lng": 115.1941243,
+          "kecamatan": "Kubutambahan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447783",
+          "display": "Kubutambahan, Buleleng, Bali, 81172, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kukuh, Tabanan": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [
+        {
+          "nama": "Kukuh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5151115,
+          "lng": 115.1579212,
+          "kecamatan": "Marga",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447379",
+          "display": "Kukuh, Marga, Tabanan, Bali, 82181, Indonesia"
+        },
+        {
+          "nama": "Kukuh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.540901,
+          "lng": 115.0909518,
+          "kecamatan": "Kerambitan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447380",
+          "display": "Kukuh, Kerambitan, Tabanan, Bali, 82161, Indonesia"
+        }
+      ],
+      "alasan": "beberapa-desa",
+      "sumber": "nominatim"
+    },
+    "Kusamba, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5636131,
+        "lng": 115.4447698
+      },
+      "kandidat": [
+        {
+          "nama": "Kusamba",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5636131,
+          "lng": 115.4447698,
+          "kecamatan": "Dawan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447474",
+          "display": "Kusamba, Dawan, Kabupaten Klungkung, Bali, 80761, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kuta, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.723773,
+        "lng": 115.1784184
+      },
+      "kandidat": [
+        {
+          "nama": "Kuta",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.723773,
+          "lng": 115.1784184,
+          "kecamatan": "Kuta",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/7760993",
+          "display": "Kuta, Badung, Bali, 80361, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kutri, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5361735,
+        "lng": 115.3028878
+      },
+      "kandidat": [
+        {
+          "nama": "Kutri",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.5361735,
+          "lng": 115.3028878,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "node/7778274444",
+          "display": "Kutri, Buruan, Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Kutuh, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.8274397,
+        "lng": 115.1860882
+      },
+      "kandidat": [
+        {
+          "nama": "Kutuh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.8274397,
+          "lng": 115.1860882,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447945",
+          "display": "Kutuh, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Kuwum, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Kwanji, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Labuhan Amuk, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Lebih, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5722453,
+        "lng": 115.3482011
+      },
+      "kandidat": [
+        {
+          "nama": "Lebih",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5722453,
+          "lng": 115.3482011,
+          "kecamatan": "Gianyar",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447666",
+          "display": "Lebih, Gianyar, Bali, 80515, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Legian, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7040531,
+        "lng": 115.1737586
+      },
+      "kandidat": [
+        {
+          "nama": "Legian",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7040531,
+          "lng": 115.1737586,
+          "kecamatan": "Kuta",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/7760994",
+          "display": "Legian, Kuta, Badung, Bali, 80361, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Lempuyang, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Les, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1416321,
+        "lng": 115.3681232
+      },
+      "kandidat": [
+        {
+          "nama": "Les",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1416321,
+          "lng": 115.3681232,
+          "kecamatan": "Tejakula",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447781",
+          "display": "Les, Tejakula, Buleleng, Bali, 81173, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Lodtunduh, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5550135,
+        "lng": 115.2609915
+      },
+      "kandidat": [
+        {
+          "nama": "Lodtunduh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5550135,
+          "lng": 115.2609915,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447665",
+          "display": "Lodtunduh, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Luwus, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3982604,
+        "lng": 115.2002901
+      },
+      "kandidat": [
+        {
+          "nama": "Luwus",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3982604,
+          "lng": 115.2002901,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447374",
+          "display": "Luwus, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Manggis, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4828019,
+        "lng": 115.519049
+      },
+      "kandidat": [
+        {
+          "nama": "Manggis",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4828019,
+          "lng": 115.519049,
+          "kecamatan": "Manggis",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447542",
+          "display": "Manggis, Karangasem, Bali, 80871, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Manggissari, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.379552,
+        "lng": 114.8959721
+      },
+      "kandidat": [
+        {
+          "nama": "Manggissari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.379552,
+          "lng": 114.8959721,
+          "kecamatan": "Pekutatan",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447605",
+          "display": "Manggissari, Pekutatan, Jembrana, Bali, 82262, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Manikliyu, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2711196,
+        "lng": 115.2886671
+      },
+      "kandidat": [
+        {
+          "nama": "Manikliyu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2711196,
+          "lng": 115.2886671,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447872",
+          "display": "Manikliyu, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Margasari, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Mas, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5409425,
+        "lng": 115.2717688
+      },
+      "kandidat": [
+        {
+          "nama": "Mas",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5409425,
+          "lng": 115.2717688,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447663",
+          "display": "Mas, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Medewi, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.378733,
+        "lng": 114.8231445
+      },
+      "kandidat": [
+        {
+          "nama": "Medewi",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.378733,
+          "lng": 114.8231445,
+          "kecamatan": "Pekutatan",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447603",
+          "display": "Medewi, Pekutatan, Jembrana, Bali, 82262, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Mendira, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Mengwi, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5465595,
+        "lng": 115.1672794
+      },
+      "kandidat": [
+        {
+          "nama": "Mengwi",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5465595,
+          "lng": 115.1672794,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447940",
+          "display": "Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Mengwitani, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.563287,
+        "lng": 115.1681224
+      },
+      "kandidat": [
+        {
+          "nama": "Mengwitani",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.563287,
+          "lng": 115.1681224,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447939",
+          "display": "Mengwitani, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Menjangan, Buleleng": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Mundeh, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4349379,
+        "lng": 114.9758183
+      },
+      "kandidat": [
+        {
+          "nama": "Mundeh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4349379,
+          "lng": 114.9758183,
+          "kecamatan": "Selemadeg Barat",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447365",
+          "display": "Mundeh, Selemadeg Barat, Tabanan, Bali, 82162, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Munduk, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2683683,
+        "lng": 115.0777059
+      },
+      "kandidat": [
+        {
+          "nama": "Munduk",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2683683,
+          "lng": 115.0777059,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447774",
+          "display": "Munduk, Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Munggu, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6292074,
+        "lng": 115.1262016
+      },
+      "kandidat": [
+        {
+          "nama": "Munggu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6292074,
+          "lng": 115.1262016,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447938",
+          "display": "Munggu, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Nagasepaha, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1466115,
+        "lng": 115.1221794
+      },
+      "kandidat": [
+        {
+          "nama": "Nagasepaha",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1466115,
+          "lng": 115.1221794,
+          "kecamatan": "Buleleng",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447771",
+          "display": "Nagasepaha, Buleleng, Bali, 81119, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Negari, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5639635,
+        "lng": 115.3755005
+      },
+      "kandidat": [
+        {
+          "nama": "Negari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5639635,
+          "lng": 115.3755005,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447469",
+          "display": "Negari, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Nongan, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4473138,
+        "lng": 115.4183324
+      },
+      "kandidat": [
+        {
+          "nama": "Nongan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4473138,
+          "lng": 115.4183324,
+          "kecamatan": "Rendang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447537",
+          "display": "Nongan, Rendang, Karangasem, Bali, 80863, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Nusa Dua, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Nyuh Kuning, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Ole, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Padang Bulia, Buleleng": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Padangaji, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Padangbai, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.531539,
+        "lng": 115.5065646
+      },
+      "kandidat": [
+        {
+          "nama": "Padangbai",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.531539,
+          "lng": 115.5065646,
+          "kecamatan": "Manggis",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447534",
+          "display": "Padangbai, Manggis, Karangasem, Bali, 80871, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Padangsambian, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6564385,
+        "lng": 115.1873989
+      },
+      "kandidat": [
+        {
+          "nama": "Padangsambian",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6564385,
+          "lng": 115.1873989,
+          "kecamatan": "Denpasar Barat",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447292",
+          "display": "Padangsambian, Denpasar Barat, Denpasar, Bali, 80117, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Padangtegal, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Paksabali, Klungkung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Pakudui, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4167177,
+        "lng": 115.2827928
+      },
+      "kandidat": [
+        {
+          "nama": "Pakudui",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.4167177,
+          "lng": 115.2827928,
+          "kecamatan": "Tegallalang",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "node/4791479421",
+          "display": "Pakudui, Kedisan, Tegallalang, Gianyar, Bali, 80561, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Pancasari, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2724544,
+        "lng": 115.1229586
+      },
+      "kandidat": [
+        {
+          "nama": "Pancasari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2724544,
+          "lng": 115.1229586,
+          "kecamatan": "Sukasada",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447766",
+          "display": "Pancasari, Sukasada, Buleleng, Bali, 81161, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pangkung Tibah, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5976745,
+        "lng": 115.082096
+      },
+      "kandidat": [
+        {
+          "nama": "Pangkung Tibah",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5976745,
+          "lng": 115.082096,
+          "kecamatan": "Kediri",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447355",
+          "display": "Pangkung Tibah, Kediri, Tabanan, Bali, 82121, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pangsan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4105163,
+        "lng": 115.2194174
+      },
+      "kandidat": [
+        {
+          "nama": "Pangsan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4105163,
+          "lng": 115.2194174,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447937",
+          "display": "Pangsan, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pangyangan, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.425497,
+        "lng": 114.8666068
+      },
+      "kandidat": [
+        {
+          "nama": "Pangyangan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.425497,
+          "lng": 114.8666068,
+          "kecamatan": "Pekutatan",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447598",
+          "display": "Pangyangan, Pekutatan, Jembrana, Bali, 82262, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Panjer, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6842225,
+        "lng": 115.2271476
+      },
+      "kandidat": [
+        {
+          "nama": "Panjer",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6842225,
+          "lng": 115.2271476,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447290",
+          "display": "Panjer, Denpasar Selatan, Denpasar, Bali, 80225, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Payangan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4252668,
+        "lng": 115.2455213
+      },
+      "kandidat": [
+        {
+          "nama": "Payangan",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.4252668,
+          "lng": 115.2455213,
+          "kecamatan": "Payangan",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "node/451762336",
+          "display": "Payangan, Melinggih, Payangan, Gianyar, Bali, 80572, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Pecatu, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.8208398,
+        "lng": 115.1136217
+      },
+      "kandidat": [
+        {
+          "nama": "Pecatu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.8208398,
+          "lng": 115.1136217,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447936",
+          "display": "Pecatu, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pedawa, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2330051,
+        "lng": 115.0436479
+      },
+      "kandidat": [
+        {
+          "nama": "Pedawa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2330051,
+          "lng": 115.0436479,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447760",
+          "display": "Pedawa, Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pedungan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7069085,
+        "lng": 115.2121775
+      },
+      "kandidat": [
+        {
+          "nama": "Pedungan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7069085,
+          "lng": 115.2121775,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447279",
+          "display": "Pedungan, Denpasar Selatan, Denpasar, Bali, 80222, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Peguyangan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.621202,
+        "lng": 115.2117229
+      },
+      "kandidat": [
+        {
+          "nama": "Peguyangan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.621202,
+          "lng": 115.2117229,
+          "kecamatan": "Denpasar Utara",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447289",
+          "display": "Peguyangan, Denpasar Utara, Denpasar, Bali, 80115, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pejarakan, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1551119,
+        "lng": 114.5775126
+      },
+      "kandidat": [
+        {
+          "nama": "Pejarakan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1551119,
+          "lng": 114.5775126,
+          "kecamatan": "Gerokgak",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447757",
+          "display": "Pejarakan, Gerokgak, Buleleng, Bali, 81155, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pejaten, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5747685,
+        "lng": 115.1061859
+      },
+      "kandidat": [
+        {
+          "nama": "Pejaten",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5747685,
+          "lng": 115.1061859,
+          "kecamatan": "Kediri",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447354",
+          "display": "Pejaten, Kediri, Tabanan, Bali, 82121, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pejeng Kangin, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.483531,
+        "lng": 115.3012236
+      },
+      "kandidat": [
+        {
+          "nama": "Pejeng Kangin",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.483531,
+          "lng": 115.3012236,
+          "kecamatan": "Tampaksiring",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447657",
+          "display": "Pejeng Kangin, Tampaksiring, Gianyar, Bali, 80552, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pejeng, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.509439,
+        "lng": 115.2934935
+      },
+      "kandidat": [
+        {
+          "nama": "Pejeng",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.509439,
+          "lng": 115.2934935,
+          "kecamatan": "Tampaksiring",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447659",
+          "display": "Pejeng, Tampaksiring, Gianyar, Bali, 80552, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pekutatan, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4211975,
+        "lng": 114.8425681
+      },
+      "kandidat": [
+        {
+          "nama": "Pekutatan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4211975,
+          "lng": 114.8425681,
+          "kecamatan": "Pekutatan",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447597",
+          "display": "Pekutatan, Jembrana, Bali, 82262, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pelaga, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3024143,
+        "lng": 115.2198893
+      },
+      "kandidat": [
+        {
+          "nama": "Pelaga",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3024143,
+          "lng": 115.2198893,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447935",
+          "display": "Pelaga, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Peliatan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.517736,
+        "lng": 115.2722159
+      },
+      "kandidat": [
+        {
+          "nama": "Peliatan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.517736,
+          "lng": 115.2722159,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447654",
+          "display": "Peliatan, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pemecutan Kaja, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6460625,
+        "lng": 115.2035023
+      },
+      "kandidat": [
+        {
+          "nama": "Pemecutan Kaja",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6460625,
+          "lng": 115.2035023,
+          "kecamatan": "Denpasar Utara",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447285",
+          "display": "Pemecutan Kaja, Denpasar Utara, Denpasar, Bali, 80118, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pemecutan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6579205,
+        "lng": 115.2068428
+      },
+      "kandidat": [
+        {
+          "nama": "Pemecutan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6579205,
+          "lng": 115.2068428,
+          "kecamatan": "Denpasar Barat",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447286",
+          "display": "Pemecutan, Denpasar Barat, Denpasar, Bali, 80119, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pemogan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7134158,
+        "lng": 115.1973451
+      },
+      "kandidat": [
+        {
+          "nama": "Pemogan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7134158,
+          "lng": 115.1973451,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447283",
+          "display": "Pemogan, Denpasar Selatan, Denpasar, Bali, 80221, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pempatan, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.341651,
+        "lng": 115.4291305
+      },
+      "kandidat": [
+        {
+          "nama": "Pempatan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.341651,
+          "lng": 115.4291305,
+          "kecamatan": "Rendang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447532",
+          "display": "Pempatan, Rendang, Karangasem, Bali, 80863, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pemuteran, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1733784,
+        "lng": 114.6421208
+      },
+      "kandidat": [
+        {
+          "nama": "Pemuteran",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1733784,
+          "lng": 114.6421208,
+          "kecamatan": "Gerokgak",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447754",
+          "display": "Pemuteran, Gerokgak, Buleleng, Bali, 81155, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Penarungan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5479645,
+        "lng": 115.2013472
+      },
+      "kandidat": [
+        {
+          "nama": "Penarungan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5479645,
+          "lng": 115.2013472,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447934",
+          "display": "Penarungan, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Penatahan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4372018,
+        "lng": 115.1258627
+      },
+      "kandidat": [
+        {
+          "nama": "Penatahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4372018,
+          "lng": 115.1258627,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447351",
+          "display": "Penatahan, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Penestanan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5061559,
+        "lng": 115.2470733
+      },
+      "kandidat": [
+        {
+          "nama": "Penestanan",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.5061559,
+          "lng": 115.2470733,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "node/1416886154",
+          "display": "Penestanan, Sayan, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Penglipuran, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4221551,
+        "lng": 115.3589162
+      },
+      "kandidat": [
+        {
+          "nama": "Penglipuran",
+          "jenis": "hamlet",
+          "kat": "place",
+          "tipe": "hamlet",
+          "lat": -8.4221551,
+          "lng": 115.3589162,
+          "kecamatan": "Bangli",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "node/8482826504",
+          "display": "Penglipuran, Kubu, Bangli, Bali, 80611, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Pengotan, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3223954,
+        "lng": 115.3581118
+      },
+      "kandidat": [
+        {
+          "nama": "Pengotan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3223954,
+          "lng": 115.3581118,
+          "kecamatan": "Bangli",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447867",
+          "display": "Pengotan, Bangli, Bali, 80614, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Penulisan, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Perancak, Jembrana": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4009285,
+        "lng": 114.6246955
+      },
+      "kandidat": [
+        {
+          "nama": "Perancak",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4009285,
+          "lng": 114.6246955,
+          "kecamatan": "Jembrana",
+          "kabupaten": "Jembrana",
+          "state": "Bali",
+          "osm": "relation/20447592",
+          "display": "Perancak, Jembrana, Bali, 82218, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Perasi, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Perean Kangin, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4299168,
+        "lng": 115.2109567
+      },
+      "kandidat": [
+        {
+          "nama": "Perean Kangin",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4299168,
+          "lng": 115.2109567,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447348",
+          "display": "Perean Kangin, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Perean, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4270755,
+        "lng": 115.1903249
+      },
+      "kandidat": [
+        {
+          "nama": "Perean",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4270755,
+          "lng": 115.1903249,
+          "kecamatan": "Baturiti",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447349",
+          "display": "Perean, Baturiti, Tabanan, Bali, 82191, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pererenan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.640988,
+        "lng": 115.1327943
+      },
+      "kandidat": [
+        {
+          "nama": "Pererenan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.640988,
+          "lng": 115.1327943,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447933",
+          "display": "Pererenan, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pesinggahan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5447484,
+        "lng": 115.4710931
+      },
+      "kandidat": [
+        {
+          "nama": "Pesinggahan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5447484,
+          "lng": 115.4710931,
+          "kecamatan": "Dawan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447464",
+          "display": "Pesinggahan, Dawan, Kabupaten Klungkung, Bali, 80761, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Petang, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3838292,
+        "lng": 115.2186338
+      },
+      "kandidat": [
+        {
+          "nama": "Petang",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3838292,
+          "lng": 115.2186338,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447932",
+          "display": "Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Petulu, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4914182,
+        "lng": 115.2759157
+      },
+      "kandidat": [
+        {
+          "nama": "Petulu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4914182,
+          "lng": 115.2759157,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447650",
+          "display": "Petulu, Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Piling, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Pinge, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Pinggan, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1943492,
+        "lng": 115.3820485
+      },
+      "kandidat": [
+        {
+          "nama": "Pinggan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1943492,
+          "lng": 115.3820485,
+          "kecamatan": "Kintamani",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447865",
+          "display": "Pinggan, Kintamani, Bangli, Bali, 80652, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pitra, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.432939,
+        "lng": 115.1446515
+      },
+      "kandidat": [
+        {
+          "nama": "Pitra",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.432939,
+          "lng": 115.1446515,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447345",
+          "display": "Pitra, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Prasi, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Pujungan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.326129,
+        "lng": 115.0627221
+      },
+      "kandidat": [
+        {
+          "nama": "Pujungan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.326129,
+          "lng": 115.0627221,
+          "kecamatan": "Pupuan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447344",
+          "display": "Pujungan, Pupuan, Tabanan, Bali, 82163, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Pulaki, Buleleng": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Punduk Dawa, Klungkung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Pupuan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.318113,
+        "lng": 115.0145229
+      },
+      "kandidat": [
+        {
+          "nama": "Pupuan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.318113,
+          "lng": 115.0145229,
+          "kecamatan": "Pupuan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447343",
+          "display": "Pupuan, Tabanan, Bali, 82163, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Rendang, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4275899,
+        "lng": 115.4267422
+      },
+      "kandidat": [
+        {
+          "nama": "Rendang",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4275899,
+          "lng": 115.4267422,
+          "kecamatan": "Rendang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447527",
+          "display": "Rendang, Karangasem, Bali, 80863, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Saba, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.593271,
+        "lng": 115.2983223
+      },
+      "kandidat": [
+        {
+          "nama": "Saba",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.593271,
+          "lng": 115.2983223,
+          "kecamatan": "Blahbatuh",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447647",
+          "display": "Saba, Blahbatuh, Gianyar, Bali, 80581, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sading, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.598903,
+        "lng": 115.1974146
+      },
+      "kandidat": [
+        {
+          "nama": "Sading",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.598903,
+          "lng": 115.1974146,
+          "kecamatan": "Mengwi",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447930",
+          "display": "Sading, Mengwi, Badung, Bali, 80351, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sambirenteng, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.157922,
+        "lng": 115.4030959
+      },
+      "kandidat": [
+        {
+          "nama": "Sambirenteng",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.157922,
+          "lng": 115.4030959,
+          "kecamatan": "Tejakula",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447741",
+          "display": "Sambirenteng, Tejakula, Buleleng, Bali, 81173, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Samplangan, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5325268,
+        "lng": 115.3395819
+      },
+      "kandidat": [
+        {
+          "nama": "Samplangan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5325268,
+          "lng": 115.3395819,
+          "kecamatan": "Gianyar",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447646",
+          "display": "Samplangan, Gianyar, Bali, 80512, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sangeh, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4781527,
+        "lng": 115.2104546
+      },
+      "kandidat": [
+        {
+          "nama": "Sangeh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4781527,
+          "lng": 115.2104546,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447929",
+          "display": "Sangeh, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sanggulan, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Sangketan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4048692,
+        "lng": 115.0898319
+      },
+      "kandidat": [
+        {
+          "nama": "Sangketan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4048692,
+          "lng": 115.0898319,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447331",
+          "display": "Sangketan, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sangsit, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.0932419,
+        "lng": 115.1370686
+      },
+      "kandidat": [
+        {
+          "nama": "Sangsit",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.0932419,
+          "lng": 115.1370686,
+          "kecamatan": "Sawan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447739",
+          "display": "Sangsit, Sawan, Buleleng, Bali, 81171, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sanur Kaja, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6734491,
+        "lng": 115.255941
+      },
+      "kandidat": [
+        {
+          "nama": "Sanur Kaja",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6734491,
+          "lng": 115.255941,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447276",
+          "display": "Sanur Kaja, Denpasar Selatan, Denpasar, Bali, 80227, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sanur Kauh, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6956574,
+        "lng": 115.2496763
+      },
+      "kandidat": [
+        {
+          "nama": "Sanur Kauh",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6956574,
+          "lng": 115.2496763,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447275",
+          "display": "Sanur Kauh, Denpasar Selatan, Denpasar, Bali, 80227, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sanur Timur, Denpasar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Sanur, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6946473,
+        "lng": 115.2605838
+      },
+      "kandidat": [
+        {
+          "nama": "Sanur",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6946473,
+          "lng": 115.2605838,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447277",
+          "display": "Sanur, Denpasar Selatan, Denpasar, Bali, 80228, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sawangan, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Sebatu, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.378729,
+        "lng": 115.3000313
+      },
+      "kandidat": [
+        {
+          "nama": "Sebatu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.378729,
+          "lng": 115.3000313,
+          "kecamatan": "Tegallalang",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447643",
+          "display": "Sebatu, Tegallalang, Gianyar, Bali, 80561, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sedang, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5671703,
+        "lng": 115.2413314
+      },
+      "kandidat": [
+        {
+          "nama": "Sedang",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5671703,
+          "lng": 115.2413314,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447928",
+          "display": "Sedang, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Selat, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4375924,
+        "lng": 115.3226963
+      },
+      "kandidat": [
+        {
+          "nama": "Selat",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4375924,
+          "lng": 115.3226963,
+          "kecamatan": "Susut",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447861",
+          "display": "Selat, Susut, Bangli, Bali, 80661, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sembiran, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1316905,
+        "lng": 115.2740534
+      },
+      "kandidat": [
+        {
+          "nama": "Sembiran",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1316905,
+          "lng": 115.2740534,
+          "kecamatan": "Tejakula",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447734",
+          "display": "Sembiran, Tejakula, Buleleng, Bali, 81173, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Seminyak, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6898586,
+        "lng": 115.1667783
+      },
+      "kandidat": [
+        {
+          "nama": "Seminyak",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6898586,
+          "lng": 115.1667783,
+          "kecamatan": "Kuta",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/7760995",
+          "display": "Seminyak, Kuta, Badung, Bali, 80361, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sengkidu, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4992532,
+        "lng": 115.5498276
+      },
+      "kandidat": [
+        {
+          "nama": "Sengkidu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4992532,
+          "lng": 115.5498276,
+          "kecamatan": "Manggis",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447522",
+          "display": "Sengkidu, Manggis, Karangasem, Bali, 80871, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Serangan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7367964,
+        "lng": 115.2249756
+      },
+      "kandidat": [
+        {
+          "nama": "Serangan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7367964,
+          "lng": 115.2249756,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447274",
+          "display": "Serangan, Denpasar Selatan, Denpasar, Bali, 80229, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Seraya Timur, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4118393,
+        "lng": 115.6892325
+      },
+      "kandidat": [
+        {
+          "nama": "Seraya Timur",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4118393,
+          "lng": 115.6892325,
+          "kecamatan": "Karangasem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447519",
+          "display": "Seraya Timur, Karangasem, Bali, 80811, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Seraya, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4250194,
+        "lng": 115.6670135
+      },
+      "kandidat": [
+        {
+          "nama": "Seraya",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4250194,
+          "lng": 115.6670135,
+          "kecamatan": "Karangasem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447521",
+          "display": "Seraya, Karangasem, Bali, 80811, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Serokadan, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Sesandan, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.473813,
+        "lng": 115.1333127
+      },
+      "kandidat": [
+        {
+          "nama": "Sesandan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.473813,
+          "lng": 115.1333127,
+          "kecamatan": "Tabanan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447335",
+          "display": "Sesandan, Tabanan, Bali, 82115, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sesetan, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.702958,
+        "lng": 115.220376
+      },
+      "kandidat": [
+        {
+          "nama": "Sesetan",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.702958,
+          "lng": 115.220376,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/7789810",
+          "display": "Sesetan, Denpasar Selatan, Denpasar, Bali, 80223, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sibanggede, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.576678,
+        "lng": 115.2203191
+      },
+      "kandidat": [
+        {
+          "nama": "Sibanggede",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.576678,
+          "lng": 115.2203191,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447924",
+          "display": "Sibanggede, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sibangkaja, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5651155,
+        "lng": 115.2158385
+      },
+      "kandidat": [
+        {
+          "nama": "Sibangkaja",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5651155,
+          "lng": 115.2158385,
+          "kecamatan": "Abiansemal",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447923",
+          "display": "Sibangkaja, Abiansemal, Badung, Bali, 80352, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sidakarya, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7065662,
+        "lng": 115.2352035
+      },
+      "kandidat": [
+        {
+          "nama": "Sidakarya",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7065662,
+          "lng": 115.2352035,
+          "kecamatan": "Denpasar Selatan",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447273",
+          "display": "Sidakarya, Denpasar Selatan, Denpasar, Bali, 80224, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sidemen, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4738551,
+        "lng": 115.4565974
+      },
+      "kandidat": [
+        {
+          "nama": "Sidemen",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4738551,
+          "lng": 115.4565974,
+          "kecamatan": "Sidemen",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447517",
+          "display": "Sidemen, Karangasem, Bali, 80864, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sidetapa, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2158819,
+        "lng": 114.9924588
+      },
+      "kandidat": [
+        {
+          "nama": "Sidetapa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2158819,
+          "lng": 114.9924588,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447730",
+          "display": "Sidetapa, Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Silakarang, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Sinabun, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1084644,
+        "lng": 115.13532
+      },
+      "kandidat": [
+        {
+          "nama": "Sinabun",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1084644,
+          "lng": 115.13532,
+          "kecamatan": "Sawan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447728",
+          "display": "Sinabun, Sawan, Buleleng, Bali, 81171, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Singapadu, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5947765,
+        "lng": 115.2579961
+      },
+      "kandidat": [
+        {
+          "nama": "Singapadu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5947765,
+          "lng": 115.2579961,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447638",
+          "display": "Singapadu, Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Singaraja, Buleleng": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Songan, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Subamia, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.515921,
+        "lng": 115.1246933
+      },
+      "kandidat": [
+        {
+          "nama": "Subamia",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.515921,
+          "lng": 115.1246933,
+          "kecamatan": "Tabanan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447324",
+          "display": "Subamia, Tabanan, Bali, 82115, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sudaji, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1564818,
+        "lng": 115.1638656
+      },
+      "kandidat": [
+        {
+          "nama": "Sudaji",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1564818,
+          "lng": 115.1638656,
+          "kecamatan": "Sawan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447726",
+          "display": "Sudaji, Sawan, Buleleng, Bali, 81171, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sukawati, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6079645,
+        "lng": 115.298276
+      },
+      "kandidat": [
+        {
+          "nama": "Sukawati",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.6079645,
+          "lng": 115.298276,
+          "kecamatan": "Sukawati",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447635",
+          "display": "Sukawati, Gianyar, Bali, 80582, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sulangai, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3540685,
+        "lng": 115.2113406
+      },
+      "kandidat": [
+        {
+          "nama": "Sulangai",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3540685,
+          "lng": 115.2113406,
+          "kecamatan": "Petang",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447921",
+          "display": "Sulangai, Petang, Badung, Bali, 80353, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Sumberklampok, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1511618,
+        "lng": 114.4812372
+      },
+      "kandidat": [
+        {
+          "nama": "Sumberklampok",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1511618,
+          "lng": 114.4812372,
+          "kecamatan": "Gerokgak",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447708",
+          "display": "Sumberklampok, Gerokgak, Buleleng, Bali, 81155, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Susut, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4397299,
+        "lng": 115.3395564
+      },
+      "kandidat": [
+        {
+          "nama": "Susut",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4397299,
+          "lng": 115.3395564,
+          "kecamatan": "Susut",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447852",
+          "display": "Susut, Bangli, Bali, 80661, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tabanan": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "kabupaten-saja",
+      "sumber": "atribut"
+    },
+    "Tajen, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4511175,
+        "lng": 115.14589
+      },
+      "kandidat": [
+        {
+          "nama": "Tajen",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4511175,
+          "lng": 115.14589,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447322",
+          "display": "Tajen, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tajun, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1438128,
+        "lng": 115.2509682
+      },
+      "kandidat": [
+        {
+          "nama": "Tajun",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1438128,
+          "lng": 115.2509682,
+          "kecamatan": "Kubutambahan",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447722",
+          "display": "Tajun, Kubutambahan, Buleleng, Bali, 81172, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Takmung, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.558111,
+        "lng": 115.3889935
+      },
+      "kandidat": [
+        {
+          "nama": "Takmung",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.558111,
+          "lng": 115.3889935,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447447",
+          "display": "Takmung, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Taman Tanda, Tabanan": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tamanbali, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5030891,
+        "lng": 115.3517263
+      },
+      "kandidat": [
+        {
+          "nama": "Tamanbali",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5030891,
+          "lng": 115.3517263,
+          "kecamatan": "Bangli",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447850",
+          "display": "Tamanbali, Bangli, Bali, 80614, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tamblingan, Buleleng": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tampaksiring, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4392485,
+        "lng": 115.3075367
+      },
+      "kandidat": [
+        {
+          "nama": "Tampaksiring",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4392485,
+          "lng": 115.3075367,
+          "kecamatan": "Tampaksiring",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447632",
+          "display": "Tampaksiring, Gianyar, Bali, 80552, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tangkup, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4918254,
+        "lng": 115.4150527
+      },
+      "kandidat": [
+        {
+          "nama": "Tangkup",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4918254,
+          "lng": 115.4150527,
+          "kecamatan": "Sidemen",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447499",
+          "display": "Tangkup, Sidemen, Karangasem, Bali, 80864, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tanjung Benoa, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7606545,
+        "lng": 115.2198991
+      },
+      "kandidat": [
+        {
+          "nama": "Tanjung Benoa",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7606545,
+          "lng": 115.2198991,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/7760988",
+          "display": "Tanjung Benoa, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Taro, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3759465,
+        "lng": 115.2852677
+      },
+      "kandidat": [
+        {
+          "nama": "Taro",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3759465,
+          "lng": 115.2852677,
+          "kecamatan": "Tegallalang",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447631",
+          "display": "Taro, Tegallalang, Gianyar, Bali, 80561, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tegal Mengkeb, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.534114,
+        "lng": 115.0344813
+      },
+      "kandidat": [
+        {
+          "nama": "Tegal Mengkeb",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.534114,
+          "lng": 115.0344813,
+          "kecamatan": "Selemadeg Timur",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447320",
+          "display": "Tegal Mengkeb, Selemadeg Timur, Tabanan, Bali, 82160, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tegal, Badung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tegallalang, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4599405,
+        "lng": 115.2727113
+      },
+      "kandidat": [
+        {
+          "nama": "Tegallalang",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4599405,
+          "lng": 115.2727113,
+          "kecamatan": "Tegallalang",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447629",
+          "display": "Tegallalang, Gianyar, Bali, 80561, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tegallinggah, Gianyar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tenganan, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4764705,
+        "lng": 115.5722248
+      },
+      "kandidat": [
+        {
+          "nama": "Tenganan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4764705,
+          "lng": 115.5722248,
+          "kecamatan": "Manggis",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447510",
+          "display": "Tenganan, Manggis, Karangasem, Bali, 80871, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tibubiu, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.563865,
+        "lng": 115.0490289
+      },
+      "kandidat": [
+        {
+          "nama": "Tibubiu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.563865,
+          "lng": 115.0490289,
+          "kecamatan": "Kerambitan",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447316",
+          "display": "Tibubiu, Kerambitan, Tabanan, Bali, 82161, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tigawasa, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2035358,
+        "lng": 115.0275213
+      },
+      "kandidat": [
+        {
+          "nama": "Tigawasa",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2035358,
+          "lng": 115.0275213,
+          "kecamatan": "Banjar",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447712",
+          "display": "Tigawasa, Banjar, Buleleng, Bali, 81152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tihingan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5311335,
+        "lng": 115.3841599
+      },
+      "kandidat": [
+        {
+          "nama": "Tihingan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5311335,
+          "lng": 115.3841599,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447443",
+          "display": "Tihingan, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Timbrah, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Timuhun, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4836107,
+        "lng": 115.3827334
+      },
+      "kandidat": [
+        {
+          "nama": "Timuhun",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4836107,
+          "lng": 115.3827334,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447442",
+          "display": "Timuhun, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tinggarsari, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2944014,
+        "lng": 115.0011824
+      },
+      "kandidat": [
+        {
+          "nama": "Tinggarsari",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2944014,
+          "lng": 115.0011824,
+          "kecamatan": "Busungbiu",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447710",
+          "display": "Tinggarsari, Busungbiu, Buleleng, Bali, 81154, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tiyingtali, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.410842,
+        "lng": 115.6188357
+      },
+      "kandidat": [
+        {
+          "nama": "Tiyingtali",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.410842,
+          "lng": 115.6188357,
+          "kecamatan": "Abang",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447506",
+          "display": "Tiyingtali, Abang, Karangasem, Bali, 80852, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tohjiwa, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tohjiwa, Klungkung": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tonja, Denpasar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.635264,
+        "lng": 115.2247952
+      },
+      "kandidat": [
+        {
+          "nama": "Tonja",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.635264,
+          "lng": 115.2247952,
+          "kecamatan": "Denpasar Utara",
+          "kabupaten": "Denpasar",
+          "state": "Bali",
+          "osm": "relation/20447266",
+          "display": "Tonja, Denpasar Utara, Denpasar, Bali, 80239, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Trunyan, Bangli": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Tuban, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.7467035,
+        "lng": 115.168369
+      },
+      "kandidat": [
+        {
+          "nama": "Tuban",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7467035,
+          "lng": 115.168369,
+          "kecamatan": "Kuta",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447919",
+          "display": "Tuban, Kuta, Badung, Bali, 80361, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tulamben, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.2948774,
+        "lng": 115.5941905
+      },
+      "kandidat": [
+        {
+          "nama": "Tulamben",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.2948774,
+          "lng": 115.5941905,
+          "kecamatan": "Kubu",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447504",
+          "display": "Tulamben, Kubu, Karangasem, Bali, 80853, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tulikup, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5551502,
+        "lng": 115.3592121
+      },
+      "kandidat": [
+        {
+          "nama": "Tulikup",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5551502,
+          "lng": 115.3592121,
+          "kecamatan": "Gianyar",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447627",
+          "display": "Tulikup, Gianyar, Bali, 80515, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tumbu, Karangasem": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4520395,
+        "lng": 115.6269099
+      },
+      "kandidat": [
+        {
+          "nama": "Tumbu",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4520395,
+          "lng": 115.6269099,
+          "kecamatan": "Karangasem",
+          "kabupaten": "Karangasem",
+          "state": "Bali",
+          "osm": "relation/20447503",
+          "display": "Tumbu, Karangasem, Bali, 80811, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Tusan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.5402102,
+        "lng": 115.3703628
+      },
+      "kandidat": [
+        {
+          "nama": "Tusan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.5402102,
+          "lng": 115.3703628,
+          "kecamatan": "Banjarangkan",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447439",
+          "display": "Tusan, Banjarangkan, Kabupaten Klungkung, Bali, 80752, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Ubud, Gianyar": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.496143,
+        "lng": 115.2622378
+      },
+      "kandidat": [
+        {
+          "nama": "Ubud",
+          "jenis": "suburb",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.496143,
+          "lng": 115.2622378,
+          "kecamatan": "Ubud",
+          "kabupaten": "Gianyar",
+          "state": "Bali",
+          "osm": "relation/20447626",
+          "display": "Ubud, Gianyar, Bali, 80571, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Uluwatu, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.8282423,
+        "lng": 115.0879566
+      },
+      "kandidat": [
+        {
+          "nama": "Uluwatu",
+          "jenis": "locality",
+          "kat": "place",
+          "tipe": "locality",
+          "lat": -8.8282423,
+          "lng": 115.0879566,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "node/14247078232",
+          "display": "Uluwatu, Pecatu, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "kampung",
+      "sumber": "nominatim"
+    },
+    "Umeanyar, Buleleng": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.1912594,
+        "lng": 114.9119872
+      },
+      "kandidat": [
+        {
+          "nama": "Umeanyar",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.1912594,
+          "lng": 114.9119872,
+          "kecamatan": "Seririt",
+          "kabupaten": "Buleleng",
+          "state": "Bali",
+          "osm": "relation/20447701",
+          "display": "Umeanyar, Seririt, Buleleng, Bali, 81153, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Ungasan, Badung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.8271087,
+        "lng": 115.1570907
+      },
+      "kandidat": [
+        {
+          "nama": "Ungasan",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.8271087,
+          "lng": 115.1570907,
+          "kecamatan": "Kuta Selatan",
+          "kabupaten": "Badung",
+          "state": "Bali",
+          "osm": "relation/20447917",
+          "display": "Ungasan, Kuta Selatan, Badung, Bali, 80362, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Wongaya Gede, Tabanan": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.3766083,
+        "lng": 115.1026308
+      },
+      "kandidat": [
+        {
+          "nama": "Wongaya Gede",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.3766083,
+          "lng": 115.1026308,
+          "kecamatan": "Penebel",
+          "kabupaten": "Tabanan",
+          "state": "Bali",
+          "osm": "relation/20447307",
+          "display": "Wongaya Gede, Penebel, Tabanan, Bali, 82152, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Yangapi, Bangli": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.4003372,
+        "lng": 115.3861857
+      },
+      "kandidat": [
+        {
+          "nama": "Yangapi",
+          "jenis": "village",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.4003372,
+          "lng": 115.3861857,
+          "kecamatan": "Tembuku",
+          "kabupaten": "Bangli",
+          "state": "Bali",
+          "osm": "relation/20447844",
+          "display": "Yangapi, Tembuku, Bangli, Bali, 80671, Indonesia"
+        }
+      ],
+      "alasan": "desa",
+      "sumber": "nominatim"
+    },
+    "Yangbatu, Denpasar": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Yeh Embang, Jembrana": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Yehpoh, Karangasem": {
+      "status": "gagal",
+      "titik": null,
+      "kandidat": [],
+      "alasan": "tidak-ditemukan",
+      "sumber": "nominatim"
+    },
+    "Nusa Ceningan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6997653,
+        "lng": 115.4514739
+      },
+      "kandidat": [
+        {
+          "nama": "Nusa Ceningan",
+          "jenis": "island",
+          "kat": "place",
+          "tipe": "island",
+          "lat": -8.6997653,
+          "lng": 115.4514739,
+          "kecamatan": "Nusa Penida",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/9904711",
+          "display": "Nusa Ceningan, Ceningan Kawan, Lembongan, Nusa Penida, Kabupaten Klungkung, Bali, 80771, Indonesia"
+        }
+      ],
+      "alasan": "pulau",
+      "sumber": "nominatim"
+    },
+    "Nusa Lembongan, Klungkung": {
+      "status": "ok",
+      "titik": {
+        "lat": -8.6787269,
+        "lng": 115.4575512
+      },
+      "kandidat": [
+        {
+          "nama": "Nusa Lembongan",
+          "jenis": "island",
+          "kat": "place",
+          "tipe": "island",
+          "lat": -8.6787269,
+          "lng": 115.4575512,
+          "kecamatan": "Nusa Penida",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/9830649",
+          "display": "Nusa Lembongan, Jungutbatu, Nusa Penida, Kabupaten Klungkung, Bali, 80771, Indonesia"
+        }
+      ],
+      "alasan": "pulau",
+      "sumber": "nominatim"
+    },
+    "Nusa Penida, Klungkung": {
+      "status": "ambigu",
+      "titik": null,
+      "kandidat": [
+        {
+          "nama": "Nusa Penida",
+          "jenis": "island",
+          "kat": "place",
+          "tipe": "island",
+          "lat": -8.7455877,
+          "lng": 115.5346805,
+          "kecamatan": "Nusa Penida",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/3236970",
+          "display": "Nusa Penida, Kabupaten Klungkung, Bali, Indonesia"
+        },
+        {
+          "nama": "Nusa Penida",
+          "jenis": "town",
+          "kat": "boundary",
+          "tipe": "administrative",
+          "lat": -8.7445295,
+          "lng": 115.535494,
+          "kecamatan": "Nusa Penida",
+          "kabupaten": "Kabupaten Klungkung",
+          "state": "Bali",
+          "osm": "relation/20447256",
+          "display": "Nusa Penida, Kabupaten Klungkung, Bali, Indonesia"
+        }
+      ],
+      "alasan": "pulau-dan-kecamatan",
+      "sumber": "nominatim"
+    }
+  }
+}

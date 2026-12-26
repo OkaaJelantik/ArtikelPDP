@@ -1,0 +1,121 @@
+{
+  "versi": 1,
+  "sumber": "HDX COD-AB Indonesia Admin 4 (OCHA/BPS) — ekstrak Bali; kode & nama wilayah mengikuti Kepmendagri (daftar kode Kemendagri, cahyadsn/wilayah 2026)",
+  "sumberGeometri": "HDX COD-AB Indonesia Admin 4 (OCHA/BPS)",
+  "sumberKode": "Kode Kemendagri, Kepmendagri No 300.2.2-2138 Tahun 2025 (cahyadsn/wilayah)",
+  "url": "https://data.humdata.org/dataset/cod-ab-idn",
+  "lisensi": "CC BY 3.0 IGO",
+  "atribusi": "Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4), CC BY 3.0 IGO",
+  "disederhanakan": "10%",
+  "total": 716,
+  "kabupaten": [
+    {
+      "kode": "5101",
+      "nama": "Kabupaten Jembrana",
+      "berkas": "5101.geojson",
+      "jumlah": 51,
+      "bbox": [
+        114.43158,
+        -8.46768,
+        114.93698,
+        -8.1608
+      ]
+    },
+    {
+      "kode": "5102",
+      "nama": "Kabupaten Tabanan",
+      "berkas": "5102.geojson",
+      "jumlah": 133,
+      "bbox": [
+        114.91545,
+        -8.63569,
+        115.21742,
+        -8.24172
+      ]
+    },
+    {
+      "kode": "5103",
+      "nama": "Kabupaten Badung",
+      "berkas": "5103.geojson",
+      "jumlah": 62,
+      "bbox": [
+        115.08411,
+        -8.84898,
+        115.25124,
+        -8.2402
+      ]
+    },
+    {
+      "kode": "5104",
+      "nama": "Kabupaten Gianyar",
+      "berkas": "5104.geojson",
+      "jumlah": 70,
+      "bbox": [
+        115.22522,
+        -8.65015,
+        115.37102,
+        -8.31355
+      ]
+    },
+    {
+      "kode": "5105",
+      "nama": "Kabupaten Klungkung",
+      "berkas": "5105.geojson",
+      "jumlah": 59,
+      "bbox": [
+        115.3536,
+        -8.81942,
+        115.62852,
+        -8.45994
+      ]
+    },
+    {
+      "kode": "5106",
+      "nama": "Kabupaten Bangli",
+      "berkas": "5106.geojson",
+      "jumlah": 72,
+      "bbox": [
+        115.23209,
+        -8.5249,
+        115.459,
+        -8.1408
+      ]
+    },
+    {
+      "kode": "5107",
+      "nama": "Kabupaten Karangasem",
+      "berkas": "5107.geojson",
+      "jumlah": 78,
+      "bbox": [
+        115.38996,
+        -8.55077,
+        115.71154,
+        -8.1666
+      ]
+    },
+    {
+      "kode": "5108",
+      "nama": "Kabupaten Buleleng",
+      "berkas": "5108.geojson",
+      "jumlah": 148,
+      "bbox": [
+        114.43205,
+        -8.38333,
+        115.45709,
+        -8.0614
+      ]
+    },
+    {
+      "kode": "5171",
+      "nama": "Kota Denpasar",
+      "berkas": "5171.geojson",
+      "jumlah": 43,
+      "bbox": [
+        115.17381,
+        -8.75251,
+        115.27458,
+        -8.59152
+      ]
+    }
+  ]
+}
