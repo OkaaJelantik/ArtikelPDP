@@ -11,6 +11,8 @@
     "crawl": "node src/cli.mjs crawl",
     "report": "node src/cli.mjs report",
     "export:web": "node src/cli.mjs export-web",
+    "geocode": "node src/cli.mjs geocode",
+    "batas:bangun": "node scripts/bangun-batas-wilayah.mjs",
     "web:dev": "npm --prefix web run dev",
     "web:build": "npm --prefix web run build",
     "web:test": "npm --prefix web run test",

@@ -56,6 +56,24 @@ Build tidak memanggil jaringan: font `Inter` dan `Source Serif 4` dibundel dari
 - Hanya Artikel `status = 'publish'` yang diekspor, urut tanggal terbaru lalu `id` terbesar.
 - `denganTitikLokasi`/`tanpaTitikLokasi` dihitung dari field `titikLokasi`.
 
+## Peta & batas wilayah
+
+- `src/components/AreaPeta.tsx` — panel peta; memuat `index.json` batas wilayah lalu merender
+  `PetaBali` (Leaflet + tile OSM). Tidak ada pin/marker Artikel.
+- `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
+  dan memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah.
+- `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox.
+- `public/batas-wilayah/` — data statis turunan HDX COD-AB Admin 4 (OCHA/BPS, CC BY 3.0 IGO):
+  `index.json` + 9 file `<kodeKab>.geojson` (716 desa/kelurahan, disederhanakan 10% dengan
+  mapshaper `keep-shapes`, 44–219 KB per file). Tiap fitur berproperti
+  `{ kode, nama, kabupaten, kecamatan, kodeSumber }`; `kode` = kode Kemendagri resmi bertitik
+  (hasil pencocokan nama+kecamatan+kabupaten dengan daftar kode Kemendagri 2025; `kodeSumber` =
+  `adm4_srcid` HDX tanpa `ID`). Dimuat per kabupaten saat bbox kabupaten masuk viewport.
+- Atribusi tampil di kontrol atribusi Leaflet (© OpenStreetMap contributors + OCHA/BPS
+  CC BY 3.0 IGO) dan catatan footer panel peta.
+- `src/data/artikel.json` diisi `titikLokasi`/`region` oleh `node src/cli.mjs export-web`
+  memakai `data/geocoding/lokasi.json` + `public/batas-wilayah/`. Ekspor tidak memanggil jaringan.
+
 ## Struktur
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
@@ -63,7 +81,7 @@ Build tidak memanggil jaringan: font `Inter` dan `Source Serif 4` dibundel dari
 - `src/components/PanelNavigasi.tsx` — nav kiri: logo "Budaya" + item "Artikel" aktif.
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir.
 - `src/components/KartuArtikel.tsx` — kartu Artikel = tautan ke budayabali.com (tab baru).
-- `src/components/AreaPeta.tsx` — placeholder area peta (diganti tiket peta/Area).
+- `src/components/AreaPeta.tsx` — area peta (lihat "Peta & batas wilayah").
 - `src/lib/artikel.ts` — logika murni: format tanggal `id-ID`, lokasi tampil, urutan terbaru,
   nada warna kategori.
 - `src/components/ui/*` — komponen shadcn/ui (`button`, `card`, `badge`, `input`, `select`,

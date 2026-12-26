@@ -1,38 +1,79 @@
-import { Map } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { PetaBali } from '@/components/peta/PetaBali'
+import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 
 /**
- * Slot area peta (placeholder untuk tiket #5).
- * Tiket peta mengganti komponen ini dengan Leaflet + batas wilayah Bali;
- * Katalog sudah menyediakan tempatnya di sisi kanan Panel Daftar.
+ * Area peta Katalog: Leaflet + tile OpenStreetMap, batas desa/kelurahan Bali
+ * (HDX COD-AB Admin 4) yang dimuat per kabupaten, tanpa pin/marker Artikel.
  */
 export function AreaPeta() {
+  const [index, setIndex] = useState<IndexBatas | null>(null)
+
+  useEffect(() => {
+    let aktif = true
+    ambilIndexBatas()
+      .then((hasil) => {
+        if (aktif) setIndex(hasil)
+      })
+      .catch(() => {
+        // Peta tetap tampil dengan tile; batas wilayah dimuat bila index tersedia.
+      })
+    return () => {
+      aktif = false
+    }
+  }, [])
+
   return (
     <section
       aria-label="Area Peta"
       data-slot="slot-peta"
       className="relative hidden min-w-0 flex-1 overflow-hidden bg-map-sea lg:block"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,var(--map-boundary)_1px,transparent_1px),linear-gradient(to_bottom,var(--map-boundary)_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-1/2 h-[68%] w-[76%] -translate-x-1/2 -translate-y-1/2 rounded-[48%_52%_46%_54%/52%_44%_56%_48%] bg-map-land shadow-[inset_0_0_0_1px_var(--map-boundary),0_18px_40px_rgba(28,25,23,0.08)]"
-      />
+      <PetaBali index={index} />
 
-      <div className="relative flex h-full items-center justify-center p-8">
-        <div className="flex max-w-xs flex-col items-center gap-2 rounded-2xl border border-basalt/10 bg-white/90 px-6 py-5 text-center shadow-sm backdrop-blur-sm">
-          <span
-            aria-hidden="true"
-            className="flex size-10 items-center justify-center rounded-xl bg-terra-soft text-terra-dark"
-          >
-            <Map className="size-5" strokeWidth={1.7} />
-          </span>
-          <p className="font-serif text-base font-semibold text-basalt">Peta Bali</p>
-          <p className="text-xs leading-relaxed text-ink-muted">
-            Batas desa dan kelurahan segera hadir di sini untuk menjelajahi Artikel berdasarkan
-            wilayah.
+      {index ? (
+        <Badge
+          variant="secondary"
+          className="pointer-events-none absolute top-3 left-14 z-[500] h-auto rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm"
+        >
+          {index.total.toLocaleString('id-ID')} desa/kelurahan
+        </Badge>
+      ) : null}
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
+        <div className="pointer-events-auto max-w-[calc(100%-9rem)] rounded-lg border border-basalt/10 bg-white/90 px-3 py-2 text-[11px] leading-snug text-ink-muted shadow-sm backdrop-blur-sm">
+          <p>
+            <span className="font-medium text-ink-secondary">Batas wilayah:</span>{' '}
+            <a
+              href="https://data.humdata.org/dataset/cod-ab-idn"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              OCHA/BPS — HDX COD-AB Indonesia (Admin 4)
+            </a>
+            ,{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/3.0/igo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              CC BY 3.0 IGO
+            </a>
+          </p>
+          <p>
+            Peta: ©{' '}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              OpenStreetMap
+            </a>{' '}
+            contributors
           </p>
         </div>
       </div>

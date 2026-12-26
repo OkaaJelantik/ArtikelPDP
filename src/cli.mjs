@@ -20,7 +20,8 @@ const HELP = `artikelpdp — ${DB} (Artikel budayabali.com, locale ID)
   node src/cli.mjs verify [--dry] [--concurrency 20]   # buang Artikel yang sudah tidak publik
   node src/cli.mjs report [--json]
   node src/cli.mjs export [--out out/topik.json]
-  node src/cli.mjs export-web [--out web/src/data/artikel.json]  # data web statis untuk Katalog
+  node src/cli.mjs export-web [--out web/src/data/artikel.json] [--geocoding data/geocoding/lokasi.json] [--wilayah web/public/batas-wilayah]
+  node src/cli.mjs geocode [--refresh] [--out data/geocoding/lokasi.json]  # cache geocoding Lokasi (Nominatim)
   node src/cli.mjs init                                # siapkan DB Artikel
   node src/cli.mjs cats
 global: --db ${DB}
@@ -111,8 +112,25 @@ if (cmd === 'cats') {
   await report(openDb(DB), { json: !!flag('json'), exportFile: cmd === 'export' ? flag('out', 'out/topik.json') : null });
 } else if (cmd === 'export-web') {
   const { exportWeb, DEFAULT_WEB_DATA_FILE } = await import('./lib/export-web.mjs');
-  const hasil = exportWeb(openDb(DB), { outFile: flag('out', DEFAULT_WEB_DATA_FILE) });
+  const { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR, bacaGeocoding, muatWilayah } = await import('./lib/wilayah.mjs');
+  const geocodingFile = flag('geocoding', DEFAULT_GEOCODING_FILE);
+  const wilayahDir = flag('wilayah', DEFAULT_WILAYAH_DIR);
+  const hasil = exportWeb(openDb(DB), {
+    outFile: flag('out', DEFAULT_WEB_DATA_FILE),
+    geocoding: bacaGeocoding(geocodingFile),
+    wilayah: muatWilayah(wilayahDir),
+  });
   console.log(`export-web: ${hasil.outFile} — ${hasil.totalArtikel} Artikel (${hasil.denganTitikLokasi} dengan Titik Lokasi, ${hasil.tanpaTitikLokasi} tanpa Titik Lokasi)`);
+} else if (cmd === 'geocode') {
+  const { geocodeLokasi, DEFAULT_GEOCODING_FILE } = await import('./lib/geocode.mjs');
+  const db = openDb(DB);
+  const lokasi = db.prepare('SELECT DISTINCT lokasi FROM artikel WHERE lokasi IS NOT NULL ORDER BY lokasi').all().map((r) => r.lokasi);
+  const hasil = await geocodeLokasi(lokasi, {
+    cacheFile: flag('out', DEFAULT_GEOCODING_FILE),
+    refresh: !!flag('refresh'),
+    log: (m) => console.log(m),
+  });
+  console.log(`geocode: ${hasil.total} nilai Lokasi — ${hasil.ok} ok, ${hasil.ambigu} ambigu, ${hasil.gagal} gagal (${hasil.request} request Nominatim, ${hasil.cacheHit} cache hit)`);
 } else if (cmd === 'init') {
   openDb(DB);
   console.log('db siap:', DB);
