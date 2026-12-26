@@ -10,3 +10,4 @@ data/uji*.db
 *.db-journal
 .DS_Store
 .agents/
+prototypes/

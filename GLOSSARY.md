@@ -1,0 +1,37 @@
+# ArtikelPDP
+
+Konteks data artikel budaya Bali dari budayabali.com yang disajikan sebagai katalog web dengan eksplorasi area di peta.
+
+## Language
+
+**Artikel**:
+Entri budaya Bali yang sudah terbit di budayabali.com dan menjadi satu-satunya unit data yang disimpan serta ditampilkan.
+_Avoid_: Post, konten, entri draft
+
+**Lokasi**:
+Metadata daerah asal Artikel berupa nama tempat, misalnya "Tamblingan, Buleleng". Nilai "Bali (Umum)" berarti Artikel tidak menunjuk daerah spesifik.
+_Avoid_: Alamat, wilayah
+
+**Titik Lokasi**:
+Koordinat hasil geocoding dari Lokasi yang dipakai untuk menentukan apakah sebuah Artikel berada di dalam Area.
+_Avoid_: Pin, marker
+
+**Area**:
+Region administratif yang sedang dipilih pengguna di peta; satu-satunya cara memfilter Artikel berdasarkan geografi. Hanya satu Area yang aktif pada satu waktu.
+_Avoid_: Pin, kotak, marker
+
+**Region**:
+Wilayah administratif Bali level desa/kelurahan yang batasnya digambar di peta dan bisa diklik untuk menjadi Area.
+_Avoid_: Daerah, kabupaten
+
+**Katalog**:
+Tampilan daftar Artikel yang bisa difilter, diurutkan, dan dicari, berdampingan dengan peta.
+_Avoid_: Sidebar, katalog hotel
+
+**Panel Daftar**:
+Panel berisi kartu-kartu Artikel. Saat panel ini ditutup, Area disembunyikan dan digantikan badge hitungan.
+_Avoid_: Sidebar
+
+**Badge Area**:
+Label di tengah Area yang menampilkan jumlah Artikel yang lolos filter aktif di Area tersebut saat Panel Daftar ditutup. Badge bisa diklik untuk membuka kembali Panel Daftar dan menampilkan Area.
+_Avoid_: Pin, label harga

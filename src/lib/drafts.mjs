@@ -117,11 +117,15 @@ export async function importDrafts(draftDb, { file, sheet, gid, siteDb = null, t
     }
   }
 
+  const existingRows = draftDb.prepare('SELECT judul, lokasi FROM draft').all();
+  const prevKeys = new Set(existingRows.map((r) => topicKey(r.judul)));
+  const prevLokasi = new Map(existingRows.filter((r) => r.lokasi != null).map((r) => [topicKey(r.judul), r.lokasi]));
+
   const seenKeys = isSheetSync
     ? new Map()
-    : new Map(draftDb.prepare('SELECT id, judul FROM draft').all().map((r) => [topicKey(r.judul), r.judul]));
+    : new Map(existingRows.map((r) => [topicKey(r.judul), r.judul]));
   const items = [];
-  const total = { acc: 0, masuk: 0, terbitExact: 0, mirip: 0, tanpaJudul: 0 };
+  const total = { acc: 0, masuk: 0, baru: 0, terbitExact: 0, mirip: 0, tanpaJudul: 0 };
 
   for (const b of batches) {
     const rows = splitDelimited(b.text);
@@ -148,10 +152,12 @@ export async function importDrafts(draftDb, { file, sheet, gid, siteDb = null, t
             if (similarity(title, a.judul) >= threshold) { total.mirip++; break; }
           }
         }
+        if (!prevKeys.has(key)) { total.baru++; prevKeys.add(key); }
         items.push({
           title,
           kategori: s.kategori >= 0 ? normKategori(r[s.kategori]) : null,
           author: namaIdx >= 0 ? (r[namaIdx] || '').trim() || null : null,
+          lokasi: prevLokasi.get(key) ?? null,
         });
         masuk++;
       }

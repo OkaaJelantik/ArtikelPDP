@@ -6,10 +6,12 @@ Dua file database terpisah dengan penamaan kolom & kategori yang konsisten:
 
 ```sql
 -- data/artikel.db
-artikel(id, kategori, judul, ringkasan, penulis, tanggal, status, sumber, url, kunci, diperbarui)
+artikel(id, kategori, judul, ringkasan, penulis, tanggal, status, sumber, url, kunci, diperbarui, lokasi)
+artikel_fts(judul, lokasi, ringkasan)  -- FTS5 trigram, auto-sync via trigger
 
 -- data/draft.db
-draft(id, kategori, judul, penulis)
+draft(id, kategori, judul, penulis, lokasi)
+draft_fts(judul, lokasi)               -- FTS5 trigram, auto-sync via trigger
 ```
 
 ## Pakai
@@ -20,6 +22,7 @@ node src/cli.mjs crawl --full                # sweep arsip penuh ke data/artikel
 npm run draft                                # rerun sinkronisasi spreadsheet (ACC) → data/draft.db
 node src/cli.mjs draft --sheet "<url-lain>"  # opsional ganti URL sheet lain
 node src/cli.mjs draft --file data/draft.csv
+node src/cli.mjs topik --q tamblingan --tabel artikel --limit 10
 node src/cli.mjs topik --kategori Pura --tabel draft --limit 20
 node src/cli.mjs report
 node src/cli.mjs export                      # out/topik.json + out/topik.md
