@@ -58,6 +58,10 @@ setelan dashboard; `.vercelignore` membuang `data/`, `src/`, `scripts/`, `test/`
 `package.json`, `web/package*.json`, `web/src`, `web/public`, `web/index.html`, serta config
 Vite/TS. Tidak ada rewrite SPA: aplikasi memakai query string di root.
 
+Situs produksi: <https://artikelpdp.vercel.app> — proyek Vercel `artikelpdp`
+(`Okaa's projects`), terhubung ke GitHub `OkaaJelantik/ArtikelPDP` dengan branch produksi
+`main`.
+
 Alur publikasi (tanpa database hosted, kredensial runtime, atau scheduler):
 
 ```bash
@@ -80,7 +84,8 @@ serta `web/public/batas-wilayah/` sudah berupa file statis yang di-commit. Setia
 `main` memicu build & deploy produksi. Versi Node mengikuti `engines` di root `package.json`
 (`>=22.12.0`, syarat Vite 8).
 
-Langkah satu kali saat proyek Vercel pertama kali dibuat (setelah `vercel login`):
+Proyek `artikelpdp` sudah tertaut ke GitHub repo ini. Langkah berikut hanya bila proyek
+Vercel dibuat ulang dari nol (setelah `vercel login`):
 
 ```bash
 vercel login                         # sekali, interaktif di browser
@@ -97,7 +102,7 @@ mengaturnya; koneksi Git yang dibuat saat impor langsung mengaktifkan deploy oto
 Verifikasi setelah push/deploy: buka URL produksi, pastikan katalog termuat, `/?area=51.04.02.2007`
 menampilkan Area, dan aset `batas-wilayah/index.json` + file `5104.geojson` dapat diambil
 (mis. `curl -sI <url>/batas-wilayah/index.json`), serta atribusi OCHA/BPS dan OpenStreetMap
-tampil di peta. Jangan menulis URL produksi di dokumen sebelum domain nyata ada.
+tampil di peta.
 
 Atribusi yang wajib tampil: "Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4),
 CC BY 3.0 IGO" dan "© OpenStreetMap contributors" (kontrol atribusi Leaflet di desktop dan
