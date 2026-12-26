@@ -12,3 +12,4 @@ data/uji*.db
 .agents/
 prototypes/
 .vercel/
+.env*
