@@ -1,15 +1,37 @@
 import { ScrollArea } from '@/components/ui/scroll-area'
 import type { Artikel } from '@/types'
 import { jumlahLokasiUmum, LOKASI_UMUM } from '@/lib/artikel'
+import type { KategoriCount, SortArtikel } from '@/lib/katalog'
 import { KartuArtikel } from '@/components/KartuArtikel'
+import { FilterKatalog } from '@/components/FilterKatalog'
+import { PesanKosong } from '@/components/PesanKosong'
 
 export interface PanelDaftarProps {
   artikel: Artikel[]
   totalArtikel?: number
+  kategoriTersedia: readonly KategoriCount[]
+  kategoriTerpilih: readonly string[]
+  onKategoriChange: (kategori: string[]) => void
+  q: string
+  onQChange: (q: string) => void
+  sort: SortArtikel
+  onSortChange: (sort: SortArtikel) => void
+  onReset: () => void
 }
 
 /** Panel Daftar: judul katalog + daftar kartu Artikel yang bisa digulir. */
-export function PanelDaftar({ artikel, totalArtikel = artikel.length }: PanelDaftarProps) {
+export function PanelDaftar({
+  artikel,
+  totalArtikel = artikel.length,
+  kategoriTersedia,
+  kategoriTerpilih,
+  onKategoriChange,
+  q,
+  onQChange,
+  sort,
+  onSortChange,
+  onReset,
+}: PanelDaftarProps) {
   const jumlahUmum = jumlahLokasiUmum(artikel)
 
   return (
@@ -31,12 +53,26 @@ export function PanelDaftar({ artikel, totalArtikel = artikel.length }: PanelDaf
         </p>
       </header>
 
+      <FilterKatalog
+        kategoriTersedia={kategoriTersedia}
+        kategoriTerpilih={kategoriTerpilih}
+        onKategoriChange={onKategoriChange}
+        q={q}
+        onQChange={onQChange}
+        sort={sort}
+        onSortChange={onSortChange}
+      />
+
       <ScrollArea className="min-h-0 flex-1">
-        <ul aria-label="Daftar Artikel" className="flex flex-col gap-3 px-4 pb-5">
-          {artikel.map((a) => (
-            <KartuArtikel key={a.id} artikel={a} />
-          ))}
-        </ul>
+        {artikel.length === 0 ? (
+          <PesanKosong kategori={kategoriTerpilih} q={q} onReset={onReset} />
+        ) : (
+          <ul aria-label="Daftar Artikel" className="flex flex-col gap-3 px-4 pb-5">
+            {artikel.map((a) => (
+              <KartuArtikel key={a.id} artikel={a} />
+            ))}
+          </ul>
+        )}
       </ScrollArea>
     </section>
   )
