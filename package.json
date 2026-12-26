@@ -4,10 +4,18 @@
   "private": true,
   "type": "module",
   "description": "Scraper kategori/artikel budayabali.com (badge-category, post-title, post-summary, item-meta-author)",
-  "bin": { "artikelpdp": "src/cli.mjs" },
+  "bin": {
+    "artikelpdp": "src/cli.mjs"
+  },
   "scripts": {
     "crawl": "node src/cli.mjs crawl",
-    "report": "node src/cli.mjs report"
+    "report": "node src/cli.mjs report",
+    "export:web": "node src/cli.mjs export-web",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:test": "npm --prefix web run test",
+    "typecheck": "npm --prefix web run typecheck",
+    "test": "node --test test/*.test.mjs && npm --prefix web run test"
   },
   "dependencies": {
     "cheerio": "^1.2.0"

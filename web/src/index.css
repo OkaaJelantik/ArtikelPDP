@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Token desain "Lontar & Peta" (prototypes/worker-1/DESIGN-NOTES.md) */
+:root {
+    --basalt: #1C1917;
+    --basalt-elev: #2D2825;
+    --ivory: #FAF8F4;
+    --parchment: #F2EDE4;
+    --ink-secondary: #47423C;
+    --ink-muted: #5E574F;
+    --terra: #B44B2A;
+    --terra-dark: #8C361B;
+    --terra-soft: #F9EBE5;
+    --segara: #1C5A52;
+    --segara-soft: #E5F2F0;
+    --map-sea: #DCE9EE;
+    --map-land: #F4F0E7;
+    --map-boundary: #B7AC99;
+    --hairline: #00000017;
+
+    /* Pemetaan ke variabel tema shadcn */
+    --background: var(--ivory);
+    --foreground: var(--basalt);
+    --card: #FFFFFF;
+    --card-foreground: var(--basalt);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--basalt);
+    --primary: var(--terra);
+    --primary-foreground: #FFFFFF;
+    --secondary: var(--parchment);
+    --secondary-foreground: var(--ink-secondary);
+    --muted: var(--parchment);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--terra-soft);
+    --accent-foreground: var(--terra-dark);
+    --destructive: #B42318;
+    --border: var(--hairline);
+    --input: #00000026;
+    --ring: var(--terra);
+    --chart-1: var(--terra);
+    --chart-2: var(--segara);
+    --chart-3: var(--basalt);
+    --chart-4: var(--map-boundary);
+    --chart-5: var(--ink-muted);
+    --radius: 0.75rem;
+    --sidebar: var(--basalt);
+    --sidebar-foreground: var(--ivory);
+    --sidebar-primary: var(--terra);
+    --sidebar-primary-foreground: var(--ivory);
+    --sidebar-accent: var(--basalt-elev);
+    --sidebar-accent-foreground: var(--ivory);
+    --sidebar-border: #FFFFFF1A;
+    --sidebar-ring: var(--terra);
+}
+
+@theme inline {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+    --font-heading: var(--font-serif);
+
+    --color-basalt: var(--basalt);
+    --color-ivory: var(--ivory);
+    --color-parchment: var(--parchment);
+    --color-ink-secondary: var(--ink-secondary);
+    --color-ink-muted: var(--ink-muted);
+    --color-terra: var(--terra);
+    --color-terra-dark: var(--terra-dark);
+    --color-terra-soft: var(--terra-soft);
+    --color-segara: var(--segara);
+    --color-segara-soft: var(--segara-soft);
+    --color-map-sea: var(--map-sea);
+    --color-map-land: var(--map-land);
+    --color-map-boundary: var(--map-boundary);
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    html {
+        @apply font-sans;
+    }
+    body {
+        @apply bg-background text-foreground antialiased;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+    }
+}

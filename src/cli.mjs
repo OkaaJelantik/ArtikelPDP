@@ -20,6 +20,7 @@ const HELP = `artikelpdp — ${DB} (Artikel budayabali.com, locale ID)
   node src/cli.mjs verify [--dry] [--concurrency 20]   # buang Artikel yang sudah tidak publik
   node src/cli.mjs report [--json]
   node src/cli.mjs export [--out out/topik.json]
+  node src/cli.mjs export-web [--out web/src/data/artikel.json]  # data web statis untuk Katalog
   node src/cli.mjs init                                # siapkan DB Artikel
   node src/cli.mjs cats
 global: --db ${DB}
@@ -108,6 +109,10 @@ if (cmd === 'cats') {
 } else if (cmd === 'report' || cmd === 'export') {
   const { report } = await import('./lib/report.mjs');
   await report(openDb(DB), { json: !!flag('json'), exportFile: cmd === 'export' ? flag('out', 'out/topik.json') : null });
+} else if (cmd === 'export-web') {
+  const { exportWeb, DEFAULT_WEB_DATA_FILE } = await import('./lib/export-web.mjs');
+  const hasil = exportWeb(openDb(DB), { outFile: flag('out', DEFAULT_WEB_DATA_FILE) });
+  console.log(`export-web: ${hasil.outFile} — ${hasil.totalArtikel} Artikel (${hasil.denganTitikLokasi} dengan Titik Lokasi, ${hasil.tanpaTitikLokasi} tanpa Titik Lokasi)`);
 } else if (cmd === 'init') {
   openDb(DB);
   console.log('db siap:', DB);
