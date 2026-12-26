@@ -112,7 +112,8 @@ if (cmd === 'cats') {
   await report(openDb(DB), { json: !!flag('json'), exportFile: cmd === 'export' ? flag('out', 'out/topik.json') : null });
 } else if (cmd === 'export-web') {
   const { exportWeb, DEFAULT_WEB_DATA_FILE } = await import('./lib/export-web.mjs');
-  const { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR, bacaGeocoding, muatWilayah } = await import('./lib/wilayah.mjs');
+  const { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR } = await import('./lib/paths.mjs');
+  const { bacaGeocoding, muatWilayah } = await import('./lib/wilayah.mjs');
   const geocodingFile = flag('geocoding', DEFAULT_GEOCODING_FILE);
   const wilayahDir = flag('wilayah', DEFAULT_WILAYAH_DIR);
   const hasil = exportWeb(openDb(DB), {
@@ -122,7 +123,8 @@ if (cmd === 'cats') {
   });
   console.log(`export-web: ${hasil.outFile} — ${hasil.totalArtikel} Artikel (${hasil.denganTitikLokasi} dengan Titik Lokasi, ${hasil.tanpaTitikLokasi} tanpa Titik Lokasi)`);
 } else if (cmd === 'geocode') {
-  const { geocodeLokasi, DEFAULT_GEOCODING_FILE } = await import('./lib/geocode.mjs');
+  const { DEFAULT_GEOCODING_FILE } = await import('./lib/paths.mjs');
+  const { geocodeLokasi } = await import('./lib/geocode.mjs');
   const db = openDb(DB);
   const lokasi = db.prepare('SELECT DISTINCT lokasi FROM artikel WHERE lokasi IS NOT NULL ORDER BY lokasi').all().map((r) => r.lokasi);
   const hasil = await geocodeLokasi(lokasi, {

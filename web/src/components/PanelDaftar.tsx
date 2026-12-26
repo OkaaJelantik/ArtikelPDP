@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 import type { Artikel } from '@/types'
 import { jumlahLokasiUmum, LOKASI_UMUM } from '@/lib/artikel'
 import type { KategoriCount, SortArtikel } from '@/lib/katalog'
@@ -11,7 +11,6 @@ import { PesanKosong } from '@/components/PesanKosong'
 
 export interface PanelDaftarProps {
   artikel: Artikel[]
-  totalArtikel?: number
   kategoriTersedia: readonly KategoriCount[]
   kategoriTerpilih: readonly string[]
   onKategoriChange: (kategori: string[]) => void
@@ -25,7 +24,7 @@ export interface PanelDaftarProps {
   /** Menutup Panel Daftar; Area tetap tersimpan dan Badge Area tampil di peta. */
   onTutup: () => void
   /** Nama Area aktif untuk tampilan (dari data batas); null bila tidak ada Area. */
-  areaNama?: string | null
+  namaArea?: string | null
   /**
    * `samping` = panel kiri desktop; `lembar` = isi bottom sheet ponsel
    * (lebar penuh, tanpa border kanan, dengan gagang seret dekoratif).
@@ -36,7 +35,6 @@ export interface PanelDaftarProps {
 /** Panel Daftar: judul katalog + daftar kartu Artikel yang bisa digulir. */
 export function PanelDaftar({
   artikel,
-  totalArtikel = artikel.length,
   kategoriTersedia,
   kategoriTerpilih,
   onKategoriChange,
@@ -47,7 +45,7 @@ export function PanelDaftar({
   onReset,
   onHapusAreaLihatSemua,
   onTutup,
-  areaNama = null,
+  namaArea = null,
   varian = 'samping',
 }: PanelDaftarProps) {
   const jumlahUmum = jumlahLokasiUmum(artikel)
@@ -79,7 +77,7 @@ export function PanelDaftar({
           </h1>
           <p className="text-xs text-ink-muted">
             <span className="font-semibold text-terra-dark">
-              {totalArtikel.toLocaleString('id-ID')} Artikel
+              {artikel.length.toLocaleString('id-ID')} Artikel
             </span>{' '}
             budaya Bali
             <span aria-hidden="true"> · </span>
@@ -115,7 +113,7 @@ export function PanelDaftar({
           <PesanKosong
             kategori={kategoriTerpilih}
             q={q}
-            area={areaNama}
+            namaArea={namaArea}
             onReset={onReset}
             onHapusAreaLihatSemua={onHapusAreaLihatSemua}
           />

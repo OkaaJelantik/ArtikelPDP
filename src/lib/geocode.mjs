@@ -1,9 +1,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { DEFAULT_GEOCODING_FILE } from './paths.mjs';
+import { norm, normKabupaten } from './normalisasi.mjs';
 
 export const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 export const NOMINATIM_USER_AGENT = 'ArtikelPDP/0.1 (geocoding metadata Lokasi Artikel; https://budayabali.com)';
-export const DEFAULT_GEOCODING_FILE = 'data/geocoding/lokasi.json';
 export const DEFAULT_DELAY_MS = 1100;
 
 // Nama kabupaten/kota Bali yang dikenal (dinormalisasi). `karangasem` dari situs
@@ -13,12 +14,13 @@ const KABUPATEN_BALI = new Set([
   'karangasem', 'karang asem', 'buleleng', 'denpasar', 'kota denpasar',
 ]);
 
-const NORM = (s) => (s ?? '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Predikat jenis Lokasi: satu sumber aturan untuk kandidat & jaringan.
+function butuhNominatim(info) {
+  return info.jenis === 'spesifik';
+}
 
-/** Nama kabupaten tanpa prefiks "Kabupaten/Kota" → bentuk kanonik. */
-export function normKabupaten(s) {
-  const k = NORM(s).replace(/^(kabupaten|kab|kota) /, '');
-  return k === 'karang asem' ? 'karangasem' : k;
+function tanpaKandidat(info) {
+  return !butuhNominatim(info);
 }
 
 /**
@@ -30,7 +32,7 @@ export function normKabupaten(s) {
  */
 export function infoLokasi(nilai) {
   const teks = (nilai ?? '').trim();
-  if (!teks || NORM(teks) === 'bali umum') return { jenis: 'umum' };
+  if (!teks || norm(teks) === 'bali umum') return { jenis: 'umum' };
   const bagian = teks.split(',').map((s) => s.trim()).filter(Boolean);
   if (bagian.length >= 2) {
     const kab = normKabupaten(bagian[1]);
@@ -71,11 +73,11 @@ function kandidatDari(c) {
 function kelompokPerKecamatan(kandidat, info, tipe) {
   const cocok = kandidat.filter((c) => c.state === 'Bali'
     && info.kab === normKabupaten(c.kabupaten ?? '')
-    && NORM(c.nama) === NORM(info.nama)
+    && norm(c.nama) === norm(info.nama)
     && tipe.includes(c.jenis));
   const perKecamatan = new Map();
   for (const c of cocok) {
-    const key = NORM(c.kecamatan ?? '');
+    const key = norm(c.kecamatan ?? '');
     if (!perKecamatan.has(key)) perKecamatan.set(key, []);
     perKecamatan.get(key).push(c);
   }
@@ -93,14 +95,13 @@ function kelompokPerKecamatan(kandidat, info, tipe) {
  */
 export function klasifikasiKandidat(nilai, kandidatMentah) {
   const info = infoLokasi(nilai);
-  const teks = (nilai ?? '').trim();
-  if (info.jenis === 'umum') {
-    return { status: 'gagal', titik: null, kandidat: [], alasan: 'umum', sumber: 'atribut' };
-  }
-  if (info.jenis === 'luar') {
-    return { status: 'gagal', titik: null, kandidat: [], alasan: 'luar-bali', sumber: 'atribut' };
-  }
-  if (info.jenis === 'kabupaten') {
+  if (tanpaKandidat(info)) {
+    if (info.jenis === 'umum') {
+      return { status: 'gagal', titik: null, kandidat: [], alasan: 'umum', sumber: 'atribut' };
+    }
+    if (info.jenis === 'luar') {
+      return { status: 'gagal', titik: null, kandidat: [], alasan: 'luar-bali', sumber: 'atribut' };
+    }
     return { status: 'ambigu', titik: null, kandidat: [], alasan: 'kabupaten-saja', sumber: 'atribut' };
   }
 
@@ -205,7 +206,7 @@ export async function geocodeLokasi(
     let entri;
 
     const info = infoLokasi(nilai);
-    if (info.jenis === 'umum' || info.jenis === 'luar' || info.jenis === 'kabupaten') {
+    if (tanpaKandidat(info)) {
       entri = klasifikasiKandidat(nilai, []);
     } else {
       if (sudahMinta) await sleep(delayMs);

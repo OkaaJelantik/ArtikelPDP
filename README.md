@@ -118,6 +118,11 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   `titikLokasi`; `ambigu`/`gagal`/null/"Bali (Umum)"/luar Bali tidak punya Titik Lokasi.
   Review manual: edit entri di cache (mis. ubah ke `"status": "ok"` + `titik: {lat,lng}` dan
   `"sumber": "manual"`); `--refresh` tidak menimpa entri manual.
+  Hasil review manual 13 nilai ambigu: **9 kabupaten-only** (Badung, Bangli, Buleleng,
+  Denpasar, Gianyar, Jembrana, Karangasem, Klungkung, Tabanan), **3 desa ganda**
+  (Baturiti, Beraban, Kukuh — masing-masing ditulis "…, Tabanan"), dan **1 pulau+kecamatan**
+  ("Nusa Penida, Klungkung"). Semuanya diputuskan tetap tanpa Titik Lokasi/Region karena
+  metadata tidak cukup menentukan satu desa/kelurahan; entri cache-nya tidak diubah.
 - **Batas wilayah**: 716 desa/kelurahan Bali dari HDX COD-AB Indonesia Admin 4 (OCHA/BPS,
   CC BY 3.0 IGO), disederhanakan dengan mapshaper (`10%`, `keep-shapes`) dan dipecah menjadi
   9 file per kabupaten/kota di `web/public/batas-wilayah/` (total ±1,1 MB, 44–219 KB per file)

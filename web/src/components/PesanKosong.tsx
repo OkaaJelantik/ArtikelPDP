@@ -5,7 +5,7 @@ export interface PesanKosongProps {
   kategori: readonly string[]
   q: string
   /** Nama Area aktif; null bila tidak ada Area yang menyaring. */
-  area?: string | null
+  namaArea?: string | null
   onReset: () => void
   /** Aksi "Hapus Area & Lihat Semua": menghapus Area dan mereset filter. */
   onHapusAreaLihatSemua?: () => void
@@ -21,15 +21,15 @@ function gabungPenyebab(penyebab: readonly string[]): string {
 export function PesanKosong({
   kategori,
   q,
-  area = null,
+  namaArea = null,
   onReset,
   onHapusAreaLihatSemua,
 }: PesanKosongProps) {
   const kataKunci = q.trim()
   const adaFilter = kategori.length > 0 || kataKunci.length > 0
-  const adaArea = Boolean(area)
+  const adaArea = Boolean(namaArea)
   const penyebab: string[] = []
-  if (adaArea) penyebab.push(`Area ${area}`)
+  if (adaArea) penyebab.push(`Area ${namaArea}`)
   if (kategori.length > 0) penyebab.push(`kategori ${kategori.join(', ')}`)
   if (kataKunci.length > 0) penyebab.push(`pencarian “${kataKunci}”`)
   const adaPenyebab = penyebab.length > 0

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ChevronUp, List } from 'lucide-react'
 import type { DataWeb } from '@/types'
 import { daftarKategori, filterArtikel, sortArtikel } from '@/lib/katalog'
@@ -7,7 +7,7 @@ import { parseStateUrl, serializeStateUrl, type KatalogState } from '@/lib/state
 import { adapterUrlBrowser, type AdapterUrlState } from '@/lib/adapter-url'
 import { adapterViewportBrowser, useSempit, type AdapterViewport } from '@/lib/adapter-viewport'
 import type { AdapterPeta, RegionDipilih } from '@/lib/adapter-peta'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 import { aksiAturUlangFilter, aksiHapusAreaLihatSemua, hitungJumlahBadgeArea } from '@/lib/panel-daftar'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
@@ -18,8 +18,6 @@ import { AreaPeta } from '@/components/AreaPeta'
 export interface KatalogProps {
   /** Data dari `web/src/data/artikel.json`; test menginjeksi fixture lewat props ini. */
   data: DataWeb
-  /** Slot peta statis (kompatibilitas); untuk peta interaktif gunakan `adapterPeta`. */
-  peta?: ReactNode
   /**
    * Adapter peta yang menerima state Area + panel (highlight, Badge Area,
    * jumlah Artikel Area, tata letak) dan callback
@@ -40,7 +38,6 @@ export interface KatalogProps {
 /** Kerangka Katalog: Panel Navigasi + Panel Daftar + area peta. */
 export function Katalog({
   data,
-  peta,
   adapterPeta,
   adapterUrl,
   adapterViewport,
@@ -121,7 +118,7 @@ export function Katalog({
   }
 
   const PetaInteraktif: AdapterPeta = adapterPeta ?? AreaPeta
-  const isiPeta = peta ?? (
+  const elemenPeta = (
     <PetaInteraktif
       area={state.area}
       namaArea={namaArea}
@@ -138,7 +135,6 @@ export function Katalog({
     return (
       <PanelDaftar
         artikel={artikel}
-        totalArtikel={data.totalArtikel}
         kategoriTersedia={kategoriTersedia}
         kategoriTerpilih={state.kategori}
         onKategoriChange={(kategori) => perbarui({ kategori })}
@@ -147,7 +143,7 @@ export function Katalog({
         onQChange={(q) => perbarui({ q }, { replace: true })}
         sort={state.sort}
         onSortChange={(sort) => perbarui({ sort })}
-        areaNama={state.area ? (namaArea ?? state.area) : null}
+        namaArea={state.area ? (namaArea ?? state.area) : null}
         onReset={() => perbarui(aksiAturUlangFilter(state))}
         onHapusAreaLihatSemua={() => perbarui(aksiHapusAreaLihatSemua(state))}
         onTutup={() => setPanelTerbuka(false)}
@@ -173,7 +169,7 @@ export function Katalog({
               : 'pb-[var(--tinggi-bilah-buka)]',
           )}
         >
-          {isiPeta}
+          {elemenPeta}
 
           {!panelTerbuka ? (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1100] flex p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
@@ -244,7 +240,7 @@ export function Katalog({
       <PanelNavigasi />
       <main className="flex min-w-0 flex-1">
         {panelTerbuka ? panelDaftar('samping') : null}
-        {isiPeta}
+        {elemenPeta}
       </main>
     </div>
   )

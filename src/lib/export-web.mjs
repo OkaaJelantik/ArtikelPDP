@@ -1,6 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR, bacaGeocoding, muatWilayah, regionUntukTitik } from './wilayah.mjs';
+import { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR } from './paths.mjs';
+import { infoLokasi } from './geocode.mjs';
+import { bacaGeocoding, muatWilayah, regionUntukTitik } from './wilayah.mjs';
 
 export const DEFAULT_WEB_DATA_FILE = 'web/src/data/artikel.json';
 
@@ -8,7 +10,11 @@ export const DEFAULT_WEB_DATA_FILE = 'web/src/data/artikel.json';
 // sengaja tidak dipakai: nilai ambigu menunggu review manual.
 const STATUS_BERI_TITIK = new Set(['ok']);
 
-function titikDariEntri(entri) {
+function titikDariEntri(lokasi, entri) {
+  // Aturan null/"Bali (Umum)"/luar Bali ditegakkan di sini, tidak hanya lewat
+  // status cache: entri manual yang keliru berstatus ok tetap tidak memberi titik.
+  const jenis = infoLokasi(lokasi).jenis;
+  if (jenis === 'umum' || jenis === 'luar') return null;
   if (!entri || !STATUS_BERI_TITIK.has(entri.status)) return null;
   const titik = entri.titik;
   if (!titik || typeof titik.lat !== 'number' || typeof titik.lng !== 'number') return null;
@@ -34,7 +40,7 @@ export function exportWeb(
      ORDER BY tanggal IS NULL, tanggal DESC, id DESC`,
   ).all();
   const artikel = rows.map((r) => {
-    const titikLokasi = r.lokasi == null ? null : titikDariEntri(geocoding[r.lokasi?.trim()]);
+    const titikLokasi = r.lokasi == null ? null : titikDariEntri(r.lokasi, geocoding[r.lokasi?.trim()]);
     const region = titikLokasi ? regionUntukTitik(titikLokasi, fitur) : null;
     return {
       id: r.id,

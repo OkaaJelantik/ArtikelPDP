@@ -147,25 +147,25 @@ function poligon(kode, nama, kabupaten, [barat, selatan, timur, utara]) {
 
 test('export-web mengisi Titik Lokasi dan Region dari cache geocoding serta data wilayah uji', (t) => {
   const { dir, db } = buatDb([
-    artikel({ id: 1, judul: 'Artikel Dalam Wilayah', tanggal: '2026-10-05', lokasi: 'Desa Uji, Kabupaten Uji' }),
-    artikel({ id: 2, judul: 'Artikel Ambigu', tanggal: '2026-10-04', lokasi: 'Desa Ganda, Kabupaten Uji' }),
+    artikel({ id: 1, judul: 'Artikel Dalam Wilayah', tanggal: '2026-10-05', lokasi: 'Desa Uji, Jembrana' }),
+    artikel({ id: 2, judul: 'Artikel Ambigu', tanggal: '2026-10-04', lokasi: 'Desa Ganda, Jembrana' }),
     artikel({ id: 3, judul: 'Artikel Umum', tanggal: '2026-10-03', lokasi: 'Bali (Umum)' }),
     artikel({ id: 4, judul: 'Artikel Kosong', tanggal: '2026-10-02', lokasi: null }),
     artikel({ id: 5, judul: 'Artikel Luar Bali', tanggal: '2026-10-01', lokasi: 'Jawa Timur' }),
-    artikel({ id: 6, judul: 'Artikel Luar Wilayah', tanggal: '2026-09-30', lokasi: 'Desa Luar, Kabupaten Uji' }),
+    artikel({ id: 6, judul: 'Artikel Luar Wilayah', tanggal: '2026-09-30', lokasi: 'Desa Luar, Jembrana' }),
   ]);
   t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
 
   const geocoding = {
-    'Desa Uji, Kabupaten Uji': { status: 'ok', titik: { lat: -8.5, lng: 115.2 } },
-    'Desa Ganda, Kabupaten Uji': { status: 'ambigu', titik: null, kandidat: [{ lat: -8.5, lng: 115.2 }] },
-    'Desa Luar, Kabupaten Uji': { status: 'ok', titik: { lat: -8.5, lng: 120 } },
+    'Desa Uji, Jembrana': { status: 'ok', titik: { lat: -8.5, lng: 115.2 } },
+    'Desa Ganda, Jembrana': { status: 'ambigu', titik: null, kandidat: [{ lat: -8.5, lng: 115.2 }] },
+    'Desa Luar, Jembrana': { status: 'ok', titik: { lat: -8.5, lng: 120 } },
     'Bali (Umum)': { status: 'gagal', titik: null, alasan: 'umum' },
     'Jawa Timur': { status: 'gagal', titik: null, alasan: 'luar-bali' },
   };
   const wilayah = {
     type: 'FeatureCollection',
-    features: [poligon('5101000001', 'Desa Uji', 'Kabupaten Uji', [115.1, -8.6, 115.3, -8.4])],
+    features: [poligon('51.01.01.0001', 'Desa Uji', 'Kabupaten Jembrana', [115.1, -8.6, 115.3, -8.4])],
   };
 
   const outFile = join(dir, 'artikel.json');
@@ -181,7 +181,7 @@ test('export-web mengisi Titik Lokasi dan Region dari cache geocoding serta data
 
   const perId = Object.fromEntries(json.artikel.map((a) => [a.id, a]));
   assert.deepEqual(perId[1].titikLokasi, { lat: -8.5, lng: 115.2 });
-  assert.deepEqual(perId[1].region, { kode: '5101000001', nama: 'Desa Uji' });
+  assert.deepEqual(perId[1].region, { kode: '51.01.01.0001', nama: 'Desa Uji' });
 
   for (const id of [2, 3, 4, 5]) {
     assert.equal(perId[id].titikLokasi, null, `Artikel ${id} tanpa Titik Lokasi`);
@@ -191,4 +191,43 @@ test('export-web mengisi Titik Lokasi dan Region dari cache geocoding serta data
   // Titik yang lolos geocoding tetapi di luar polygon Bali tetap punya Titik Lokasi, tanpa Region.
   assert.deepEqual(perId[6].titikLokasi, { lat: -8.5, lng: 120 });
   assert.equal(perId[6].region, null);
+});
+
+test('export-web menegakkan aturan null/umum/luar Bali walau cache manual berstatus ok', (t) => {
+  const { dir, db } = buatDb([
+    artikel({ id: 1, judul: 'Artikel Umum Palsu', tanggal: '2026-10-04', lokasi: 'Bali (Umum)' }),
+    artikel({ id: 2, judul: 'Artikel Luar Bali Palsu', tanggal: '2026-10-03', lokasi: 'Jawa Timur' }),
+    artikel({ id: 3, judul: 'Artikel Kabupaten Manual', tanggal: '2026-10-02', lokasi: 'Tabanan' }),
+    artikel({ id: 4, judul: 'Artikel Spesifik Manual', tanggal: '2026-10-01', lokasi: 'Desa Uji, Jembrana' }),
+  ]);
+  t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
+
+  // Cache manual yang keliru menandai semuanya ok: export-web tetap memeriksa infoLokasi.
+  const geocoding = {
+    'Bali (Umum)': { status: 'ok', titik: { lat: -8.5, lng: 115.2 }, sumber: 'manual' },
+    'Jawa Timur': { status: 'ok', titik: { lat: -8.5, lng: 115.2 }, sumber: 'manual' },
+    Tabanan: { status: 'ok', titik: { lat: -8.5, lng: 115.2 }, sumber: 'manual' },
+    'Desa Uji, Jembrana': { status: 'ok', titik: { lat: -8.5, lng: 115.2 }, sumber: 'manual' },
+  };
+  const wilayah = {
+    type: 'FeatureCollection',
+    features: [poligon('51.01.01.0001', 'Desa Uji', 'Kabupaten Jembrana', [115.1, -8.6, 115.3, -8.4])],
+  };
+
+  const outFile = join(dir, 'artikel.json');
+  const hasil = exportWeb(db, { outFile, geocoding, wilayah });
+  const json = JSON.parse(readFileSync(outFile, 'utf8'));
+  const perId = Object.fromEntries(json.artikel.map((a) => [a.id, a]));
+
+  for (const id of [1, 2]) {
+    assert.equal(perId[id].titikLokasi, null, `Artikel ${id} tidak boleh punya Titik Lokasi`);
+    assert.equal(perId[id].region, null, `Artikel ${id} tidak boleh punya Region`);
+  }
+  // jenis kabupaten/spesifik boleh memakai cache ok.
+  assert.deepEqual(perId[3].titikLokasi, { lat: -8.5, lng: 115.2 });
+  assert.deepEqual(perId[3].region, { kode: '51.01.01.0001', nama: 'Desa Uji' });
+  assert.deepEqual(perId[4].titikLokasi, { lat: -8.5, lng: 115.2 });
+  assert.deepEqual(perId[4].region, { kode: '51.01.01.0001', nama: 'Desa Uji' });
+  assert.equal(hasil.denganTitikLokasi, 2);
+  assert.equal(hasil.tanpaTitikLokasi, 2);
 });

@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { LABEL_SORT, SORT_ARTIKEL, type KategoriCount, type SortArtikel } from '@/lib/katalog'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 
 export interface FilterKatalogProps {
   kategoriTersedia: readonly KategoriCount[]

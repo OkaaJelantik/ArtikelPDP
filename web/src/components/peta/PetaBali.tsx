@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
 import * as L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Maximize2, Minus, Plus } from 'lucide-react'
@@ -6,6 +7,8 @@ import { Button } from '@/components/ui/button'
 import {
   BBOX_BALI,
   ambilBatasKabupaten,
+  atribusiBatasHtml,
+  atribusiOsmHtml,
   bboxBerpotongan,
   type IndexBatas,
   type KabupatenBatas,
@@ -50,6 +53,29 @@ function gayaFitur(
   return kode && area && panelTerbuka && kode === area ? GAYA_AREA_AKTIF : GAYA_BATAS
 }
 
+function BadgeArea({
+  jumlahArtikel,
+  onBuka,
+}: {
+  jumlahArtikel: number
+  onBuka: () => void
+}) {
+  return (
+    <Button
+      type="button"
+      aria-label={`Badge Area: ${jumlahArtikel} artikel`}
+      title={`Buka Panel Daftar — ${jumlahArtikel} artikel`}
+      onClick={(event) => {
+        event.stopPropagation()
+        onBuka()
+      }}
+      className="pointer-events-auto h-auto cursor-pointer rounded-full bg-terra px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-md ring-2 ring-white/80 transition hover:bg-terra-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-terra/50"
+    >
+      {jumlahArtikel} artikel
+    </Button>
+  )
+}
+
 export interface PetaBaliProps {
   index: IndexBatas | null
   /** Kode Region yang aktif sebagai Area, atau null. */
@@ -69,7 +95,8 @@ export interface PetaBaliProps {
 /**
  * Peta Bali Leaflet + tile OpenStreetMap. Batas desa/kelurahan dipecah per
  * kabupaten/kota dan baru di-fetch saat bbox kabupaten itu masuk viewport peta.
- * Tidak ada marker/pin Artikel. Polygon Region dapat diklik untuk menjadi Area.
+ * Tidak ada Titik Lokasi Artikel yang digambar di peta. Polygon Region dapat diklik
+ * untuk menjadi Area.
  */
 export function PetaBali({
   index,
@@ -134,12 +161,9 @@ export function PetaBali({
     })
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      attribution: atribusiOsmHtml(),
     }).addTo(peta)
-    peta.attributionControl.addAttribution(
-      'Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4), CC BY 3.0 IGO',
-    )
+    peta.attributionControl.addAttribution(atribusiBatasHtml())
     peta.fitBounds(BATAS_BALI, { padding: [12, 12] })
     petaRef.current = peta
     return () => {
@@ -264,18 +288,19 @@ export function PetaBali({
     const centroidArea = centroidRegionDariKoleksi(koleksi, area)
     if (!centroidArea) return
 
-    const tombol = document.createElement('button')
-    tombol.type = 'button'
-    tombol.className =
-      'absolute cursor-pointer rounded-full bg-terra px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-md ring-2 ring-white/80 transition hover:bg-terra-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-terra/50'
-    tombol.style.transform = 'translate(-50%, -50%)'
-    tombol.setAttribute('aria-label', `Badge Area: ${jumlahArtikelArea} artikel`)
-    tombol.title = `Buka Panel Daftar — ${jumlahArtikelArea} artikel`
-    tombol.textContent = `${jumlahArtikelArea} artikel`
+    const wadah = document.createElement('div')
+    wadah.style.transform = 'translate(-50%, -50%)'
+    const akar = createRoot(wadah)
+    akar.render(
+      <BadgeArea
+        jumlahArtikel={jumlahArtikelArea}
+        onBuka={() => bukaPanelRef.current?.()}
+      />,
+    )
 
     const ikon = L.divIcon({
       className: 'badge-area',
-      html: tombol,
+      html: wadah,
       iconSize: [0, 0],
       iconAnchor: [0, 0],
     })
@@ -285,15 +310,10 @@ export function PetaBali({
       keyboard: false,
       zIndexOffset: 1000,
     }).addTo(peta)
-    const buka = (event: Event) => {
-      event.stopPropagation()
-      bukaPanelRef.current?.()
-    }
-    tombol.addEventListener('click', buka)
 
     return () => {
-      tombol.removeEventListener('click', buka)
       penanda.remove()
+      queueMicrotask(() => akar.unmount())
     }
   }, [siap, panelTerbuka, area, jumlahArtikelArea, versiKoleksi])
 

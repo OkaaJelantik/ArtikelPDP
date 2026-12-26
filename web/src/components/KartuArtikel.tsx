@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import type { Artikel } from '@/types'
-import { cn } from '@/lib/utils'
+import { cn } from 'cn'
 import { formatTanggal, LOKASI_UMUM, lokasiTampil, nadaKategori, type NadaKategori } from '@/lib/artikel'
 
 const WARNA_KATEGORI: Record<NadaKategori, string> = {

@@ -1,10 +1,8 @@
 import type { ComponentType } from 'react'
+import type { Region } from '@/types'
 
-/** Region yang dipilih pengguna di peta; `nama` berasal dari fitur batas wilayah. */
-export interface RegionDipilih {
-  kode: string
-  nama: string
-}
+/** Region yang dipilih pengguna di peta; alias dari `Region` pada kontrak data web. */
+export type RegionDipilih = Region
 
 /**
  * Kontrak adapter peta Katalog. Produksi memakai `AreaPeta` (Leaflet); test

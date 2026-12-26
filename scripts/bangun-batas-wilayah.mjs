@@ -23,6 +23,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DEFAULT_WILAYAH_DIR } from '../src/lib/paths.mjs';
+import { normKabupaten, squash as squashBersama } from '../src/lib/normalisasi.mjs';
 
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -30,18 +32,15 @@ const arg = (name, def) => {
 };
 const HDX = arg('hdx');
 const KODE = arg('kode');
-const OUT = arg('out', 'web/public/batas-wilayah');
+const OUT = arg('out', DEFAULT_WILAYAH_DIR);
 const SIMPLIFY = arg('simplify', '10%');
 if (!HDX || !KODE) {
   console.error('Pemakaian: node scripts/bangun-batas-wilayah.mjs --hdx <bali_admin4.geojson> --kode <wilayah.sql> [--out dir] [--simplify 10%]');
   process.exit(1);
 }
 
-const norm = (s) => (s ?? '').toString().toLowerCase().normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-const alias = (s) => norm(s).replace(/^(kabupaten|kota|kab) /, '')
-  .replace(/karang asem/g, 'karangasem').replace(/nusapenida/g, 'nusa penida');
-const squash = (s) => alias(s).replace(/\s+/g, '');
+const alias = (s) => normKabupaten(s).replace(/nusapenida/g, 'nusa penida');
+const squash = (s) => squashBersama(alias(s));
 
 // Variasi ejaan HDX <-> daftar Kemendagri (kode resmi). Kunci: namanama HDX
 // dinormalkan (huruf kecil, spasi dibuang) di dalam kecamatan/kabupaten tsb.
@@ -77,9 +76,6 @@ const rows = [...sql.matchAll(/\('([0-9.]+)','((?:[^'\\]|\\.)*)'\)/g)]
   .map((m) => ({ kode: m[1], nama: m[2].replace(/\\'/g, "'").replace(/\\\\/g, '\\') }));
 const namaByKode = new Map(rows.map((r) => [r.kode, r.nama]));
 const desaResmi = rows.filter((r) => r.kode.startsWith('51.') && r.kode.split('.').length === 4);
-const petaKode = new Map(); // hindari duplikat nama dalam kecamatan
-for (const r of desaResmi) petaKode.set(r.kode, r);
-
 function cariKodeResmi(adm2, adm3, adm4) {
   const kab = alias(adm2);
   const kec = alias(adm3);

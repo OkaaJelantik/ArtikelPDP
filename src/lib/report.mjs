@@ -24,7 +24,7 @@ export function stats(db) {
     if (w.length > 2) firstWord[w] = (firstWord[w] || 0) + 1;
   }
   return {
-    total: pub, terbit: pub, span, perKat, perMonth,
+    terbit: pub, span, perKat, perMonth,
     pola: {
       kata_judul: { min: Math.min(...words), avg: Math.round(words.reduce((a, b) => a + b, 0) / (words.length || 1)), max: Math.max(...words), bucket },
       titik_dua: pct(titles.filter((t) => t.includes(':')).length, titles.length),

@@ -1,8 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-
-export const DEFAULT_GEOCODING_FILE = 'data/geocoding/lokasi.json';
-export const DEFAULT_WILAYAH_DIR = 'web/public/batas-wilayah';
+import { DEFAULT_GEOCODING_FILE, DEFAULT_WILAYAH_DIR } from './paths.mjs';
 
 /** Baca cache geocoding `{ lokasi: { status, titik, ... } }`. Mengembalikan map nilai Lokasi → entri. */
 export function bacaGeocoding(file = DEFAULT_GEOCODING_FILE) {

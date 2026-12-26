@@ -48,13 +48,13 @@ di [`../README.md`](../README.md) bagian "Publikasi ke Vercel".
   "tanpaTitikLokasi": 555,
   "artikel": [
     {
-      "id": 1071,
-      "kategori": "Desa Adat",
+      "id": 781,
+      "kategori": "Kisah",
       "judul": "…",
       "ringkasan": "…",
       "penulis": "…",
-      "tanggal": "2026-12-08",
-      "lokasi": null,
+      "tanggal": "2026-08-18",
+      "lokasi": "Bedulu, Gianyar",
       "url": "https://budayabali.com/id/…",
       "titikLokasi": { "lat": -8.5291115, "lng": 115.2970269 },
       "region": { "kode": "51.04.02.2007", "nama": "Bedulu" }
@@ -66,6 +66,10 @@ di [`../README.md`](../README.md) bagian "Publikasi ke Vercel".
 - Field Artikel mengikuti nama kolom DB; `titikLokasi` dan `region` adalah field turunan
   (camelCase) yang diisi dari cache geocoding + titik-dalam-poligon saat ekspor.
 - `titikLokasi`: `{ lat, lng }`; `region`: `{ kode, nama }` (kode Kemendagri).
+- Kontrak null/"Bali (Umum)"/luar Bali ditegakkan oleh `export-web` sendiri (memakai
+  `infoLokasi`), bukan hanya status cache: nilai `umum` atau `luar` selalu menghasilkan
+  `titikLokasi: null` dan `region: null`; `spesifik`/`kabupaten` boleh punya titik bila
+  cache berstatus `ok`. Tanpa `titikLokasi` selalu `region: null`.
 - Hanya Artikel `status = 'publish'` yang diekspor, urut tanggal terbaru lalu `id` terbesar.
 - `denganTitikLokasi`/`tanpaTitikLokasi` dihitung dari field `titikLokasi`.
 
@@ -100,8 +104,7 @@ Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal
 itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
 (`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea, onPilihRegion,
 onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop ini, sedangkan default-nya
-`AreaPeta` (Leaflet). Prop `peta` (ReactNode) tetap didukung sebagai slot statis untuk kompatibilitas
-(tanpa badge/bilah buka panel).
+`AreaPeta` (Leaflet). Tidak ada prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
 
 ## Tata letak responsif & seam viewport
 
@@ -136,7 +139,7 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   melonggarkan `clickTolerance` drag menjadi 8px agar tap jari yang bergeser sedikit tetap memilih
   Region (bukan dianggap geser peta); klik/tap dibatalkan saat peta benar-benar digeser. Klik/tap
   Region lain menggantikan Area, tap Region yang sama atau "Hapus Area" menghapusnya. Tidak ada
-  pin/marker Artikel, kotak bebas, atau perubahan teks atribusi OSM/OCHA.
+  Titik Lokasi Artikel yang digambar, kotak bebas, atau perubahan teks atribusi OSM/OCHA.
 - **Z-index**: `AreaPeta` memakai `isolate` sehingga pane/kontrol Leaflet (z-index internal) tidak
   bisa menimpa sheet (`z-50`); bilah "Buka Panel Daftar" di ponsel `z-[1100]`. Atribusi di ponsel
   hanya lewat kontrol atribusi Leaflet (© OpenStreetMap + OCHA/BPS CC BY 3.0 IGO); catatan footer
@@ -176,10 +179,14 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - `N` adalah jumlah Artikel yang lolos filter aktif (Area + kategori + pencarian; sort tidak
   memengaruhi), termasuk 0 → "0 artikel". Badge ikut berubah bila filter/Area berubah lewat URL
   (back/forward) saat panel tertutup.
-- Badge Area adalah overlay Leaflet (`L.marker` + `L.divIcon` berisi tombol) di centroid geometri
-  Region, sehingga tetap menempel saat peta digeser/di-zoom dan dapat diklik
-  (`aria-label` "Badge Area: N artikel"). Klik badge atau tombol "Buka Panel Daftar" di peta
+- Badge Area adalah overlay Leaflet (`L.marker` + `L.divIcon`) di centroid geometri Region; isinya
+  komponen shadcn/ui `Button` yang dirender ke elemen wadah lewat `createRoot` (bukan membuat
+  `<button>` dengan string kelas), sehingga tetap menempel saat peta digeser/di-zoom dan dapat
+  diklik (`aria-label` "Badge Area: N artikel"). Klik badge atau tombol "Buka Panel Daftar" di peta
   membuka kembali Panel Daftar dan menampilkan highlight Area. Default produksi tetap `AreaPeta`.
+- Header Panel Daftar menampilkan jumlah Artikel hasil filter yang sedang tampil (`artikel.length`)
+  dan jumlah `Bali (Umum)` di antara hasil itu (keduanya dari daftar yang sama, bukan total tanpa
+  filter).
 - Centroid dihitung dari geometri batas wilayah (centroid luas poligon/multipolygon, lubang
   dikurangkan), bukan tengah bbox, lewat `src/lib/centroid.ts`.
 - Empty state saat Area aktif + filter menghasilkan 0 Artikel menampilkan dua aksi:
@@ -198,8 +205,8 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   `PetaBali` (Leaflet + tile OSM). Overlay Area aktif (Badge nama Region + Button "Hapus Area",
   shadcn/ui) tampil di atas peta. Di desktop, tombol "Buka Panel Daftar" tampil di kiri atas saat
   Panel Daftar tertutup; di ponsel buka panel memakai bilah bawah milik `Katalog`. Catatan footer
-  atribusi hanya tampil di desktop (ponsel memakai kontrol atribusi Leaflet). Tidak ada
-  pin/marker Artikel dan tidak ada gambar kotak/polygon bebas.
+  atribusi (`AtribusiPeta`) hanya tampil di desktop (ponsel memakai kontrol atribusi Leaflet).
+  Tidak ada Titik Lokasi Artikel yang digambar dan tidak ada gambar kotak/polygon bebas.
 - `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
   memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah, serta
   membuat polygon Region dapat diklik/di-tap (kursor pointer, `interactive: true`, renderer kanvas
@@ -209,7 +216,10 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   dimuat walau belum masuk viewport), dan saat file kabupaten baru selesai dimuat belakangan.
   Saat panel tertutup, PetaBali menampilkan Badge Area di centroid Region (overlay Leaflet) dan
   memanggil `onBukaPanel` saat diklik.
-- `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox.
+- `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox, konstanta atribusi
+  (`ATRIBUSI_BATAS`/`ATRIBUSI_OSM`) + helper HTML tautan untuk kontrol atribusi Leaflet.
+- `src/components/AtribusiPeta.tsx` — catatan atribusi footer panel peta (OCHA/BPS CC BY 3.0 IGO
+  dan © OpenStreetMap contributors, ber-tautan), diuji tanpa Leaflet.
 - `public/batas-wilayah/` — data statis turunan HDX COD-AB Admin 4 (OCHA/BPS, CC BY 3.0 IGO):
   `index.json` + 9 file `<kodeKab>.geojson` (716 desa/kelurahan, disederhanakan 10% dengan
   mapshaper `keep-shapes`, 44–219 KB per file). Tiap fitur berproperti
@@ -224,7 +234,7 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 ## Struktur
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
-  `data`, slot `peta`, `adapterPeta`, `adapterUrl`, dan `adapterViewport` lewat props, serta
+  `data`, `adapterPeta`, `adapterUrl`, dan `adapterViewport` lewat props, serta
   menyimpan state lokal buka/tutup panel. Di sempit merender top bar, peta, bilah "Buka Panel
   Daftar", dan Sheet non-modal; di desktop merender panel samping. Panel Daftar hanya dirender
   saat terbuka.
@@ -244,8 +254,9 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - `src/lib/area.ts` — logika murni Area: validasi kode Kemendagri, kode kabupaten dari 4 digit
   awal, resolve nama Region dari data batas (`muatNamaRegion`).
 - `src/lib/adapter-peta.ts` — kontrak adapter peta (`AdapterPeta`, `PropsPetaAdapter`,
-  `RegionDipilih`). `PropsPetaAdapter` memuat `panelTerbuka`, `jumlahArtikelArea`, dan
-  `onBukaPanel` di samping `area`, `namaArea`, `onPilihRegion`, `onHapusArea`.
+  `RegionDipilih` yang merupakan alias `Region` dari `src/types.ts`). `PropsPetaAdapter` memuat
+  `panelTerbuka`, `jumlahArtikelArea`, dan `onBukaPanel` di samping `area`, `namaArea`,
+  `onPilihRegion`, `onHapusArea`.
 - `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.

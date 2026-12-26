@@ -34,9 +34,39 @@ export interface IndexBatas {
   kabupaten: KabupatenBatas[]
 }
 
-export const ATRIBUSI_BATAS =
-  'Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4), CC BY 3.0 IGO'
-export const ATRIBUSI_OSM = '© OpenStreetMap contributors'
+export const URL_ATRIBUSI_BATAS = 'https://data.humdata.org/dataset/cod-ab-idn'
+export const URL_LISENSI_ATRIBUSI = 'https://creativecommons.org/licenses/by/3.0/igo/'
+export const URL_ATRIBUSI_OSM = 'https://www.openstreetmap.org/copyright'
+
+export const ATRIBUSI_BATAS_SUMBER = 'OCHA/BPS — HDX COD-AB Indonesia (Admin 4)'
+export const ATRIBUSI_BATAS_LISENSI = 'CC BY 3.0 IGO'
+export const ATRIBUSI_OSM_NAMA = 'OpenStreetMap'
+
+export const ATRIBUSI_BATAS = `Batas wilayah: ${ATRIBUSI_BATAS_SUMBER}, ${ATRIBUSI_BATAS_LISENSI}`
+export const ATRIBUSI_OSM = `© ${ATRIBUSI_OSM_NAMA} contributors`
+
+const TAUTAN_ATRIBUSI = 'target="_blank" rel="noopener noreferrer"'
+
+/** HTML atribusi batas wilayah untuk kontrol atribusi Leaflet (tautan tetap aktif). */
+export function atribusiBatasHtml(): string {
+  return ATRIBUSI_BATAS
+    .replace(
+      ATRIBUSI_BATAS_SUMBER,
+      `<a href="${URL_ATRIBUSI_BATAS}" ${TAUTAN_ATRIBUSI}>${ATRIBUSI_BATAS_SUMBER}</a>`,
+    )
+    .replace(
+      ATRIBUSI_BATAS_LISENSI,
+      `<a href="${URL_LISENSI_ATRIBUSI}" ${TAUTAN_ATRIBUSI}>${ATRIBUSI_BATAS_LISENSI}</a>`,
+    )
+}
+
+/** HTML atribusi OpenStreetMap untuk kontrol atribusi Leaflet. */
+export function atribusiOsmHtml(): string {
+  return ATRIBUSI_OSM.replace(
+    ATRIBUSI_OSM_NAMA,
+    `<a href="${URL_ATRIBUSI_OSM}" ${TAUTAN_ATRIBUSI}>${ATRIBUSI_OSM_NAMA}</a>`,
+  )
+}
 
 /** Perkiraan bbox Bali (termasuk Nusa Penida) untuk tampilan awal peta. */
 export const BBOX_BALI: Bbox = [114.43, -8.85, 115.72, -8.06]

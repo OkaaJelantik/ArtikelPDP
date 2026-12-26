@@ -3,12 +3,13 @@ import { PanelLeftOpen, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PetaBali } from '@/components/peta/PetaBali'
+import { AtribusiPeta } from '@/components/AtribusiPeta'
 import type { PropsPetaAdapter } from '@/lib/adapter-peta'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 
 /**
  * Area peta Katalog: Leaflet + tile OpenStreetMap, batas desa/kelurahan Bali
- * (HDX COD-AB Admin 4) yang dimuat per kabupaten, tanpa pin/marker Artikel.
+ * (HDX COD-AB Admin 4) yang dimuat per kabupaten, tanpa menggambar Titik Lokasi Artikel.
  * Saat ada Area aktif, tampilkan label Area (dari data batas) + tombol hapus;
  * saat Panel Daftar tertutup, peta menampilkan Badge Area di centroid Region
  * dan bilah "Buka Panel Daftar".
@@ -127,40 +128,7 @@ export function AreaPeta({
 
       {sempit ? null : (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
-          <div className="pointer-events-auto max-w-[calc(100%-9rem)] rounded-lg border border-basalt/10 bg-white/90 px-3 py-2 text-[11px] leading-snug text-ink-muted shadow-sm backdrop-blur-sm">
-            <p>
-              <span className="font-medium text-ink-secondary">Batas wilayah:</span>{' '}
-              <a
-                href="https://data.humdata.org/dataset/cod-ab-idn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-              >
-                OCHA/BPS — HDX COD-AB Indonesia (Admin 4)
-              </a>
-              ,{' '}
-              <a
-                href="https://creativecommons.org/licenses/by/3.0/igo/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-              >
-                CC BY 3.0 IGO
-              </a>
-            </p>
-            <p>
-              Peta: ©{' '}
-              <a
-                href="https://www.openstreetmap.org/copyright"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-              >
-                OpenStreetMap
-              </a>{' '}
-              contributors
-            </p>
-          </div>
+          <AtribusiPeta />
         </div>
       )}
     </section>
