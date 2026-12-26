@@ -45,6 +45,65 @@ penulis, tanggal, lokasi, url` ditambah field nullable `titikLokasi` dan `region
 `dibuat`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. Ringkasan lengkap ada di
 [`web/README.md`](web/README.md).
 
+## Publikasi ke Vercel
+
+Web statis di-deploy dari repo yang sama. Root repo berisi pipeline Node (`src/`, `scripts/`,
+`data/`) dan subfolder `web/` berisi Vite+React. Konfigurasi build ada di `vercel.json`:
+Root Directory proyek = root repo, framework "Other" (`"framework": null`), install
+`npm --prefix web ci --include=dev`, build `npm --prefix web run build`, output `web/dist`.
+Dipilih konfigurasi di root (bukan Root Directory `web`) agar satu proyek Vercel memegang
+seluruh repo, alur `npm --prefix web ...` sama dengan skrip lokal, dan tidak perlu mengubah
+setelan dashboard; `.vercelignore` membuang `data/`, `src/`, `scripts/`, `test/`, `docs/`,
+`prototypes/`, `node_modules/` dari unggahan build. Yang dibutuhkan build hanya root
+`package.json`, `web/package*.json`, `web/src`, `web/public`, `web/index.html`, serta config
+Vite/TS. Tidak ada rewrite SPA: aplikasi memakai query string di root.
+
+Alur publikasi (tanpa database hosted, kredensial runtime, atau scheduler):
+
+```bash
+node src/cli.mjs crawl                 # 1. crawl lokal → data/artikel.db
+node src/cli.mjs stats                 # 2. lihat Artikel yang belum punya lokasi
+#    lengkapi metadata Lokasi lewat skill `isi-lokasi` (atau edit manual DB)
+node src/cli.mjs geocode               # 3. isi cache data/geocoding/lokasi.json (sekali, izinkan Nominatim)
+#    review entri status "ambigu" di cache; ubah ke "ok" + titik {lat,lng} + sumber "manual" bila perlu
+node src/cli.mjs export-web            # 4. tulis web/src/data/artikel.json (dengan titikLokasi + region)
+npm test && npm run typecheck && npm run web:build   # 5. pastikan semua lulus
+#    opsional: npm run web:preview lalu cek http://localhost:4173
+git add data/artikel.db data/geocoding/lokasi.json web/src/data/artikel.json
+git commit -m "<pesan>"                # 6. commit data (tambah web/public/batas-wilayah bila dibangun ulang)
+git push origin main                   # 7. push ke main → Vercel redeploy otomatis
+```
+
+`vercel.json` dan `.vercelignore` ikut di-commit. Build Vercel tidak menjalankan crawl,
+geocode, atau akses DB: `export-web` hanya dijalankan lokal dan `web/src/data/artikel.json`
+serta `web/public/batas-wilayah/` sudah berupa file statis yang di-commit. Setiap push ke
+`main` memicu build & deploy produksi. Versi Node mengikuti `engines` di root `package.json`
+(`>=22.12.0`, syarat Vite 8).
+
+Langkah satu kali saat proyek Vercel pertama kali dibuat (setelah `vercel login`):
+
+```bash
+vercel login                         # sekali, interaktif di browser
+vercel link --yes                    # tautkan root repo ke proyek Vercel (buat proyek bila belum ada)
+vercel git connect                   # hubungkan proyek ke GitHub, branch produksi main
+git push origin main                 # atau vercel deploy --prod untuk deploy manual pertama
+```
+
+Alternatif tanpa CLI: impor repo dari dashboard Vercel (Add New → Project), biarkan Root
+Directory di root repo, dan jangan menimpa Install/Build/Output karena `vercel.json` sudah
+mengaturnya; koneksi Git yang dibuat saat impor langsung mengaktifkan deploy otomatis dari
+`main`.
+
+Verifikasi setelah push/deploy: buka URL produksi, pastikan katalog termuat, `/?area=51.04.02.2007`
+menampilkan Area, dan aset `batas-wilayah/index.json` + file `5104.geojson` dapat diambil
+(mis. `curl -sI <url>/batas-wilayah/index.json`), serta atribusi OCHA/BPS dan OpenStreetMap
+tampil di peta. Jangan menulis URL produksi di dokumen sebelum domain nyata ada.
+
+Atribusi yang wajib tampil: "Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4),
+CC BY 3.0 IGO" dan "© OpenStreetMap contributors" (kontrol atribusi Leaflet di desktop dan
+ponsel, ditambah catatan footer panel peta di desktop; di ponsel catatan footer disembunyikan
+agar peta lega, tetapi atribusi Leaflet tetap tampil).
+
 ## Titik Lokasi, Region, dan peta
 
 - **Geocoding**: `node src/cli.mjs geocode` memanggil Nominatim

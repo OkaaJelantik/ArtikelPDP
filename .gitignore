@@ -11,3 +11,4 @@ data/uji*.db
 .DS_Store
 .agents/
 prototypes/
+.vercel/

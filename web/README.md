@@ -10,18 +10,31 @@ Data dimuat saat build dari `src/data/artikel.json`, hasil `node src/cli.mjs exp
 npm run export:web    # tulis ulang src/data/artikel.json dari data/artikel.db
 npm run web:dev       # dev server Vite
 npm run web:build     # typecheck + build ke web/dist
+npm run web:preview   # sajikan hasil build (http://localhost:4173) untuk cek statis
 npm run web:test      # Vitest (jsdom, @testing-library/react)
 npm run typecheck
 
 # atau langsung di web/
 npm run dev
 npm run build
+npm run preview
 npm run test
 npm run typecheck
 ```
 
 Build tidak memanggil jaringan: font `Inter` dan `Source Serif 4` dibundel dari
 `@fontsource-variable/*`, data berasal dari file statis yang di-commit.
+
+## Deploy Vercel
+
+`vercel.json` di root repo menjalankan `npm --prefix web ci --include=dev` lalu
+`npm --prefix web run build` dan menyajikan `web/dist` sebagai situs statis
+(`framework: null`). Root Directory proyek = root repo; `web/` tidak perlu dijadikan
+Root Directory terpisah. `.vercelignore` tidak mengunggah `data/`, `src/`, `scripts/`,
+`test/`, `docs/`, `prototypes/`, atau `node_modules/`. Tidak ada database hosted,
+environment variable runtime, rewrite SPA, atau cron; setiap push ke `main` memicu
+redeploy setelah crawl → `export-web` lokal di-commit. Alur lengkap dan verifikasi ada
+di [`../README.md`](../README.md) bagian "Publikasi ke Vercel".
 
 ## Kontrak data
 

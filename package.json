@@ -7,6 +7,9 @@
   "bin": {
     "artikelpdp": "src/cli.mjs"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "crawl": "node src/cli.mjs crawl",
     "report": "node src/cli.mjs report",
@@ -15,9 +18,11 @@
     "batas:bangun": "node scripts/bangun-batas-wilayah.mjs",
     "web:dev": "npm --prefix web run dev",
     "web:build": "npm --prefix web run build",
+    "web:preview": "npm --prefix web run preview",
     "web:test": "npm --prefix web run test",
     "typecheck": "npm --prefix web run typecheck",
-    "test": "node --test test/*.test.mjs && npm --prefix web run test"
+    "test": "node --test test/*.test.mjs && npm --prefix web run test",
+    "verify": "npm test && npm run typecheck && npm run web:build"
   },
   "dependencies": {
     "cheerio": "^1.2.0"

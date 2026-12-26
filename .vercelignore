@@ -1,0 +1,24 @@
+# Build Vercel hanya membutuhkan root package.json + web/ (Vite).
+# Pipeline Node lokal, data SQLite, dan artefak lain tidak ikut diunggah.
+/data/
+/src/
+/scripts/
+/test/
+/skills/
+/prototypes/
+/result/
+/Artikel/
+/docs/
+/out/
+/logs/
+/sandbox/
+/.agents/
+/node_modules/
+/web/node_modules/
+/web/dist/
+/web/coverage/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
