@@ -1,11 +1,11 @@
 ---
 name: isi-lokasi
-description: Mengisi metadata kolom `lokasi` (asal/daerah topik) secara inkremental untuk entri di `data/artikel.db` dan `data/draft.db` yang belum punya lokasi (`WHERE lokasi IS NULL`). Gunakan skill ini saat ada entri baru hasil scraping/sync, atau saat user meminta melengkapi, mengisi, atau mengecek metadata lokasi database artikel/draft.
+description: Mengisi metadata kolom `lokasi` (asal/daerah topik) secara inkremental untuk Artikel di `data/artikel.db` yang belum punya lokasi (`WHERE lokasi IS NULL`). Gunakan skill ini saat ada Artikel baru hasil crawl, atau saat user meminta melengkapi, mengisi, atau mengecek metadata lokasi Artikel.
 ---
 
 # Isi Metadata Lokasi (Inkremental)
 
-Skill ringkas untuk mengisi kolom `lokasi` pada tabel `artikel` (`data/artikel.db`) dan `draft` (`data/draft.db`) **hanya untuk baris yang masih kosong (`lokasi IS NULL`)**.
+Skill ringkas untuk mengisi kolom `lokasi` pada tabel `artikel` (`data/artikel.db`) **hanya untuk baris yang masih kosong (`lokasi IS NULL`)**.
 
 ## Aturan Utama
 
@@ -30,21 +30,16 @@ Skill ringkas untuk mengisi kolom `lokasi` pada tabel `artikel` (`data/artikel.d
 
 ```bash
 sqlite3 data/artikel.db "SELECT COUNT(*) FROM artikel WHERE lokasi IS NULL;"
-sqlite3 data/draft.db "SELECT COUNT(*) FROM draft WHERE lokasi IS NULL;"
 ```
 
-Jika keduanya `0`, langsung lapor ke user bahwa semua entri sudah memiliki `lokasi` dan berhenti.
+Jika hasilnya `0`, langsung lapor ke user bahwa semua Artikel sudah memiliki `lokasi` dan berhenti.
 
 ### 2. Ambil Batch Ringkas (`WHERE lokasi IS NULL`)
 
 Ambil secukupnya per batch (50–100 baris) agar konteks tetap ringan:
 
 ```bash
-# artikel.db
 sqlite3 -json data/artikel.db "SELECT id, kategori, judul, substr(ringkasan, 1, 250) AS ringkasan FROM artikel WHERE lokasi IS NULL ORDER BY id ASC LIMIT 100;"
-
-# draft.db
-sqlite3 -json data/draft.db "SELECT id, kategori, judul FROM draft WHERE lokasi IS NULL ORDER BY id ASC LIMIT 100;"
 ```
 
 ### 3. Klasifikasi Lokasi
@@ -60,8 +55,8 @@ Update sekaligus dalam satu transaksi dengan parameterized query (Node built-in 
 ```bash
 node -e '
 import { DatabaseSync } from "node:sqlite";
-const db = new DatabaseSync("data/artikel.db"); // atau data/draft.db
-const table = "artikel"; // atau "draft"
+const db = new DatabaseSync("data/artikel.db");
+const table = "artikel";
 const rows = [
   // [id, "Lokasi"]
 ];
@@ -78,6 +73,6 @@ Ulangi langkah 2–4 sampai target batch / seluruh `lokasi IS NULL` selesai.
 ## Format Laporan Akhir
 
 Tutup dengan ringkasan singkat:
-- Jumlah baris terupdate di `data/artikel.db` dan `data/draft.db`
-- Sisa baris `lokasi IS NULL` di masing-masing DB
+- Jumlah baris terupdate di `data/artikel.db`
+- Sisa baris `lokasi IS NULL` di `data/artikel.db`
 - Daftar singkat (jika ada) entri yang masih ragu / perlu konfirmasi user

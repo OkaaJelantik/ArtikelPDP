@@ -6,7 +6,6 @@
   "description": "Scraper kategori/artikel budayabali.com (badge-category, post-title, post-summary, item-meta-author)",
   "bin": { "artikelpdp": "src/cli.mjs" },
   "scripts": {
-    "draft": "node src/cli.mjs draft",
     "crawl": "node src/cli.mjs crawl",
     "report": "node src/cli.mjs report"
   },

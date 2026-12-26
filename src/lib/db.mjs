@@ -3,9 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { topicKey } from './parse.mjs';
 
-// Dua file database terpisah:
-// 1) data/artikel.db → tabel `artikel` (hasil scrap situs yang sudah publish)
-// 2) data/draft.db   → tabel `draft` (gabungan seluruh kelas dari spreadsheet, baris ACC saja: kategori, judul, penulis)
+// Satu file database: data/artikel.db → tabel `artikel` (hasil scrap situs yang sudah publish)
 export const SITE_SCHEMA = `
 PRAGMA journal_mode = WAL;
 PRAGMA busy_timeout = 5000;
@@ -26,20 +24,6 @@ CREATE TABLE IF NOT EXISTS artikel (
 CREATE UNIQUE INDEX IF NOT EXISTS ux_artikel_url   ON artikel(url) WHERE url IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS ux_artikel_kunci ON artikel(kunci, status);
 CREATE INDEX IF NOT EXISTS ix_artikel_kat ON artikel(kategori, tanggal DESC);
-`;
-
-export const DRAFT_SCHEMA = `
-PRAGMA journal_mode = WAL;
-PRAGMA busy_timeout = 5000;
-CREATE TABLE IF NOT EXISTS draft (
-  id       INTEGER PRIMARY KEY,
-  kategori TEXT,                      -- dinormalisasi konsisten dengan kategori tabel artikel
-  judul    TEXT NOT NULL,             -- dari kolom "Judul Artikel"
-  penulis  TEXT,                      -- dari kolom "Nama"
-  lokasi   TEXT                       -- asal/lokasi topik (diisi manual/via skill isi-lokasi)
-);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_draft_judul ON draft(judul);
-CREATE INDEX IF NOT EXISTS ix_draft_kat ON draft(kategori);
 `;
 
 function ensureColumn(db, table, col, def) {
@@ -87,16 +71,6 @@ export function openDb(path = 'data/artikel.db') {
   return db;
 }
 
-export function openDraftDb(path = 'data/draft.db') {
-  mkdirSync(dirname(path), { recursive: true });
-  const db = new DatabaseSync(path);
-  db.exec(DRAFT_SCHEMA);
-  ensureColumn(db, 'draft', 'lokasi', 'TEXT');
-  db.exec('CREATE INDEX IF NOT EXISTS ix_draft_lokasi ON draft(lokasi)');
-  ensureFts(db, 'draft', 'draft_fts', ['judul', 'lokasi']);
-  return db;
-}
-
 export function toFtsQuery(q) {
   return String(q || '').trim().split(/\s+/).filter(Boolean)
     .map((t) => `"${t.replace(/"/g, '""')}"`).join(' ');
@@ -129,15 +103,5 @@ export const maxTanggal = (db, kategori) =>
 
 export const knownUrls = (db) => new Set(db.prepare("SELECT url FROM artikel WHERE status='publish' AND url IS NOT NULL").all().map((r) => r.url));
 
-export function upsertDraft(db, d) {
-  db.prepare(`INSERT INTO draft (kategori,judul,penulis,lokasi)
-    VALUES (?,?,?,?)
-    ON CONFLICT(judul) DO UPDATE SET
-      kategori=excluded.kategori, penulis=excluded.penulis,
-      lokasi=COALESCE(draft.lokasi, excluded.lokasi)`)
-    .run(d.kategori ?? null, d.title, d.author ?? null, d.lokasi ?? null);
-  return 'draft';
-}
-
-export const countMissingLokasi = (db, table) =>
-  db.prepare(`SELECT COUNT(*) n FROM ${table} WHERE lokasi IS NULL`).get().n;
+export const countMissingLokasi = (db) =>
+  db.prepare('SELECT COUNT(*) n FROM artikel WHERE lokasi IS NULL').get().n;

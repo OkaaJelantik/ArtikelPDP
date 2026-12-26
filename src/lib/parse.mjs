@@ -85,7 +85,7 @@ export function parseArticle(html, url) {
   };
 }
 
-// kunci topik untuk pencocokan draft vs artikel terbit
+// kunci topik untuk dedupe & pencocokan Artikel
 export function topicKey(s) {
   return (s || '')
     .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
@@ -93,18 +93,4 @@ export function topicKey(s) {
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-}
-
-export function trigrams(s) {
-  const k = topicKey(s).replace(/\s/g, '');
-  const g = new Set();
-  for (let i = 0; i + 3 <= k.length; i++) g.add(k.slice(i, i + 3));
-  return g;
-}
-export function similarity(a, b) {
-  const A = trigrams(a), B = trigrams(b);
-  if (!A.size || !B.size) return 0;
-  let inter = 0;
-  for (const x of A) if (B.has(x)) inter++;
-  return inter / (A.size + B.size - inter);
 }

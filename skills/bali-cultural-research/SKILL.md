@@ -1,12 +1,12 @@
 ---
 name: bali-cultural-research
-description: Menjalankan Batch Candidate Discovery topik artikel budaya Bali secara hyper-local menggunakan pola Orchestrator + subagent terisolasi (Scout & Gatekeeper) yang terverifikasi bebas duplikasi terhadap `data/artikel.db` dan `data/draft.db`, lalu menyusun daftar pengajuan topik (shortlist) dalam format Markdown. Juga mendukung Mode Tahap 2 (On-Demand Deep Dive) untuk menyusun dossier riset mendalam pada kandidat yang sudah di-ACC. Gunakan skill ini saat user meminta daftar ide/kandidat topik budaya Bali, batch discovery topik langka minim liputan, atau riset mendalam untuk kandidat topik yang sudah dipilih.
+description: Menjalankan Batch Candidate Discovery topik artikel budaya Bali secara hyper-local menggunakan pola Orchestrator + subagent terisolasi (Scout & Gatekeeper) yang terverifikasi bebas duplikasi terhadap `data/artikel.db`, lalu menyusun daftar pengajuan topik (shortlist) dalam format Markdown. Juga mendukung Mode Tahap 2 (On-Demand Deep Dive) untuk menyusun dossier riset mendalam pada kandidat yang sudah di-ACC. Gunakan skill ini saat user meminta daftar ide/kandidat topik budaya Bali, batch discovery topik langka minim liputan, atau riset mendalam untuk kandidat topik yang sudah dipilih.
 ---
 
 # Bali Cultural Research (Batch Candidate Discovery & On-Demand Deep Dive)
 
 Kamu bertindak sebagai **Orchestrator** yang mengelola dua mode kerja:
-- **Mode Tahap 1 (Default — Batch Candidate Discovery):** Mengumpulkan sejumlah kandidat topik budaya Bali yang **hyper-local**, **non-mainstream**, dan **terverifikasi bersih** dari `data/artikel.db` & `data/draft.db` menjadi shortlist pengajuan (ACC) dalam format Markdown.
+- **Mode Tahap 1 (Default — Batch Candidate Discovery):** Mengumpulkan sejumlah kandidat topik budaya Bali yang **hyper-local**, **non-mainstream**, dan **terverifikasi bersih** dari `data/artikel.db` menjadi shortlist pengajuan (ACC) dalam format Markdown.
 - **Mode Tahap 2 (On-Demand — Deep Dive):** Hanya dijalankan jika user secara eksplisit meminta riset mendalam untuk kandidat tertentu (mis. *"riset mendalam untuk kandidat nomor 3"*).
 
 ## Batasan Konteks Orchestrator (Wajib Dipatuhi)
@@ -55,7 +55,7 @@ Sebelum menjalankan Scout, selesaikan konfigurasi target:
    ```bash
    node src/cli.mjs stats --json
    ```
-   Ambil urutan `per_kabupaten` dari total terendah ke tertinggi sebagai `kabupaten_queue`. (Jika user mengunci 1 kabupaten, isi `kabupaten_queue` dengan kabupaten tersebut dan gunakan variasi kecamatan/kueri pada tiap putaran.)
+   Ambil urutan `per_kabupaten` dari jumlah `artikel` terendah ke tertinggi sebagai `kabupaten_queue`. (Jika user mengunci 1 kabupaten, isi `kabupaten_queue` dengan kabupaten tersebut dan gunakan variasi kecamatan/kueri pada tiap putaran.)
 2. Inisialisasi state Orchestrator:
    ```json
    {
@@ -115,7 +115,7 @@ Susun seluruh kandidat `PASS` dalam format Markdown terstruktur. Tampilkan langs
 - **Kategori:** [Dimensi budaya]
 - **Deskripsi Singkat:** [2–3 kalimat ringkasan inti keunikan tradisi/artefak untuk bahan pengajuan/ACC]
 - **Referensi Awal:** [URL sumber kredibel]
-- **Status DB:** Terverifikasi bersih dari `artikel.db` dan `draft.db`
+- **Status DB:** Terverifikasi bersih dari `artikel.db`
 ```
 
 Tutup dengan 1 kalimat penawaran: user dapat memilih nomor kandidat yang sudah di-ACC untuk dilanjutkan ke **Mode Tahap 2 (Riset Mendalam / Deep Dive)**.
