@@ -62,26 +62,61 @@ State Katalog disimpan di query string agar tautan bisa dibagikan dan refresh/ba
 
 | Parameter | Nilai | Arti |
 | --- | --- | --- |
+| `area` | kode Kemendagri, mis. `51.04.02.2007` | Kode Region yang dipilih sebagai Area aktif. Hanya satu Area; tanpa `area` berarti tidak ada Area. |
 | `kategori` | `Pura,Tradisi` | Chip kategori terpilih (multi-pilih, OR antar chip). Kategori yang tampil hanya yang ada di data, urut jumlah lalu nama A–Z. |
 | `q` | teks bebas | Pencarian tidak peka huruf besar-kecil pada judul dan ringkasan Artikel. |
 | `sort` | `terbaru` \| `terlama` \| `judul` | Urutan daftar; `judul` memakai locale `id-ID`. Default `terbaru`. |
 
-Bentuk kanonik: `?kategori=Pura,Tradisi&q=...&sort=judul`. Nilai default tidak ditulis ke URL
-(`sort=terbaru`, `q` kosong, tanpa kategori) dan `sort` tak dikenal diabaikan. Saat halaman dibuka
-dengan URL non-kanonik, Katalog menulis ulang dengan `replaceState`. Perubahan chip kategori dan
-sort memakai `pushState`, sedangkan mengetik/menghapus pencarian memakai `replaceState` agar riwayat
-tidak dipenuhi tiap ketikan; `popstate` memulihkan state. Kategori diurutkan A–Z di URL. Parameter
-URL lain (mis. `area` untuk tiket #6) dipertahankan apa adanya.
+Bentuk kanonik: `?area=51.04.02.2007&kategori=Pura,Tradisi&q=...&sort=judul` (`area` lebih dulu,
+lalu `kategori`, `q`, `sort`). Nilai default tidak ditulis ke URL (`area` kosong, `sort=terbaru`,
+`q` kosong, tanpa kategori) dan `sort` tak dikenal diabaikan. Saat halaman dibuka dengan URL
+non-kanonik, Katalog menulis ulang dengan `replaceState`. Perubahan Area, chip kategori, dan sort
+memakai `pushState`, sedangkan mengetik/menghapus pencarian memakai `replaceState` agar riwayat
+tidak dipenuhi tiap ketikan; `popstate` memulihkan state. Kategori diurutkan A–Z di URL.
+Kode `area` yang bentuknya bukan kode Kemendagri valid (mis. `?area=abc`) diabaikan dan dibuang dari
+URL kanonik. Kode berformat valid yang tidak dikenal datanya (mis. `?area=51.99.99.9999`) tetap
+dianggap Area aktif: daftar kosong dengan empty state, nama Region jatuh ke kode, dan Area dapat
+dihapus — tidak pernah membuat aplikasi gagal. Parameter URL lain dipertahankan apa adanya setelah
+keempat parameter kanonik.
 
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
-itu dipakai `window.location.search` + `history` + `popstate`.
+itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
+(`AdapterPeta`) dengan props `{ area, namaArea, onPilihRegion, onHapusArea }`; test menginjeksi peta
+palsu lewat prop ini, sedangkan default-nya `AreaPeta` (Leaflet). Prop `peta` (ReactNode) tetap
+didukung sebagai slot statis untuk kompatibilitas.
+
+## Area dan Region
+
+- Mengklik polygon Region di peta menjadikan Region itu Area aktif: polygon di-highlight terakota
+  (`fill` + `stroke`) dan Panel Daftar langsung terfilter ke Artikel dengan
+  `region.kode === area`. Hanya satu Area aktif; klik Region lain menggantikan, klik Region yang
+  sama atau tombol "Hapus Area" menghapus Area (parameter `area` hilang dari URL).
+- Area digabung dengan filter kategori, pencarian, dan sort (#4). Artikel tanpa `region` (termasuk
+  "Bali (Umum)", `null`, atau luar Bali) hanya muncul saat tidak ada Area aktif. Saat Area aktif
+  dan hasil kosong, empty state menjelaskan Area sebagai penyebab dan kontrol Area tetap tampil;
+  aksi reset+hapus Area di empty state menyusul di #7.
+- Nama Region untuk tampilan di-resolve dari data batas, bukan dari daftar Artikel: 4 digit awal
+  kode desa menentukan file kabupaten (`51.04.02.2007` → `5104.geojson`), lalu nama diambil dari
+  fitur `kode` tersebut. Resolusi ini berjalan di `Katalog` terpisah dari kesiapan Leaflet,
+  sehingga nama Area tetap tampil walau peta belum selesai memuat; bila nama belum/tidak diketahui,
+  kode Area ditampilkan sebagai fallback.
+- `src/lib/area.ts` berisi logika murni validasi kode Area, ekstraksi kode kabupaten, pencarian
+  nama Region di koleksi batas, dan loader nama Region; `filterArtikel` di `src/lib/katalog.ts`
+  menerima `area`.
+
 ## Peta & batas wilayah
 
 - `src/components/AreaPeta.tsx` — panel peta; memuat `index.json` batas wilayah lalu merender
-  `PetaBali` (Leaflet + tile OSM). Tidak ada pin/marker Artikel.
+  `PetaBali` (Leaflet + tile OSM). Overlay Area aktif (Badge nama Region + Button "Hapus Area",
+  shadcn/ui) tampil di atas panel. Tidak ada pin/marker Artikel dan tidak ada gambar kotak/polygon
+  bebas.
 - `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
-  dan memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah.
+  memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah, serta
+  membuat polygon Region dapat diklik (kursor pointer, `interactive: true`) dan memanggil
+  `onPilihRegion`. Highlight Area aktif diterapkan ulang saat `area` berubah, saat Area dipulihkan
+  dari URL (kabupaten Area ikut dimuat walau belum masuk viewport), dan saat file kabupaten baru
+  selesai dimuat belakangan.
 - `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox.
 - `public/batas-wilayah/` — data statis turunan HDX COD-AB Admin 4 (OCHA/BPS, CC BY 3.0 IGO):
   `index.json` + 9 file `<kodeKab>.geojson` (716 desa/kelurahan, disederhanakan 10% dengan
@@ -107,11 +142,16 @@ itu dipakai `window.location.search` + `history` + `popstate`.
 - `src/lib/artikel.ts` — logika murni: format tanggal `id-ID`, lokasi tampil, urutan terbaru,
   nada warna kategori.
 - `src/lib/katalog.ts` — logika murni: daftar kategori, filter kategori+pencarian, sort.
+- `src/lib/area.ts` — logika murni Area: validasi kode Kemendagri, kode kabupaten dari 4 digit
+  awal, resolve nama Region dari data batas (`muatNamaRegion`).
+- `src/lib/adapter-peta.ts` — kontrak adapter peta (`AdapterPeta`, `PropsPetaAdapter`,
+  `RegionDipilih`).
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
 - `src/components/ui/*` — komponen shadcn/ui (`button`, `card`, `badge`, `input`, `select`,
   `scroll-area`, `sheet`, `separator`, `toggle-group`, `skeleton`) siap untuk tiket lanjutan.
-- `src/test/` — setup Vitest + fixture. Test Katalog merender dengan fixture lewat props.
+- `src/test/` — setup Vitest + fixture + adapter palsu (`adapter-url-palsu`, `peta-palsu`,
+  `fetch-batas`). Test Katalog merender dengan fixture lewat props.
 
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, segara, map-*).

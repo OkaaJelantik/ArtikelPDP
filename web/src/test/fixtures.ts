@@ -39,6 +39,71 @@ export const artikelLama: Artikel = {
   region: null,
 }
 
+export const artikelBeduluPura: Artikel = {
+  id: 20,
+  kategori: 'Pura',
+  judul: 'Artikel Bedulu Pura',
+  ringkasan: 'Ringkasan artikel Bedulu Pura.',
+  penulis: 'Penulis Bedulu',
+  tanggal: '2026-05-01',
+  lokasi: 'Bedulu, Gianyar',
+  url: 'https://budayabali.com/id/artikel-bedulu-pura',
+  titikLokasi: { lat: -8.5201, lng: 115.2901 },
+  region: { kode: '51.04.02.2007', nama: 'Bedulu' },
+}
+
+export const artikelBeduluTradisi: Artikel = {
+  id: 21,
+  kategori: 'Tradisi',
+  judul: 'Artikel Bedulu Tradisi',
+  ringkasan: 'Ringkasan artikel Bedulu Tradisi.',
+  penulis: 'Penulis Bedulu',
+  tanggal: '2025-01-01',
+  lokasi: 'Bedulu, Gianyar',
+  url: 'https://budayabali.com/id/artikel-bedulu-tradisi',
+  titikLokasi: { lat: -8.5202, lng: 115.2902 },
+  region: { kode: '51.04.02.2007', nama: 'Bedulu' },
+}
+
+export const artikelMasPura: Artikel = {
+  id: 22,
+  kategori: 'Pura',
+  judul: 'Artikel Mas Pura',
+  ringkasan: 'Ringkasan artikel Mas Pura.',
+  penulis: 'Penulis Mas',
+  tanggal: '2026-08-01',
+  lokasi: 'Mas, Gianyar',
+  url: 'https://budayabali.com/id/artikel-mas-pura',
+  titikLokasi: { lat: -8.5001, lng: 115.2601 },
+  region: { kode: '51.04.05.2002', nama: 'Mas' },
+}
+
+export const artikelUmumPura: Artikel = {
+  id: 23,
+  kategori: 'Pura',
+  judul: 'Artikel Umum Pura',
+  ringkasan: 'Ringkasan artikel umum.',
+  penulis: 'Penulis Umum',
+  tanggal: '2026-09-01',
+  lokasi: null,
+  url: 'https://budayabali.com/id/artikel-umum-pura',
+  titikLokasi: null,
+  region: null,
+}
+
+export const artikelLuarBaliPura: Artikel = {
+  id: 24,
+  kategori: 'Pura',
+  judul: 'Artikel Luar Bali Pura',
+  ringkasan: 'Ringkasan artikel luar Bali.',
+  penulis: 'Penulis Luar',
+  tanggal: '2026-06-01',
+  lokasi: 'Jawa Timur',
+  url: 'https://budayabali.com/id/artikel-luar-bali-pura',
+  titikLokasi: null,
+  region: null,
+}
+
 export function buatDataWeb(artikel: Artikel[] = [artikelLama, artikelBaru, artikelTengah]): DataWeb {
   return {
     dibuat: '2026-12-26T00:00:00.000Z',

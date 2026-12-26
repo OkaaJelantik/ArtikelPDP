@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { DataWeb } from '@/types'
 import { daftarKategori, filterArtikel, sortArtikel } from '@/lib/katalog'
+import { muatNamaRegion, normalisasiKodeArea } from '@/lib/area'
 import { parseStateUrl, serializeStateUrl, type KatalogState } from '@/lib/state-url'
 import { adapterUrlBrowser, type AdapterUrlState } from '@/lib/adapter-url'
+import type { AdapterPeta, RegionDipilih } from '@/lib/adapter-peta'
 import { PanelNavigasi } from '@/components/PanelNavigasi'
 import { PanelDaftar } from '@/components/PanelDaftar'
 import { AreaPeta } from '@/components/AreaPeta'
@@ -10,16 +12,23 @@ import { AreaPeta } from '@/components/AreaPeta'
 export interface KatalogProps {
   /** Data dari `web/src/data/artikel.json`; test menginjeksi fixture lewat props ini. */
   data: DataWeb
-  /** Slot area peta; tiket #5 dapat mengganti placeholder dengan peta interaktif. */
+  /** Slot peta statis (kompatibilitas); untuk peta interaktif gunakan `adapterPeta`. */
   peta?: ReactNode
+  /**
+   * Adapter peta yang menerima `area` + callback `onPilihRegion`/`onHapusArea`.
+   * Default: `AreaPeta` (Leaflet). Test menginjeksi peta palsu lewat prop ini.
+   */
+  adapterPeta?: AdapterPeta
   /** Adapter URL/history; default memakai window.location + history + popstate. */
   adapterUrl?: AdapterUrlState
 }
 
 /** Kerangka Katalog: Panel Navigasi + Panel Daftar + area peta. */
-export function Katalog({ data, peta, adapterUrl }: KatalogProps) {
+export function Katalog({ data, peta, adapterPeta, adapterUrl }: KatalogProps) {
   const adapter = useMemo(() => adapterUrl ?? adapterUrlBrowser(), [adapterUrl])
   const [state, setState] = useState<KatalogState>(() => parseStateUrl(adapter.baca()))
+  const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
+  const namaArea = state.area ? (namaPerArea[state.area] ?? null) : null
 
   useEffect(() => {
     const search = adapter.baca()
@@ -29,14 +38,35 @@ export function Katalog({ data, peta, adapterUrl }: KatalogProps) {
     return adapter.langgan(() => setState(parseStateUrl(adapter.baca())))
   }, [adapter])
 
+  // Nama Region untuk tampilan datang dari data batas, terpisah dari kesiapan peta.
+  useEffect(() => {
+    const kode = state.area
+    if (!kode || namaPerArea[kode]) return
+    let aktif = true
+    void muatNamaRegion(kode).then((nama) => {
+      if (aktif && nama) {
+        setNamaPerArea((sebelumnya) =>
+          sebelumnya[kode] === nama ? sebelumnya : { ...sebelumnya, [kode]: nama },
+        )
+      }
+    })
+    return () => {
+      aktif = false
+    }
+  }, [state.area, namaPerArea])
+
   const kategoriTersedia = useMemo(() => daftarKategori(data.artikel), [data.artikel])
   const artikel = useMemo(
     () =>
       sortArtikel(
-        filterArtikel(data.artikel, { kategori: state.kategori, q: state.q }),
+        filterArtikel(data.artikel, {
+          kategori: state.kategori,
+          q: state.q,
+          area: state.area,
+        }),
         state.sort,
       ),
-    [data.artikel, state.kategori, state.q, state.sort],
+    [data.artikel, state.kategori, state.q, state.area, state.sort],
   )
 
   function perbarui(perubahan: Partial<KatalogState>, opsi?: { replace?: boolean }) {
@@ -45,6 +75,31 @@ export function Katalog({ data, peta, adapterUrl }: KatalogProps) {
     const target = serializeStateUrl(baru)
     if (adapter.baca() !== target) adapter.tulis(target, opsi)
   }
+
+  function pilihRegion(region: RegionDipilih) {
+    const kode = normalisasiKodeArea(region.kode)
+    if (!kode) return
+    if (state.area === kode) {
+      hapusArea()
+      return
+    }
+    setNamaPerArea((sebelumnya) => ({ ...sebelumnya, [kode]: region.nama }))
+    perbarui({ area: kode })
+  }
+
+  function hapusArea() {
+    perbarui({ area: null })
+  }
+
+  const PetaInteraktif: AdapterPeta = adapterPeta ?? AreaPeta
+  const isiPeta = peta ?? (
+    <PetaInteraktif
+      area={state.area}
+      namaArea={namaArea}
+      onPilihRegion={pilihRegion}
+      onHapusArea={hapusArea}
+    />
+  )
 
   return (
     <div className="flex h-dvh overflow-hidden bg-ivory text-basalt">
@@ -61,9 +116,10 @@ export function Katalog({ data, peta, adapterUrl }: KatalogProps) {
           onQChange={(q) => perbarui({ q }, { replace: true })}
           sort={state.sort}
           onSortChange={(sort) => perbarui({ sort })}
+          areaNama={state.area ? (namaArea ?? state.area) : null}
           onReset={() => perbarui({ kategori: [], q: '', sort: 'terbaru' })}
         />
-        {peta ?? <AreaPeta />}
+        {isiPeta}
       </main>
     </div>
   )

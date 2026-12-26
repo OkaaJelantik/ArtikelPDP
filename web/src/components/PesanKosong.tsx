@@ -4,16 +4,27 @@ import { Button } from '@/components/ui/button'
 export interface PesanKosongProps {
   kategori: readonly string[]
   q: string
+  /** Nama Area aktif; null bila tidak ada Area yang menyaring. */
+  area?: string | null
   onReset: () => void
 }
 
+function gabungPenyebab(penyebab: readonly string[]): string {
+  if (penyebab.length <= 1) return penyebab.join('')
+  if (penyebab.length === 2) return `${penyebab[0]} dan ${penyebab[1]}`
+  return `${penyebab.slice(0, -1).join(', ')}, dan ${penyebab.at(-1)}`
+}
+
 /** Empty state Katalog: menjelaskan penyebab hasil kosong dan menawarkan reset filter. */
-export function PesanKosong({ kategori, q, onReset }: PesanKosongProps) {
+export function PesanKosong({ kategori, q, area = null, onReset }: PesanKosongProps) {
   const kataKunci = q.trim()
   const adaFilter = kategori.length > 0 || kataKunci.length > 0
+  const adaArea = Boolean(area)
   const penyebab: string[] = []
+  if (adaArea) penyebab.push(`Area ${area}`)
   if (kategori.length > 0) penyebab.push(`kategori ${kategori.join(', ')}`)
   if (kataKunci.length > 0) penyebab.push(`pencarian “${kataKunci}”`)
+  const adaPenyebab = penyebab.length > 0
 
   return (
     <div
@@ -27,11 +38,13 @@ export function PesanKosong({ kategori, q, onReset }: PesanKosongProps) {
         <SearchX className="size-5" strokeWidth={1.7} />
       </span>
       <h2 className="font-serif text-lg leading-snug font-semibold text-basalt">
-        {adaFilter ? 'Tidak ada Artikel yang cocok' : 'Belum ada Artikel'}
+        {adaPenyebab ? 'Tidak ada Artikel yang cocok' : 'Belum ada Artikel'}
       </h2>
       <p className="text-sm leading-relaxed text-ink-secondary">
-        {adaFilter
-          ? `Tidak ada Artikel untuk ${penyebab.join(' dan ')}. Coba ubah atau atur ulang filter.`
+        {adaPenyebab
+          ? `Tidak ada Artikel untuk ${gabungPenyebab(penyebab)}.${
+              adaFilter ? ' Coba ubah atau atur ulang filter.' : ' Coba pilih Region lain di peta.'
+            }`
           : 'Belum ada Artikel untuk ditampilkan.'}
       </p>
       {adaFilter ? (

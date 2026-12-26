@@ -8,8 +8,12 @@ import {
   ambilBatasKabupaten,
   bboxBerpotongan,
   type IndexBatas,
+  type KabupatenBatas,
   type KoleksiBatas,
+  type PropertiBatas,
 } from '@/lib/batas-wilayah'
+import { kodeKabupatenDariArea } from '@/lib/area'
+import type { RegionDipilih } from '@/lib/adapter-peta'
 
 const GAYA_BATAS: L.PathOptions = {
   color: '#B7AC99',
@@ -17,6 +21,15 @@ const GAYA_BATAS: L.PathOptions = {
   opacity: 0.95,
   fillColor: '#F4F0E7',
   fillOpacity: 0.35,
+}
+
+/** Area aktif: polygon utuh fill terakota + stroke (DESIGN-NOTES). */
+const GAYA_AREA_AKTIF: L.PathOptions = {
+  color: '#8C361B',
+  weight: 2,
+  opacity: 1,
+  fillColor: '#B44B2A',
+  fillOpacity: 0.45,
 }
 
 const BATAS_BALI = L.latLngBounds(
@@ -28,17 +41,39 @@ function tampilkanSeluruhBali(peta: L.Map | null) {
   peta?.fitBounds(BATAS_BALI, { padding: [12, 12] })
 }
 
+function gayaFitur(kode: string | undefined, area: string | null): L.PathOptions {
+  return kode && area && kode === area ? GAYA_AREA_AKTIF : GAYA_BATAS
+}
+
+export interface PetaBaliProps {
+  index: IndexBatas | null
+  /** Kode Region yang aktif sebagai Area, atau null. */
+  area: string | null
+  /** Dipanggil saat polygon Region diklik (klik region yang sama ditangani Katalog). */
+  onPilihRegion?: (region: RegionDipilih) => void
+}
+
 /**
  * Peta Bali Leaflet + tile OpenStreetMap. Batas desa/kelurahan dipecah per
  * kabupaten/kota dan baru di-fetch saat bbox kabupaten itu masuk viewport peta.
- * Tidak ada marker/pin Artikel. Pemilihan Region (klik) dikerjakan tiket #6.
+ * Tidak ada marker/pin Artikel. Polygon Region dapat diklik untuk menjadi Area.
  */
-export function PetaBali({ index }: { index: IndexBatas | null }) {
+export function PetaBali({ index, area, onPilihRegion }: PetaBaliProps) {
   const wadahRef = useRef<HTMLDivElement>(null)
   const petaRef = useRef<L.Map | null>(null)
-  const lapisanRef = useRef(new Map<string, L.GeoJSON>())
+  const lapisanRef = useRef(new Map<string, L.GeoJSON<PropertiBatas>>())
   const sedangDimuatRef = useRef(new Set<string>())
+  const muatKabupatenRef = useRef<((kab: KabupatenBatas) => Promise<void>) | null>(null)
+  const areaRef = useRef(area)
+  const pilihRef = useRef(onPilihRegion)
   const [siap, setSiap] = useState(false)
+
+  // Sinkronkan nilai terbaru ke ref lewat effect (bukan saat render) agar
+  // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
+  useEffect(() => {
+    areaRef.current = area
+    pilihRef.current = onPilihRegion
+  }, [area, onPilihRegion])
 
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
   // Di jsdom/lingkungan tanpa layout, peta tidak pernah dibuat.
@@ -93,40 +128,69 @@ export function PetaBali({ index }: { index: IndexBatas | null }) {
     const sedangDimuat = sedangDimuatRef.current
     const grup = L.layerGroup().addTo(peta)
 
-    const muatYangTerlihat = async () => {
-      const b = peta.getBounds()
-      const tampak = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] as const
-      for (const kab of index.kabupaten) {
-        if (lapisan.has(kab.kode) || sedangDimuat.has(kab.kode)) continue
-        if (!bboxBerpotongan(tampak, kab.bbox)) continue
-        sedangDimuat.add(kab.kode)
-        try {
-          const koleksi: KoleksiBatas = await ambilBatasKabupaten(kab.berkas)
-          if (!aktif) return
-          const lapisanKab = L.geoJSON(koleksi, {
-            style: GAYA_BATAS,
-            interactive: false,
-          })
-          lapisanKab.addTo(grup)
-          lapisan.set(kab.kode, lapisanKab)
-        } catch {
-          // Coba lagi saat peta digeser/di-zoom berikutnya.
-        } finally {
-          sedangDimuat.delete(kab.kode)
-        }
+    const muatKabupaten = async (kab: KabupatenBatas) => {
+      if (lapisan.has(kab.kode) || sedangDimuat.has(kab.kode)) return
+      sedangDimuat.add(kab.kode)
+      try {
+        const koleksi: KoleksiBatas = await ambilBatasKabupaten(kab.berkas)
+        if (!aktif) return
+        const lapisanKab = L.geoJSON<PropertiBatas>(koleksi, {
+          style: (fitur) => gayaFitur(fitur?.properties?.kode, areaRef.current),
+          interactive: true,
+          onEachFeature: (fitur, layer) => {
+            layer.on('click', () => {
+              const { kode, nama } = fitur.properties
+              if (!kode) return
+              pilihRef.current?.({ kode, nama })
+            })
+          },
+        })
+        lapisanKab.addTo(grup)
+        lapisan.set(kab.kode, lapisanKab)
+      } catch {
+        // Coba lagi saat peta digeser/di-zoom berikutnya.
+      } finally {
+        sedangDimuat.delete(kab.kode)
       }
     }
 
+    const muatYangTerlihat = () => {
+      const b = peta.getBounds()
+      const tampak = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] as const
+      for (const kab of index.kabupaten) {
+        if (!bboxBerpotongan(tampak, kab.bbox)) continue
+        void muatKabupaten(kab)
+      }
+    }
+
+    muatKabupatenRef.current = muatKabupaten
     void muatYangTerlihat()
     peta.on('moveend zoomend', muatYangTerlihat)
     return () => {
       aktif = false
+      muatKabupatenRef.current = null
       peta.off('moveend zoomend', muatYangTerlihat)
       grup.remove()
       lapisan.clear()
       sedangDimuat.clear()
     }
   }, [siap, index])
+
+  // Area yang dipulihkan dari URL tetap dimuat kabupatennya walau belum terlihat
+  // di viewport, sehingga highlight tidak menunggu peta digeser.
+  useEffect(() => {
+    if (!siap || !index || !area) return
+    const kodeKabupaten = kodeKabupatenDariArea(area)
+    if (!kodeKabupaten) return
+    const kabupaten = index.kabupaten.find((kab) => kab.kode === kodeKabupaten)
+    if (kabupaten) void muatKabupatenRef.current?.(kabupaten)
+  }, [siap, index, area])
+
+  // Highlight Area aktif baik yang dipilih lewat klik maupun dipulihkan dari URL,
+  // termasuk file kabupaten yang baru selesai dimuat belakangan.
+  useEffect(() => {
+    for (const lapisanKab of lapisanRef.current.values()) lapisanKab.resetStyle()
+  }, [area])
 
   return (
     <div className="absolute inset-0">

@@ -17,6 +17,8 @@ export interface PanelDaftarProps {
   sort: SortArtikel
   onSortChange: (sort: SortArtikel) => void
   onReset: () => void
+  /** Nama Area aktif untuk tampilan (dari data batas); null bila tidak ada Area. */
+  areaNama?: string | null
 }
 
 /** Panel Daftar: judul katalog + daftar kartu Artikel yang bisa digulir. */
@@ -31,6 +33,7 @@ export function PanelDaftar({
   sort,
   onSortChange,
   onReset,
+  areaNama = null,
 }: PanelDaftarProps) {
   const jumlahUmum = jumlahLokasiUmum(artikel)
 
@@ -65,7 +68,12 @@ export function PanelDaftar({
 
       <ScrollArea className="min-h-0 flex-1">
         {artikel.length === 0 ? (
-          <PesanKosong kategori={kategoriTerpilih} q={q} onReset={onReset} />
+          <PesanKosong
+            kategori={kategoriTerpilih}
+            q={q}
+            area={areaNama}
+            onReset={onReset}
+          />
         ) : (
           <ul aria-label="Daftar Artikel" className="flex flex-col gap-3 px-4 pb-5">
             {artikel.map((a) => (

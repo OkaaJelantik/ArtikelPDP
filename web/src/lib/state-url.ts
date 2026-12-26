@@ -1,10 +1,13 @@
 import { SORT_ARTIKEL, type SortArtikel } from '@/lib/katalog'
+import { normalisasiKodeArea } from '@/lib/area'
 
 export interface KatalogState {
   kategori: string[]
   q: string
   sort: SortArtikel
-  /** Parameter URL di luar state Katalog (mis. `area` dari #6), dipertahankan apa adanya. */
+  /** Kode Kemendagri Region yang dipilih sebagai Area, atau null bila tidak ada. */
+  area: string | null
+  /** Parameter URL di luar state Katalog, dipertahankan apa adanya. */
   parameterLain: Array<[string, string]>
 }
 
@@ -20,18 +23,32 @@ export function parseStateUrl(search: string): KatalogState {
     params.getAll('kategori').flatMap((nilai) => nilai.split(',')),
   )
   const sort = params.get('sort')
+  const area =
+    params
+      .getAll('area')
+      .map((nilai) => normalisasiKodeArea(nilai))
+      .find((nilai): nilai is string => nilai !== null) ?? null
   const parameterLain = [...params.entries()].filter(
-    ([kunci]) => kunci !== 'kategori' && kunci !== 'q' && kunci !== 'sort',
+    ([kunci]) => kunci !== 'kategori' && kunci !== 'q' && kunci !== 'sort' && kunci !== 'area',
   )
-  return { kategori, q: params.get('q') ?? '', sort: sortSah(sort) ? sort : 'terbaru', parameterLain }
+  return {
+    kategori,
+    q: params.get('q') ?? '',
+    sort: sortSah(sort) ? sort : 'terbaru',
+    area,
+    parameterLain,
+  }
 }
 
 /**
  * State → query string kanonik (termasuk tanda `?`), atau string kosong bila semua default.
- * Nilai default tidak ditulis ke URL. #6 menambahkan `area` di sini dan di parseStateUrl.
+ * Urutan kanonik: `area`, `kategori`, `q`, `sort`, lalu parameter lain. Nilai default
+ * tidak ditulis ke URL.
  */
 export function serializeStateUrl(state: KatalogState): string {
   const params = new URLSearchParams()
+  const area = normalisasiKodeArea(state.area)
+  if (area) params.set('area', area)
   const kategori = normalisasiKategori(state.kategori)
   if (kategori.length > 0) params.set('kategori', kategori.join(','))
   if (state.q !== '') params.set('q', state.q)

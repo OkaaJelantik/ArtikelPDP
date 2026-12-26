@@ -3,6 +3,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Katalog } from '@/components/Katalog'
 import { artikelBaru, artikelLama, artikelTengah, buatDataWeb } from '@/test/fixtures'
+import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 
 const data = buatDataWeb([artikelLama, artikelBaru, artikelTengah])
 
@@ -11,43 +12,6 @@ const judulKartu = () =>
   within(daftarArtikel())
     .getAllByRole('listitem')
     .map((li) => within(li).getByText(/^Artikel /).textContent)
-
-/** Adapter URL/history palsu: merekam riwayat dan bisa memutar back/forward. */
-function buatAdapterUrl(awal = '') {
-  let search = awal
-  const riwayat = [awal]
-  let posisi = 0
-  const pendengar = new Set<() => void>()
-
-  return {
-    adapter: {
-      baca: () => search,
-      tulis: (baru: string, opsi?: { replace?: boolean }) => {
-        if (opsi?.replace) {
-          riwayat[posisi] = baru
-        } else {
-          riwayat.splice(posisi + 1)
-          riwayat.push(baru)
-          posisi = riwayat.length - 1
-        }
-        search = baru
-      },
-      langgan: (listener: () => void) => {
-        pendengar.add(listener)
-        return () => {
-          pendengar.delete(listener)
-        }
-      },
-    },
-    riwayat: () => [...riwayat],
-    search: () => search,
-    pindahKe: (indeks: number) => {
-      posisi = indeks
-      search = riwayat[posisi]
-      pendengar.forEach((listener) => listener())
-    },
-  }
-}
 
 describe('Katalog', () => {
   it('menampilkan kartu Artikel dengan field lengkap dan urutan tanggal terbaru', () => {
@@ -195,12 +159,12 @@ describe('Katalog', () => {
   })
 
   it('mengabaikan sort tak dikenal, menulis URL kanonik tanpa default, dan mempertahankan parameter lain', () => {
-    const url = buatAdapterUrl('?sort=acak&area=51.04.02.2007&q=')
+    const url = buatAdapterUrl('?sort=acak&utm=abc&q=')
     render(<Katalog data={data} adapterUrl={url.adapter} />)
 
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Tengah', 'Artikel Lama'])
     expect(screen.getByRole('combobox', { name: 'Urutkan Artikel' })).toHaveTextContent('Terbaru')
-    expect(url.search()).toBe('?area=51.04.02.2007')
+    expect(url.search()).toBe('?utm=abc')
     expect(url.riwayat()).toHaveLength(1)
   })
 

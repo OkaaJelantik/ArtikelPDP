@@ -1,13 +1,17 @@
 import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { PetaBali } from '@/components/peta/PetaBali'
+import type { PropsPetaAdapter } from '@/lib/adapter-peta'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 
 /**
  * Area peta Katalog: Leaflet + tile OpenStreetMap, batas desa/kelurahan Bali
  * (HDX COD-AB Admin 4) yang dimuat per kabupaten, tanpa pin/marker Artikel.
+ * Saat ada Area aktif, tampilkan label Area (dari data batas) + tombol hapus.
  */
-export function AreaPeta() {
+export function AreaPeta({ area, namaArea, onPilihRegion, onHapusArea }: PropsPetaAdapter) {
   const [index, setIndex] = useState<IndexBatas | null>(null)
 
   useEffect(() => {
@@ -30,16 +34,37 @@ export function AreaPeta() {
       data-slot="slot-peta"
       className="relative hidden min-w-0 flex-1 overflow-hidden bg-map-sea lg:block"
     >
-      <PetaBali index={index} />
+      <PetaBali index={index} area={area} onPilihRegion={onPilihRegion} />
 
-      {index ? (
-        <Badge
-          variant="secondary"
-          className="pointer-events-none absolute top-3 left-14 z-[500] h-auto rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm"
-        >
-          {index.total.toLocaleString('id-ID')} desa/kelurahan
-        </Badge>
-      ) : null}
+      <div className="pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5">
+        {area ? (
+          <div className="pointer-events-auto flex items-center gap-1.5 rounded-md bg-white/90 p-1 pl-2 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm">
+            <Badge className="h-auto rounded-md bg-terra px-2 py-1 text-[11px] font-semibold text-primary-foreground">
+              Area aktif · {namaArea ?? area}
+            </Badge>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              title="Hapus Area"
+              onClick={onHapusArea}
+              className="h-7 gap-1 px-2 text-xs"
+            >
+              <X aria-hidden="true" className="size-3.5" />
+              Hapus Area
+            </Button>
+          </div>
+        ) : null}
+
+        {index ? (
+          <Badge
+            variant="secondary"
+            className="h-auto rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-secondary shadow-sm ring-1 ring-basalt/10"
+          >
+            {index.total.toLocaleString('id-ID')} desa/kelurahan
+          </Badge>
+        ) : null}
+      </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
         <div className="pointer-events-auto max-w-[calc(100%-9rem)] rounded-lg border border-basalt/10 bg-white/90 px-3 py-2 text-[11px] leading-snug text-ink-muted shadow-sm backdrop-blur-sm">

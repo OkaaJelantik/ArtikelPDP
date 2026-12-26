@@ -1,5 +1,6 @@
 import type { Artikel } from '@/types'
 import { urutkanArtikelTerbaru } from '@/lib/artikel'
+import { normalisasiKodeArea } from '@/lib/area'
 
 export const SORT_ARTIKEL = ['terbaru', 'terlama', 'judul'] as const
 export type SortArtikel = (typeof SORT_ARTIKEL)[number]
@@ -7,6 +8,8 @@ export type SortArtikel = (typeof SORT_ARTIKEL)[number]
 export interface FilterArtikel {
   kategori: readonly string[]
   q: string
+  /** Kode Area aktif; bila ada, hanya Artikel dengan `region.kode` itu yang lolos. */
+  area?: string | null
 }
 
 export interface KategoriCount {
@@ -27,14 +30,20 @@ export function daftarKategori(artikel: readonly Artikel[]): KategoriCount[] {
     .sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama, 'id-ID'))
 }
 
-/** Filter kategori (OR antar chip) dan pencarian teks judul/ringkasan. */
+/**
+ * Filter kategori (OR antar chip), pencarian teks judul/ringkasan, dan Area.
+ * Area aktif menyaring ke Artikel dengan Region yang sama; Artikel tanpa Region
+ * (`region: null`, termasuk "Bali (Umum)"/luar Bali) hanya lolos saat tidak ada Area.
+ */
 export function filterArtikel(artikel: readonly Artikel[], filter: FilterArtikel): Artikel[] {
   const kategori = new Set(filter.kategori.map((nama) => nama.trim()).filter(Boolean))
   const pakaiKategori = kategori.size > 0
   const q = filter.q.trim().toLocaleLowerCase('id-ID')
+  const area = normalisasiKodeArea(filter.area)
   return artikel.filter((a) => {
     const kategoriArtikel = a.kategori?.trim()
     if (pakaiKategori && !(kategoriArtikel && kategori.has(kategoriArtikel))) return false
+    if (area !== null && a.region?.kode !== area) return false
     if (q.length > 0) {
       const judul = a.judul.toLocaleLowerCase('id-ID')
       const ringkasan = (a.ringkasan ?? '').toLocaleLowerCase('id-ID')
