@@ -1,7 +1,6 @@
 import { BookOpen, Flower2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { pilihWaktuLastUpdated } from '@/lib/last-updated'
+import { LastUpdatedChip } from '@/components/LastUpdatedChip'
 
 export interface PanelNavigasiProps {
   /** true di layar sempit (< breakpoint `lg`): tampil sebagai top bar ringkas. */
@@ -45,7 +44,7 @@ function LabelLastUpdated({
   )
 }
 
-/** Panel Navigasi: panel kiri di desktop, top bar ringkas di layar sempit (v1). */
+/** Panel Navigasi: panel kiri di desktop (collapsed by default, tidak bisa diextend), top bar ringkas di layar sempit. */
 export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavigasiProps) {
   const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
 
@@ -76,17 +75,14 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
 
           {waktu ? <LabelLastUpdated waktu={waktu} ringkas /> : null}
 
-          <Button
-            asChild
-            variant="ghost"
-            aria-current="page"
-            className="h-8 shrink-0 gap-1.5 rounded-lg bg-sidebar-accent px-3 text-xs font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
+          <a
+            href="/"
+            aria-label="Beranda"
+            className="flex h-8 items-center gap-1.5 rounded-lg bg-sidebar-accent px-3 text-xs font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
           >
-            <a href="/">
-              <BookOpen className="size-4 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
-              Artikel
-            </a>
-          </Button>
+            <BookOpen className="size-4 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
+            <span>Artikel</span>
+          </a>
         </div>
       </nav>
     )
@@ -96,7 +92,7 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
     <nav
       aria-label="Panel Navigasi"
       data-tampilan="samping"
-      className="flex w-[84px] shrink-0 flex-col items-center gap-5 bg-sidebar px-3 py-5 text-sidebar-foreground"
+      className="flex w-[84px] shrink-0 flex-col items-center gap-3 bg-sidebar px-3 py-4 text-sidebar-foreground"
     >
       <a
         href="/"
@@ -110,24 +106,19 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
           <Flower2 className="size-5" strokeWidth={1.75} />
         </span>
         <span className="font-serif text-[11px] font-semibold tracking-wide">Budaya</span>
+
+        <a
+          href="/"
+          aria-label="Beranda"
+          className="flex flex-col items-center gap-1 rounded-xl bg-sidebar-accent px-2 py-2 text-[11px] font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
+        >
+          <BookOpen className="size-5 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
+          <span>Artikel</span>
+        </a>
       </a>
 
-      <Separator className="w-9 bg-sidebar-border" />
-
-      <Button
-        asChild
-        variant="ghost"
-        aria-current="page"
-        className="h-auto w-[60px] flex-col gap-1 rounded-xl bg-sidebar-accent px-2 py-3 text-[11px] font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
-      >
-        <a href="/">
-          <BookOpen className="size-5 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
-          Artikel
-        </a>
-      </Button>
-
       <div className="mt-auto flex w-full flex-col items-center gap-1.5 text-center text-sidebar-muted-foreground">
-        {waktu ? <LabelLastUpdated waktu={waktu} ringkas={false} /> : null}
+        {waktu ? <LastUpdatedChip waktu={waktu} /> : null}
         <span className="text-[11px] font-medium">v1</span>
       </div>
     </nav>

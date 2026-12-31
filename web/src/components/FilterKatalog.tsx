@@ -8,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { LABEL_SORT, SORT_ARTIKEL, type KategoriCount, type SortArtikel } from '@/lib/katalog'
 import { cn } from 'cn'
 
@@ -24,7 +23,7 @@ export interface FilterKatalogProps {
   varian?: 'samping' | 'lembar'
 }
 
-/** Kontrol filter Katalog: chip kategori multi-pilih (tanpa chip lokasi). */
+/** Kontrol filter Katalog: dropdown kategori multi-pilih dengan checkbox. */
 export function FilterKatalog({
   kategoriTersedia,
   kategoriTerpilih,
@@ -33,12 +32,9 @@ export function FilterKatalog({
   onQChange,
   sort,
   onSortChange,
-  varian = 'samping',
 }: FilterKatalogProps) {
-  const dalamLembar = varian === 'lembar'
-
   return (
-    <div className={cn('flex flex-col gap-3 pb-4', dalamLembar ? 'px-4' : 'px-5')}>
+    <div className="flex flex-col gap-3 pb-4">
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-ink-muted"
@@ -66,30 +62,46 @@ export function FilterKatalog({
         ) : null}
       </div>
       <div className="flex items-start justify-between gap-3">
-        <ToggleGroup
-          type="multiple"
+        <Select
+          value={(kategoriTerpilih[0] ?? '') as string}
+          onValueChange={(nilai: string) => {
+            const selected = new Set(kategoriTerpilih)
+            if (selected.has(nilai)) selected.delete(nilai)
+            else selected.add(nilai)
+            onKategoriChange([...selected])
+          }}
           aria-label="Filter kategori"
-          value={[...kategoriTerpilih]}
-          onValueChange={onKategoriChange}
-          variant="outline"
-          size="sm"
-          className={cn(
-            'min-w-0',
-            dalamLembar
-              ? 'flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-              : 'flex-wrap',
-          )}
         >
-          {kategoriTersedia.map((kategori) => (
-            <ToggleGroupItem
-              key={kategori.nama}
-              value={kategori.nama}
-              className="rounded-full aria-pressed:border-terra aria-pressed:bg-terra aria-pressed:text-primary-foreground"
-            >
-              {kategori.nama}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+          <SelectTrigger size="sm" aria-label="Filter kategori" className="shrink-0 bg-white">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {kategoriTersedia.map((kategori) => (
+              <SelectItem
+                key={kategori.nama}
+                value={kategori.nama}
+                className={cn(
+                  'flex items-center gap-2',
+                  kategoriTerpilih.includes(kategori.nama)
+                    ? 'bg-terra text-primary-foreground'
+                    : '',
+                )}
+              >
+                <span
+                  className={cn(
+                    'shrink-0 rounded border',
+                    kategoriTerpilih.includes(kategori.nama)
+                      ? 'bg-terra border-terra'
+                      : 'bg-white border-border',
+                  )}
+                >
+                  {kategoriTerpilih.includes(kategori.nama) ? '✓' : ''}
+                </span>
+                {kategori.nama}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Select value={sort} onValueChange={(nilai) => onSortChange(nilai as SortArtikel)}>
           <SelectTrigger size="sm" aria-label="Urutkan Artikel" className="shrink-0 bg-white">
             <SelectValue />
