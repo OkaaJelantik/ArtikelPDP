@@ -65,9 +65,15 @@ const kontras = (namaDepan: string, namaLatar: string) =>
   rasioKontras(uraiWarna(token[namaDepan]), uraiWarna(token[namaLatar]))
 
 describe('token tema Panel Navigasi', () => {
-  it('memakai latar keluarga segara, bukan basalt polos', () => {
-    expect(token['--sidebar']).not.toBe(token['--basalt'])
-    expect(token['--sidebar']).toBe(token['--segara'])
+  it('memakai palet ivory senada Panel Daftar, bukan segara', () => {
+    expect(token['--sidebar']).toBe(token['--ivory'])
+    expect(token['--sidebar']).not.toBe(token['--segara'])
+    expect(token['--sidebar-foreground']).toBe(token['--basalt'])
+    expect(token['--sidebar-muted-foreground']).toBe(token['--ink-muted'])
+    expect(token['--sidebar-primary']).toBe(token['--terra'])
+    expect(token['--sidebar-primary-foreground']).toBe('#FFFFFF')
+    expect(token['--sidebar-accent']).toBe(token['--parchment'])
+    expect(token['--sidebar-accent-foreground']).toBe(token['--terra-dark'])
   })
 
   it('teks dan item "Artikel" aktif memenuhi kontras WCAG AA (≥ 4.5:1)', () => {

@@ -56,17 +56,17 @@
     --chart-4: var(--map-boundary);
     --chart-5: var(--ink-muted);
     --radius: 0.75rem;
-    /* Panel Navigasi memakai hijau laut dalam (segara) agar senada peta/laut;
-       aksen terakota dicerahkan untuk menjaga kontras WCAG AA. */
-    --sidebar: var(--segara);
-    --sidebar-foreground: var(--ivory);
-    --sidebar-muted-foreground: #CED8D4;
-    --sidebar-primary: var(--terra-light);
-    --sidebar-primary-foreground: var(--segara-dark);
-    --sidebar-accent: var(--segara-dark);
-    --sidebar-accent-foreground: var(--ivory);
-    --sidebar-border: #8FB5B0;
-    --sidebar-ring: var(--terra-light);
+    /* Panel Navigasi memakai keluarga gading (ivory) senada Panel Daftar;
+       aksen terakota dan abu hangat dipilih agar tetap menjaga kontras WCAG AA. */
+    --sidebar: var(--ivory);
+    --sidebar-foreground: var(--basalt);
+    --sidebar-muted-foreground: var(--ink-muted);
+    --sidebar-primary: var(--terra);
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: var(--parchment);
+    --sidebar-accent-foreground: var(--terra-dark);
+    --sidebar-border: #8A8178;
+    --sidebar-ring: var(--terra);
 }
 
 @theme inline {
