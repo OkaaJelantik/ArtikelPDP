@@ -200,6 +200,8 @@ export function Katalog({
       panelTerbuka={panelTerbuka}
       levelArea={levelArea}
       onLevelChange={ubahLevelArea}
+      modeSebaran={state.mode === 'sebaran'}
+      onModeSebaranChange={(aktif) => perbarui({ mode: aktif ? 'sebaran' : null })}
       diperbarui={data.diperbarui}
       dibuat={data.dibuat}
       jumlahArtikelArea={jumlahArtikelArea}

@@ -12,6 +12,7 @@ const state: KatalogState = {
   q: 'tradisi',
   sort: 'judul',
   area: '51.04.02.2007',
+  mode: null,
   parameterLain: [['utm', 'abc']],
 }
 

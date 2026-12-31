@@ -7,6 +7,8 @@ export interface KatalogState {
   sort: SortArtikel
   /** Kode Kemendagri Region yang dipilih sebagai Area, atau null bila tidak ada. */
   area: string | null
+  /** Mode tampilan peta; `sebaran` = Mode Sebaran aktif, null = peta biasa. */
+  mode: 'sebaran' | null
   /** Parameter URL di luar state Katalog, dipertahankan apa adanya. */
   parameterLain: Array<[string, string]>
 }
@@ -28,22 +30,29 @@ export function parseStateUrl(search: string): KatalogState {
       .getAll('area')
       .map((nilai) => normalisasiKodeArea(nilai))
       .find((nilai): nilai is string => nilai !== null) ?? null
+  const mode = params.get('mode') === 'sebaran' ? 'sebaran' : null
   const parameterLain = [...params.entries()].filter(
-    ([kunci]) => kunci !== 'kategori' && kunci !== 'q' && kunci !== 'sort' && kunci !== 'area',
+    ([kunci]) =>
+      kunci !== 'kategori' &&
+      kunci !== 'q' &&
+      kunci !== 'sort' &&
+      kunci !== 'area' &&
+      kunci !== 'mode',
   )
   return {
     kategori,
     q: params.get('q') ?? '',
     sort: sortSah(sort) ? sort : 'terbaru',
     area,
+    mode,
     parameterLain,
   }
 }
 
 /**
  * State → query string kanonik (termasuk tanda `?`), atau string kosong bila semua default.
- * Urutan kanonik: `area`, `kategori`, `q`, `sort`, lalu parameter lain. Nilai default
- * tidak ditulis ke URL.
+ * Urutan kanonik: `area`, `kategori`, `mode`, `q`, `sort`, lalu parameter lain.
+ * Nilai default tidak ditulis ke URL.
  */
 export function serializeStateUrl(state: KatalogState): string {
   const params = new URLSearchParams()
@@ -51,6 +60,7 @@ export function serializeStateUrl(state: KatalogState): string {
   if (area) params.set('area', area)
   const kategori = normalisasiKategori(state.kategori)
   if (kategori.length > 0) params.set('kategori', kategori.join(','))
+  if (state.mode === 'sebaran') params.set('mode', 'sebaran')
   if (state.q !== '') params.set('q', state.q)
   if (state.sort !== 'terbaru') params.set('sort', state.sort)
   for (const [kunci, nilai] of state.parameterLain) params.append(kunci, nilai)

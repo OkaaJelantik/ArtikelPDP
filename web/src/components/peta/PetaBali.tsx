@@ -24,6 +24,12 @@ import {
 import { centroidWilayahDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
 import { jumlahArtikelDalamCakupan } from '@/lib/katalog'
+import {
+  SEBARAN_KOSONG,
+  jumlahWilayahSebaran,
+  warnaSebaran,
+  type SebaranWilayah,
+} from '@/lib/sebaran'
 import { targetZoomKlikRegion } from '@/lib/zoom-region'
 import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
@@ -89,6 +95,10 @@ export interface PetaBaliProps {
   area: string | null
   /** Level administrasi Area yang dipilih (desa/kecamatan/kabupaten). */
   levelArea?: LevelArea
+  /** True saat Mode Sebaran aktif: fill poligon mengikuti sebaran Artikel. */
+  modeSebaran?: boolean
+  /** Agregasi jumlah Artikel per wilayah pada Level Area aktif untuk Mode Sebaran. */
+  sebaran?: SebaranWilayah
   /** true = tata letak ponsel: kanvas interaktif diberi toleransi sentuh lebih longgar. */
   sempit?: boolean
   /** Saat Panel Daftar tertutup, highlight Area disembunyikan dan Badge Area tampil. */
@@ -121,6 +131,8 @@ export function PetaBali({
   index,
   area,
   levelArea = 'desa',
+  modeSebaran = false,
+  sebaran = SEBARAN_KOSONG,
   sempit = false,
   panelTerbuka,
   jumlahArtikelArea,
@@ -140,6 +152,8 @@ export function PetaBali({
   const areaRef = useRef(area)
   const levelRef = useRef(levelArea)
   const panelRef = useRef(panelTerbuka)
+  const modeSebaranRef = useRef(modeSebaran)
+  const sebaranRef = useRef(sebaran)
   const pilihRef = useRef(onPilihRegion)
   const bukaPanelRef = useRef(onBukaPanel)
   const hoverRef = useRef<string | null>(null)
@@ -160,16 +174,33 @@ export function PetaBali({
     areaRef.current = area
     levelRef.current = levelArea
     panelRef.current = panelTerbuka
+    modeSebaranRef.current = modeSebaran
+    sebaranRef.current = sebaran
     pilihRef.current = onPilihRegion
     bukaPanelRef.current = onBukaPanel
-  }, [area, levelArea, panelTerbuka, onPilihRegion, onBukaPanel])
+  }, [area, levelArea, panelTerbuka, modeSebaran, sebaran, onPilihRegion, onBukaPanel])
 
   function gayaUntuk(kode: string | undefined) {
+    let sebaranGaya = null
+    if (modeSebaranRef.current) {
+      const jumlah = kode
+        ? jumlahWilayahSebaran(
+            kode,
+            levelRef.current,
+            sebaranRef.current.jumlahPerWilayah,
+          )
+        : 0
+      sebaranGaya = {
+        warna: warnaSebaran(jumlah, sebaranRef.current.maksimum),
+        adaArtikel: jumlah > 0,
+      }
+    }
     return gayaRegion({
       kode,
       kodeHover: hoverRef.current,
       area: areaRef.current,
       panelTerbuka: panelRef.current,
+      sebaran: sebaranGaya,
     })
   }
 
@@ -458,10 +489,11 @@ export function PetaBali({
 
   // Highlight Area aktif baik yang dipilih lewat klik maupun dipulihkan dari URL,
   // termasuk file kabupaten yang baru selesai dimuat belakangan. Saat Panel
-  // Daftar tertutup, polygon kembali ke style biasa.
+  // Daftar tertutup, polygon kembali ke style biasa. Gaya juga di-refresh saat
+  // Mode Sebaran aktif/nonaktif atau agregasi sebaran (filter/level) berubah.
   useEffect(() => {
     for (const lapisanKab of lapisanRef.current.values()) lapisanKab.resetStyle()
-  }, [area, panelTerbuka])
+  }, [area, panelTerbuka, modeSebaran, sebaran])
 
   // Badge Area: overlay Leaflet di centroid Region saat Panel Daftar tertutup.
   // Centroid dihitung dari geometri file batas kabupaten Area yang sudah dimuat.

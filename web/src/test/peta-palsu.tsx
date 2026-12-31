@@ -40,6 +40,8 @@ export function buatPetaPalsu(
     panelTerbuka,
     levelArea = 'desa',
     onLevelChange,
+    modeSebaran = false,
+    onModeSebaranChange,
     jumlahArtikelArea,
     jumlahArtikelPerRegion,
     sinyalTampilkanSemuaBali,
@@ -54,6 +56,7 @@ export function buatPetaPalsu(
       <section
         aria-label="Peta"
         data-sinyal-tampilkan-semua-bali={sinyalTampilkanSemuaBali}
+        data-mode-sebaran={modeSebaran}
       >
         <div role="group" aria-label="Level Area">
           {LEVEL_AREA.map((level) => (
@@ -67,6 +70,14 @@ export function buatPetaPalsu(
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          data-slot="toggle-sebaran"
+          aria-pressed={modeSebaran}
+          onClick={() => onModeSebaranChange?.(!modeSebaran)}
+        >
+          Mode Sebaran
+        </button>
         {region.map((r) => (
           <button
             key={r.kode}

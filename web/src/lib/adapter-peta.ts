@@ -27,6 +27,10 @@ export interface PropsPetaAdapter {
   levelArea?: LevelArea
   /** Mengubah level Area (desa/kecamatan/kabupaten) lewat chip level. */
   onLevelChange?: (level: LevelArea) => void
+  /** Apakah Mode Sebaran aktif (choropleth distribusi Artikel per wilayah). */
+  modeSebaran?: boolean
+  /** Mengubah Mode Sebaran lewat chip "Mode Sebaran". */
+  onModeSebaranChange?: (aktif: boolean) => void
   /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC), dari DataWeb. */
   diperbarui?: string | null
   /** Waktu ekspor (ISO 8601 UTC); fallback bila `diperbarui` tidak valid. */

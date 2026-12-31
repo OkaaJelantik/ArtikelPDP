@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { PanelLeftOpen, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -7,6 +7,12 @@ import { AtribusiPeta } from '@/components/AtribusiPeta'
 import type { PropsPetaAdapter } from '@/lib/adapter-peta'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 import { LABEL_LEVEL_AREA, LEVEL_AREA } from '@/lib/area'
+import {
+  WARNA_SEBARAN_GELAP,
+  WARNA_SEBARAN_NETRAL,
+  WARNA_SEBARAN_TERANG,
+  agregasiSebaran,
+} from '@/lib/sebaran'
 import { pilihWaktuLastUpdated } from '@/lib/last-updated'
 import { LastUpdatedChip } from '@/components/LastUpdatedChip'
 import { cn } from 'cn'
@@ -25,6 +31,8 @@ export function AreaPeta({
   panelTerbuka,
   levelArea = 'desa',
   onLevelChange,
+  modeSebaran = false,
+  onModeSebaranChange,
   diperbarui,
   dibuat,
   jumlahArtikelArea,
@@ -37,6 +45,10 @@ export function AreaPeta({
   const [index, setIndex] = useState<IndexBatas | null>(null)
   const sempit = tampilan === 'sempit'
   const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
+  const sebaran = useMemo(
+    () => agregasiSebaran(jumlahArtikelPerRegion, levelArea),
+    [jumlahArtikelPerRegion, levelArea],
+  )
 
   useEffect(() => {
     let aktif = true
@@ -62,6 +74,8 @@ export function AreaPeta({
         index={index}
         area={area}
         levelArea={levelArea}
+        modeSebaran={modeSebaran}
+        sebaran={sebaran}
         sempit={sempit}
         panelTerbuka={panelTerbuka}
         jumlahArtikelArea={jumlahArtikelArea}
@@ -103,6 +117,24 @@ export function AreaPeta({
             )
           })}
         </div>
+
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          data-slot="toggle-sebaran"
+          aria-pressed={modeSebaran}
+          title="Tampilkan sebaran Artikel per wilayah"
+          onClick={() => onModeSebaranChange?.(!modeSebaran)}
+          className={cn(
+            'pointer-events-auto h-7 rounded-full px-2.5 text-[11px] font-semibold shadow-sm ring-1 backdrop-blur-sm',
+            modeSebaran
+              ? 'bg-terra text-primary-foreground ring-terra hover:bg-terra-dark hover:text-primary-foreground'
+              : 'bg-white/90 text-ink-secondary ring-basalt/10 hover:bg-parchment hover:text-basalt',
+          )}
+        >
+          Mode Sebaran
+        </Button>
 
         {area && panelTerbuka ? (
           <>
@@ -165,6 +197,39 @@ export function AreaPeta({
 
         {waktu ? <LastUpdatedChip waktu={waktu} className="pointer-events-auto" /> : null}
       </div>
+
+      {modeSebaran ? (
+        <div
+          data-slot="legenda-sebaran"
+          aria-label="Legenda Mode Sebaran"
+          className={cn(
+            'pointer-events-none absolute left-3 z-[500] max-w-[calc(100%-6rem)] rounded-lg border border-basalt/10 bg-white/90 px-2.5 py-2 text-[10px] leading-tight text-ink-secondary shadow-sm backdrop-blur-sm',
+            // Di desktop legenda berada di atas catatan atribusi kiri bawah peta.
+            sempit ? 'bottom-3' : 'bottom-20',
+          )}
+        >
+          <p className="mb-1 font-semibold text-basalt">
+            Sebaran Artikel · {LABEL_LEVEL_AREA[levelArea]}
+          </p>
+          {sebaran.maksimum > 0 ? (
+            <>
+              <div
+                aria-hidden="true"
+                className="h-2 w-32 rounded-sm"
+                style={{
+                  background: `linear-gradient(to right, ${WARNA_SEBARAN_NETRAL} 0%, ${WARNA_SEBARAN_TERANG} 18%, ${WARNA_SEBARAN_GELAP} 100%)`,
+                }}
+              />
+              <div className="mt-0.5 flex justify-between gap-3 text-[10px] text-ink-muted">
+                <span>0 Artikel</span>
+                <span>{sebaran.maksimum} Artikel</span>
+              </div>
+            </>
+          ) : (
+            <p className="text-[10px] text-ink-muted">0 Artikel</p>
+          )}
+        </div>
+      ) : null}
 
       {sempit ? null : (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">

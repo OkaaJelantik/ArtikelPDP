@@ -23,3 +23,28 @@ describe('state URL Katalog dengan area', () => {
     expect(serializeStateUrl(state)).toBe('?kategori=Pura')
   })
 })
+
+describe('state URL Katalog dengan Mode Sebaran', () => {
+  it('mem-parse mode=sebaran dan menulisnya urutan kanonik setelah kategori', () => {
+    const state = parseStateUrl(
+      '?sort=judul&mode=sebaran&q=bedulu&kategori=Pura&area=51.04.02.2007&utm=abc',
+    )
+
+    expect(state.mode).toBe('sebaran')
+    expect(state.parameterLain).toEqual([['utm', 'abc']])
+    expect(serializeStateUrl(state)).toBe(
+      '?area=51.04.02.2007&kategori=Pura&mode=sebaran&q=bedulu&sort=judul&utm=abc',
+    )
+  })
+
+  it('default mode null tidak ditulis ke URL dan mode tak dikenal diabaikan', () => {
+    expect(parseStateUrl('').mode).toBeNull()
+    expect(parseStateUrl('?kategori=Pura').mode).toBeNull()
+    expect(serializeStateUrl(parseStateUrl('?kategori=Pura'))).toBe('?kategori=Pura')
+
+    const asing = parseStateUrl('?mode=panas&kategori=Pura')
+    expect(asing.mode).toBeNull()
+    expect(asing.parameterLain).toEqual([])
+    expect(serializeStateUrl(asing)).toBe('?kategori=Pura')
+  })
+})

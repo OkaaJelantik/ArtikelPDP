@@ -38,6 +38,18 @@ export const GAYA_REGION_AKTIF: GayaRegion = {
   fillOpacity: 0.45,
 }
 
+/** Opacity fill Region berartikel pada Mode Sebaran. */
+export const GAYA_SEBARAN_FILL_OPACITY = 0.8
+/** Opacity fill Region netral (tanpa Artikel) pada Mode Sebaran. */
+export const GAYA_SEBARAN_NETRAL_FILL_OPACITY = 0.35
+
+export interface SebaranGayaRegion {
+  /** Warna isi poligon hasil gradasi jumlah Artikel wilayah. */
+  readonly warna: string
+  /** True bila wilayah punya Artikel cocok (fill lebih pekat daripada netral). */
+  readonly adaArtikel: boolean
+}
+
 export interface MasukanGayaRegion {
   /** Kode Region yang sedang digambar. */
   readonly kode: string | undefined
@@ -47,6 +59,12 @@ export interface MasukanGayaRegion {
   readonly area: string | null
   /** Saat Panel Daftar tertutup, highlight Area aktif disembunyikan. */
   readonly panelTerbuka: boolean
+  /**
+   * Mode Sebaran aktif: fill selalu warna sebaran (netral bila tidak ada
+   * Artikel), sedangkan Area aktif dan hover hanya menegaskan stroke.
+   * Null/undefined memakai perilaku peta biasa.
+   */
+  readonly sebaran?: SebaranGayaRegion | null
 }
 
 /**
@@ -59,17 +77,49 @@ export function gayaRegion({
   kodeHover,
   area,
   panelTerbuka,
+  sebaran,
 }: MasukanGayaRegion): GayaRegion {
-  if (
+  const dalamArea =
     kode &&
     area &&
     panelTerbuka &&
     (kode === area || kode.startsWith(`${area}.`))
-  ) {
-    return GAYA_REGION_AKTIF
+  const dalamHover =
+    kode && kodeHover && (kode === kodeHover || kode.startsWith(`${kodeHover}.`))
+
+  if (!sebaran) {
+    if (dalamArea) return GAYA_REGION_AKTIF
+    if (dalamHover) return GAYA_REGION_HOVER
+    return GAYA_REGION_NORMAL
   }
-  if (kode && kodeHover && (kode === kodeHover || kode.startsWith(`${kodeHover}.`))) {
-    return GAYA_REGION_HOVER
+
+  const fillColor = sebaran.warna
+  const fillOpacity = sebaran.adaArtikel
+    ? GAYA_SEBARAN_FILL_OPACITY
+    : GAYA_SEBARAN_NETRAL_FILL_OPACITY
+  if (dalamArea) {
+    return {
+      color: GAYA_REGION_AKTIF.color,
+      weight: GAYA_REGION_AKTIF.weight,
+      opacity: GAYA_REGION_AKTIF.opacity,
+      fillColor,
+      fillOpacity,
+    }
   }
-  return GAYA_REGION_NORMAL
+  if (dalamHover) {
+    return {
+      color: '#1C1917',
+      weight: 1.8,
+      opacity: 1,
+      fillColor,
+      fillOpacity,
+    }
+  }
+  return {
+    color: GAYA_REGION_NORMAL.color,
+    weight: GAYA_REGION_NORMAL.weight,
+    opacity: GAYA_REGION_NORMAL.opacity,
+    fillColor,
+    fillOpacity,
+  }
 }
