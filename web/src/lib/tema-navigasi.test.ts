@@ -73,6 +73,7 @@ describe('token tema Panel Navigasi', () => {
   it('teks dan item "Artikel" aktif memenuhi kontras WCAG AA (≥ 4.5:1)', () => {
     expect(kontras('--sidebar-foreground', '--sidebar')).toBeGreaterThanOrEqual(4.5)
     expect(kontras('--sidebar-muted-foreground', '--sidebar')).toBeGreaterThanOrEqual(4.5)
+    expect(kontras('--sidebar-foreground', '--sidebar-accent')).toBeGreaterThanOrEqual(4.5)
     expect(kontras('--sidebar-accent-foreground', '--sidebar-accent')).toBeGreaterThanOrEqual(4.5)
     expect(kontras('--sidebar-primary', '--sidebar-accent')).toBeGreaterThanOrEqual(4.5)
   })

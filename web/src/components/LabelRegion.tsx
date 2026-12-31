@@ -22,7 +22,7 @@ export function LabelRegion({ nama, kecamatan, kabupaten, posisi }: LabelRegionP
   return (
     <div
       role="tooltip"
-      className="pointer-events-none absolute z-[450] max-w-56 rounded-lg border border-basalt/10 bg-white/95 px-3 py-2 text-left shadow-md backdrop-blur-sm"
+      className="pointer-events-none absolute z-[1100] max-w-56 rounded-lg border border-basalt/10 bg-white/95 px-3 py-2 text-left shadow-md backdrop-blur-sm"
       style={{ left: posisi.x, top: posisi.y }}
     >
       <p className="font-serif text-sm leading-tight font-semibold text-basalt">{nama}</p>

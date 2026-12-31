@@ -67,6 +67,8 @@ describe('Katalog: tata letak ponsel dan bottom sheet Panel Daftar', () => {
     // Peta mendahului sheet dalam urutan dokumen (peta di atas, panel di bawah).
     expect(peta().compareDocumentPosition(sheet!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('main')).toHaveClass('flex-col')
+    // Area peta dipadatkan di atas bottom sheet, jadi pusat wadah peta = area terlihat.
+    expect(screen.getByRole('main')).toHaveClass('pb-[var(--tinggi-sheet-ponsel)]')
 
     const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
     expect(nav).toHaveAttribute('data-tampilan', 'sempit')
@@ -106,6 +108,7 @@ describe('Katalog: tata letak ponsel dan bottom sheet Panel Daftar', () => {
     expect(sheetPonsel()).not.toBeInTheDocument()
     expect(panelDaftar()).not.toBeInTheDocument()
     expect(peta()).toBeVisible()
+    expect(screen.getByRole('main')).toHaveClass('pb-[var(--tinggi-bilah-buka)]')
     expect(screen.getByRole('button', { name: 'Buka Panel Daftar' })).toBeVisible()
     const badge = screen.getByRole('button', { name: 'Badge Area: 2 artikel' })
     expect(badge).toBeVisible()

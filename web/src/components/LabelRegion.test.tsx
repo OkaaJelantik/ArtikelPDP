@@ -35,6 +35,8 @@ describe('LabelRegion', () => {
     const label = screen.getByRole('tooltip')
     expect(label).toHaveStyle({ left: '240px', top: '96px' })
     expect(label).toHaveClass('pointer-events-none')
+    // Harus di atas kontrol Leaflet (z-index 1000) dan tombol peta (z-[500]).
+    expect(label).toHaveClass('z-[1100]')
   })
 
   it('mengikuti perubahan posisi kursor saat dirender ulang', () => {

@@ -157,8 +157,8 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   Region (bukan tengah bbox) berada di tengah area peta yang terlihat, tanpa mengubah level zoom.
   Pemilihan/penggantian/penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tetap
   berjalan seperti biasa. Di ponsel saat bottom sheet Panel Daftar terbuka, pusat mengacu pada area
-  peta yang terlihat di atas sheet. Perhitungan target pan ada di fungsi murni
-  `web/src/lib/pusat-peta.ts` dengan centroid dari `web/src/lib/centroid.ts`.
+  peta yang terlihat di atas sheet (wadah peta di ponsel sudah disisihkan di atas sheet oleh
+  padding `main` di `Katalog`). Centroid dihitung lewat `web/src/lib/centroid.ts`.
 
 ## Aturan yang dipakai
 

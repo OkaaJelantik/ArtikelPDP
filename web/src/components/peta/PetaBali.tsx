@@ -18,19 +18,15 @@ import {
 import { kodeKabupatenDariArea } from '@/lib/area'
 import { centroidRegionDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
-import { pusatUntukCentroid, tinggiTertutupBawahPeta } from '@/lib/pusat-peta'
-import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
+import {
+  LabelRegion,
+  type LabelRegionProps,
+  type PosisiLabelRegion,
+} from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
 
 /** Jarak Label Region dari ujung kursor agar tidak menutupi polygon yang ditunjuk. */
 const OFFSET_LABEL_REGION = 14
-
-interface RegionHover {
-  nama: string
-  kecamatan: string
-  kabupaten: string
-  posisi: PosisiLabelRegion
-}
 
 type EventAsliMouse = MouseEvent & {
   pointerType?: string
@@ -130,7 +126,7 @@ export function PetaBali({
   const pointerTerakhirRef = useRef<string | null>(null)
   const [siap, setSiap] = useState(false)
   const [versiKoleksi, setVersiKoleksi] = useState(0)
-  const [hover, setHover] = useState<RegionHover | null>(null)
+  const [hover, setHover] = useState<LabelRegionProps | null>(null)
 
   // Sinkronkan nilai terbaru ke ref lewat effect (bukan saat render) agar
   // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
@@ -193,58 +189,18 @@ export function PetaBali({
 
   /**
    * Geser peta dengan animasi pan ke centroid luas Region (bukan tengah bbox),
-   * tanpa mengubah zoom. Di ponsel saat bottom sheet Panel Daftar terbuka,
-   * bagian peta yang tertutup sheet dikurangkan agar centroid tampil di tengah
-   * area peta yang terlihat di atas sheet.
+   * tanpa mengubah zoom. Di ponsel, wadah peta sudah disisihkan dari ruang
+   * bottom sheet Panel Daftar oleh padding `main` di Katalog, sehingga pusat
+   * wadah peta sama dengan pusat area peta yang terlihat di atas sheet.
    */
   function pusatkanKeRegion(koleksi: KoleksiBatas, kode: string) {
     const peta = petaRef.current
-    const wadah = wadahRef.current
-    if (!peta || !wadah) return
+    if (!peta) return
     const centroid = centroidRegionDariKoleksi(koleksi, kode)
     if (!centroid) return
     const ukuranPeta = peta.getSize()
     if (ukuranPeta.x <= 0 || ukuranPeta.y <= 0) return
-
-    const kotakPeta = wadah.getBoundingClientRect()
-    const sheet = document.querySelector<HTMLElement>(
-      '[data-slot="sheet-content"][data-side="bottom"]',
-    )
-    const kotakSheet = sheet?.getBoundingClientRect() ?? null
-    const tinggiTertutupBawah = tinggiTertutupBawahPeta(
-      {
-        kiri: kotakPeta.left,
-        kanan: kotakPeta.right,
-        atas: kotakPeta.top,
-        bawah: kotakPeta.bottom,
-      },
-      kotakSheet
-        ? {
-            kiri: kotakSheet.left,
-            kanan: kotakSheet.right,
-            atas: kotakSheet.top,
-            bawah: kotakSheet.bottom,
-          }
-        : null,
-    )
-
-    const zoom = peta.getZoom()
-    const pusat = pusatUntukCentroid({
-      centroid,
-      ukuran: { lebar: ukuranPeta.x, tinggi: ukuranPeta.y },
-      tinggiTertutupBawah,
-      proyeksi: {
-        project: (titik) => {
-          const piksel = peta.project([titik.lat, titik.lng], zoom)
-          return { x: piksel.x, y: piksel.y }
-        },
-        unproject: (titik) => {
-          const latLng = peta.unproject(L.point(titik.x, titik.y), zoom)
-          return { lat: latLng.lat, lng: latLng.lng }
-        },
-      },
-    })
-    peta.panTo([pusat.lat, pusat.lng], { animate: true })
+    peta.panTo([centroid.lat, centroid.lng], { animate: true })
   }
 
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
@@ -362,14 +318,12 @@ export function PetaBali({
               pusatkanKeRegion(koleksi, kode)
               pilihRef.current?.({ kode, nama })
             })
-            layer.on('mouseover', (event) => {
+            const perbaruiHover = (event: L.LeafletMouseEvent) => {
               if (!properti.kode || !hoverDariMouse(event, pointerTerakhirRef.current)) return
               aturHover(properti, event.containerPoint)
-            })
-            layer.on('mousemove', (event) => {
-              if (!properti.kode || !hoverDariMouse(event, pointerTerakhirRef.current)) return
-              aturHover(properti, event.containerPoint)
-            })
+            }
+            layer.on('mouseover', perbaruiHover)
+            layer.on('mousemove', perbaruiHover)
             layer.on('mouseout', (event) => {
               if (!hoverDariMouse(event, pointerTerakhirRef.current)) return
               aturHover(properti, null)
