@@ -103,11 +103,14 @@ Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
 itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
 (`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea,
-jumlahArtikelPerRegion, onPilihRegion, onHapusArea, onBukaPanel, tampilan }`; `jumlahArtikelPerRegion`
-adalah map `kode Region → jumlah Artikel` yang cocok dengan filter kategori + pencarian aktif tanpa
-memfilter Area (dipakai Label Region saat hover; Region tanpa Artikel cocok tidak ada di map).
-Test menginjeksi peta palsu lewat prop ini, sedangkan default-nya `AreaPeta` (Leaflet). Tidak ada
-prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
+jumlahArtikelPerRegion, sinyalTampilkanSemuaBali, onPilihRegion, onHapusArea, onBukaPanel,
+tampilan }`; `jumlahArtikelPerRegion` adalah map `kode Region → jumlah Artikel` yang cocok dengan
+filter kategori + pencarian aktif tanpa memfilter Area (dipakai Label Region saat hover; Region
+tanpa Artikel cocok tidak ada di map). `sinyalTampilkanSemuaBali` adalah angka yang dinaikkan
+`Katalog` setiap `Escape` meminta peta kembali ke seluruh Bali; `PetaBali` memanggil `fitBounds`
+Bali saat nilainya berubah (nilai awal saat mount diabaikan). Test menginjeksi peta palsu lewat
+prop ini, sedangkan default-nya `AreaPeta` (Leaflet). Tidak ada prop slot peta statis terpisah;
+adapter peta adalah satu-satunya seam.
 
 ## Tata letak responsif & seam viewport
 
@@ -125,7 +128,9 @@ prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
   shadcn `Sheet` (`side="bottom"`, `modal={false}`, `showOverlay={false}`), default terbuka.
   Sheet bukan modal: peta di atasnya tetap terlihat dan bisa di-tap/di-zoom saat sheet terbuka;
   interaksi di luar sheet tidak menutupnya (tutup lewat tombol `aria-label` "Tutup Panel Daftar"
-  di header Panel Daftar, atau Escape). Tinggi sheet dan ruang yang disisihkan peta sama-sama
+  di header Panel Daftar, atau Escape). Saat sheet terbuka, `Escape` hanya menutup sheet dan
+  **Area** tetap aktif; saat sheet sudah tertutup, `Escape` melepas **Area** dan mengembalikan
+  peta ke seluruh Bali seperti di desktop. Tinggi sheet dan ruang yang disisihkan peta sama-sama
   memakai variabel CSS `--tinggi-sheet-ponsel` (62dvh, maks 560px) sehingga atlas Bali dan atribusi
   Leaflet tetap di area peta yang terlihat; saat panel tertutup peta menyisihkan ruang untuk bilah
   bawah (`--tinggi-bilah-buka`).
@@ -181,6 +186,12 @@ prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
 - Area tetap tersimpan saat Panel Daftar dibuka-tutup, berganti lewat klik Region lain, atau
   dihapus lewat tombol hapus / aksi empty state; `?area` tidak ikut berubah hanya karena panel
   ditutup atau dibuka.
+- Menekan `Escape` (di desktop, atau di ponsel saat sheet Panel Daftar tertutup) melepas Area
+  aktif lewat jalur yang sama dengan "Hapus Area": hanya parameter `area` yang hilang dari URL
+  (kategori/pencarian/sort/parameter lain dipertahankan), highlight Area dan Badge Area hilang,
+  dan peta diminta kembali ke tampilan seluruh Bali lewat sinyal `sinyalTampilkanSemuaBali` (sama
+  seperti tombol "Semua Bali", juga saat tidak ada Area). Shortcut diabaikan saat fokus berada di
+  input/pencarian/textarea/select/contenteditable.
 - Nama Region untuk tampilan di-resolve dari data batas, bukan dari daftar Artikel: 4 digit awal
   kode desa menentukan file kabupaten (`51.04.02.2007` → `5104.geojson`), lalu nama diambil dari
   fitur `kode` tersebut. Resolusi ini berjalan di `Katalog` terpisah dari kesiapan Leaflet,
@@ -240,7 +251,9 @@ prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
   `flyTo` beranimasi ke centroid pada zoom target `targetZoomKlikRegion` saat Region dipilih/
   diganti menjadi Area, atau `panTo` beranimasi pada zoom yang sama saat Region aktif diklik untuk
   melepas Area. Di ponsel, padding `main` di `Katalog` sudah menyisihkan ruang bottom sheet
-  sehingga pusat wadah peta adalah pusat area peta yang terlihat di atas sheet.
+  sehingga pusat wadah peta adalah pusat area peta yang terlihat di atas sheet. Perubahan prop
+  `sinyalTampilkanSemuaBali` (dari `Katalog` saat `Escape`) memanggil `tampilkanSeluruhBali`
+  dengan `fitBounds` Bali yang sama seperti tombol "Semua Bali".
 - **Hover Region & Label Region**: `PetaBali` memasang `mouseover`/`mousemove`/`mouseout` pada
   tiap polygon Region untuk memperbarui Region hover + koordinat kursor relatif wadah peta.
   Hanya pointer mouse yang memicu hover: pointer sentuh/pen dan mouse event kompatibilitas
@@ -306,8 +319,8 @@ prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
   awal, resolve nama Region dari data batas (`muatNamaRegion`).
 - `src/lib/adapter-peta.ts` — kontrak adapter peta (`AdapterPeta`, `PropsPetaAdapter`,
   `RegionDipilih` yang merupakan alias `Region` dari `src/types.ts`). `PropsPetaAdapter` memuat
-  `panelTerbuka`, `jumlahArtikelArea`, `jumlahArtikelPerRegion`, dan `onBukaPanel` di samping `area`,
-  `namaArea`, `onPilihRegion`, `onHapusArea`.
+  `panelTerbuka`, `jumlahArtikelArea`, `jumlahArtikelPerRegion`, `sinyalTampilkanSemuaBali`, dan
+  `onBukaPanel` di samping `area`, `namaArea`, `onPilihRegion`, `onHapusArea`.
 - `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
 - `src/lib/zoom-region.ts` — logika murni target zoom saat klik Region (`targetZoomKlikRegion`,
   ceiling `CEILING_ZOOM_KLIK_REGION = 12`): naik maksimal 2 level, dibatasi ceiling, tidak pernah
@@ -325,10 +338,12 @@ prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
   `showOverlay` agar bottom sheet ponsel bisa non-modal tanpa lapisan penghalang.
 - `src/test/` — setup Vitest + fixture + adapter palsu (`adapter-url-palsu`, `peta-palsu`,
   `adapter-viewport-palsu`, `fetch-batas`). `peta-palsu` melaporkan centroid tiap Region dan
-  mensimulasikan highlight, Badge Area, serta tombol "Buka Panel Daftar" (disembunyikan saat
+  mensimulasikan highlight, Badge Area, sinyal `sinyalTampilkanSemuaBali`
+  (`data-sinyal-tampilkan-semua-bali`), serta tombol "Buka Panel Daftar" (disembunyikan saat
   `tampilan === 'sempit'` karena bilahnya milik Katalog). Test Katalog merender dengan fixture
   lewat props; `src/components/KatalogResponsif.test.tsx` menguji layout ponsel, sheet, badge,
-  tap Region, filter/empty state, dan seam viewport.
+  tap Region, filter/empty state, dan seam viewport; `src/components/KatalogEscape.test.tsx`
+  menguji perilaku `Escape` (pelepasan Area, sinyal reset peta, kontrol input, dan sheet ponsel).
 
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, terra-light, segara,

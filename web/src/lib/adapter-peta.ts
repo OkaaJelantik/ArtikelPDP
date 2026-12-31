@@ -33,6 +33,12 @@ export interface PropsPetaAdapter {
    * Region tanpa Artikel cocok tidak ada di map (dibaca sebagai 0).
    */
   jumlahArtikelPerRegion: Record<string, number>
+  /**
+   * Sinyal reset tampilan peta: nilainya dinaikkan Katalog setiap kali pengguna
+   * menekan Escape agar peta kembali ke tampilan seluruh Bali (`fitBounds` Bali,
+   * sama seperti tombol "Semua Bali"). Nilai awal 0 tidak memicu reset.
+   */
+  sinyalTampilkanSemuaBali: number
   onPilihRegion: (region: RegionDipilih) => void
   onHapusArea: () => void
   /** Dipanggil saat Badge Area atau bilah "Buka Panel Daftar" diklik. */

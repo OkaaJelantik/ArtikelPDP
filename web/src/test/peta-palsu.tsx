@@ -39,6 +39,7 @@ export function buatPetaPalsu(
     panelTerbuka,
     jumlahArtikelArea,
     jumlahArtikelPerRegion,
+    sinyalTampilkanSemuaBali,
     onPilihRegion,
     onHapusArea,
     onBukaPanel,
@@ -47,7 +48,10 @@ export function buatPetaPalsu(
     const tampilkanHighlight = panelTerbuka && areaAktif !== null
 
     return (
-      <section aria-label="Peta">
+      <section
+        aria-label="Peta"
+        data-sinyal-tampilkan-semua-bali={sinyalTampilkanSemuaBali}
+      >
         {region.map((r) => (
           <button
             key={r.kode}

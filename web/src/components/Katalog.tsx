@@ -40,6 +40,21 @@ export interface KatalogProps {
   adapterViewport?: AdapterViewport
 }
 
+/**
+ * True bila target event keyboard adalah kontrol input/teks (input, textarea,
+ * select, contenteditable, atau peran ARIA teks/combobox). Shortcut Escape
+ * diabaikan di kontrol ini agar tidak mengganggu penyuntingan/pencarian.
+ */
+function diKontrolTeks(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  if (target.closest('[contenteditable=""], [contenteditable="true"]')) return true
+  const tag = target.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
+  const role = target.getAttribute('role')
+  return role === 'searchbox' || role === 'textbox' || role === 'combobox'
+}
+
 /** Kerangka Katalog: Panel Navigasi + Panel Daftar + area peta. */
 export function Katalog({
   data,
@@ -58,6 +73,8 @@ export function Katalog({
   const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
   // Buka/tutup Panel Daftar adalah state lokal, bukan bagian URL; default terbuka.
   const [panelTerbuka, setPanelTerbuka] = useState(true)
+  // Sinyal reset tampilan peta ke seluruh Bali; dinaikkan saat Escape.
+  const [sinyalTampilkanSemuaBali, setSinyalTampilkanSemuaBali] = useState(0)
   const namaArea = state.area ? (namaPerArea[state.area] ?? null) : null
 
   useEffect(() => {
@@ -125,9 +142,31 @@ export function Katalog({
     perbarui({ area: kode })
   }
 
-  function hapusArea() {
+  function lepasArea() {
     perbarui({ area: null })
   }
+
+  function hapusArea() {
+    lepasArea()
+  }
+
+  // Escape: di ponsel saat bottom sheet Panel Daftar terbuka hanya menutup sheet
+  // (Area tetap aktif). Selain itu melepas Area lewat jalur yang sama dengan
+  // "Hapus Area" (filter lain dipertahankan) dan meminta peta kembali ke seluruh Bali.
+  useEffect(() => {
+    function tanganiTombol(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      if (diKontrolTeks(event.target)) return
+      if (sempit && panelTerbuka) {
+        setPanelTerbuka(false)
+        return
+      }
+      if (state.area) lepasArea()
+      setSinyalTampilkanSemuaBali((sinyal) => sinyal + 1)
+    }
+    document.addEventListener('keydown', tanganiTombol)
+    return () => document.removeEventListener('keydown', tanganiTombol)
+  })
 
   const PetaInteraktif: AdapterPeta = adapterPeta ?? AreaPeta
   const elemenPeta = (
@@ -138,6 +177,7 @@ export function Katalog({
       panelTerbuka={panelTerbuka}
       jumlahArtikelArea={jumlahArtikelArea}
       jumlahArtikelPerRegion={jumlahArtikelPerRegion}
+      sinyalTampilkanSemuaBali={sinyalTampilkanSemuaBali}
       onPilihRegion={pilihRegion}
       onHapusArea={hapusArea}
       onBukaPanel={() => setPanelTerbuka(true)}

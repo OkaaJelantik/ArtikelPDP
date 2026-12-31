@@ -92,6 +92,11 @@ export interface PetaBaliProps {
    * `region.kode` (tanpa memfilter Area), untuk Label Region saat hover.
    */
   jumlahArtikelPerRegion: Record<string, number>
+  /**
+   * Sinyal reset tampilan peta dari Katalog (dinaikkan saat Escape): perubahan
+   * nilai memanggil `tampilkanSeluruhBali`; nilai awal saat mount diabaikan.
+   */
+  sinyalTampilkanSemuaBali: number
   /** Dipanggil saat Badge Area diklik untuk membuka kembali Panel Daftar. */
   onBukaPanel?: () => void
   /** Dipanggil saat polygon Region diklik (klik region yang sama ditangani Katalog). */
@@ -111,11 +116,13 @@ export function PetaBali({
   panelTerbuka,
   jumlahArtikelArea,
   jumlahArtikelPerRegion,
+  sinyalTampilkanSemuaBali,
   onBukaPanel,
   onPilihRegion,
 }: PetaBaliProps) {
   const wadahRef = useRef<HTMLDivElement>(null)
   const petaRef = useRef<L.Map | null>(null)
+  const sinyalSebelumnyaRef = useRef(sinyalTampilkanSemuaBali)
   const lapisanRef = useRef(new Map<string, L.GeoJSON<PropertiBatas>>())
   const lapisanPerKodeRef = useRef(new Map<string, L.Path>())
   const koleksiRef = useRef(new Map<string, KoleksiBatas>())
@@ -385,6 +392,14 @@ export function PetaBali({
       sedangDimuat.clear()
     }
   }, [siap, index])
+
+  // Sinyal reset dari Katalog (Escape) mengembalikan peta ke seluruh Bali dengan
+  // `fitBounds` yang sama seperti tombol "Semua Bali". Nilai awal mount diabaikan.
+  useEffect(() => {
+    if (sinyalSebelumnyaRef.current === sinyalTampilkanSemuaBali) return
+    sinyalSebelumnyaRef.current = sinyalTampilkanSemuaBali
+    tampilkanSeluruhBali(petaRef.current)
+  }, [sinyalTampilkanSemuaBali])
 
   // Ukuran peta berubah saat Panel Daftar ditutup/dibuka; beri tahu Leaflet
   // agar polygon dan posisi Badge Area dihitung ulang untuk lebar baru.
