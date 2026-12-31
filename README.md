@@ -45,6 +45,17 @@ penulis, tanggal, lokasi, url` ditambah field nullable `titikLokasi` dan `region
 `dibuat`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. Ringkasan lengkap ada di
 [`web/README.md`](web/README.md).
 
+### Aturan desain
+
+- Token tema "Lontar & Peta" ada di `web/src/index.css` (basalt, ivory, parchment, terra,
+  terra-dark, terra-light, segara, map-*).
+- **Panel Navigasi** (panel kiri desktop dan top bar ponsel) memakai palet `sidebar-*` senada
+  **Panel Daftar** (ivory): latar `ivory`, teks `basalt`, teks sekunder `ink-muted`, aksen
+  `terra`/`terra-dark`/`parchment`/putih, dengan kontras WCAG AA (≥ 4.5:1 teks, ≥ 3:1 non-teks).
+- **Panel Daftar**, peta, dan komponen lain tidak memakai palet `sidebar-*` dan tidak berubah
+  warnanya. Kontras palet diuji di `web/src/lib/tema-navigasi.test.ts`; detail aturan ada di
+  [`web/README.md`](web/README.md).
+
 ## Publikasi ke Vercel
 
 Web statis di-deploy dari repo yang sama. Root repo berisi pipeline Node (`src/`, `scripts/`,
