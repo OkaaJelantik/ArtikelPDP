@@ -1,5 +1,6 @@
 import type { AdapterPeta, PropsPetaAdapter, RegionDipilih } from '@/lib/adapter-peta'
 import type { TitikLokasi } from '@/types'
+import { areaMencakupKode, LABEL_LEVEL_AREA, LEVEL_AREA } from '@/lib/area'
 
 export interface RegionPalsu extends RegionDipilih {
   /**
@@ -37,6 +38,8 @@ export function buatPetaPalsu(
     namaArea,
     tampilan = 'lebar',
     panelTerbuka,
+    levelArea = 'desa',
+    onLevelChange,
     jumlahArtikelArea,
     jumlahArtikelPerRegion,
     sinyalTampilkanSemuaBali,
@@ -44,20 +47,32 @@ export function buatPetaPalsu(
     onHapusArea,
     onBukaPanel,
   }: PropsPetaAdapter) {
-    const areaAktif = region.find((r) => r.kode === area) ?? null
-    const tampilkanHighlight = panelTerbuka && areaAktif !== null
+    const areaAktif = region.find((r) => areaMencakupKode(area, r.kode)) ?? null
+    const tampilkanHighlight = panelTerbuka && area !== null
 
     return (
       <section
         aria-label="Peta"
         data-sinyal-tampilkan-semua-bali={sinyalTampilkanSemuaBali}
       >
+        <div role="group" aria-label="Level Area">
+          {LEVEL_AREA.map((level) => (
+            <button
+              key={level}
+              type="button"
+              aria-pressed={levelArea === level}
+              onClick={() => onLevelChange?.(level)}
+            >
+              {LABEL_LEVEL_AREA[level]}
+            </button>
+          ))}
+        </div>
         {region.map((r) => (
           <button
             key={r.kode}
             type="button"
             aria-label={`Region ${r.nama}`}
-            aria-pressed={tampilkanHighlight && area === r.kode}
+            aria-pressed={tampilkanHighlight && areaMencakupKode(area, r.kode)}
             data-jumlah-artikel={jumlahArtikelPerRegion[r.kode] ?? 0}
             onClick={() => onPilihRegion(r)}
           >

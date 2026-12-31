@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { Polygon } from 'geojson'
-import { centroidGeometri, centroidRegionDariKoleksi } from '@/lib/centroid'
+import {
+  centroidGeometri,
+  centroidRegionDariKoleksi,
+  centroidWilayahDariKoleksi,
+} from '@/lib/centroid'
 import type { KoleksiBatas } from '@/lib/batas-wilayah'
 
 describe('centroid geometri Region', () => {
@@ -134,5 +138,41 @@ describe('centroid geometri Region', () => {
     expect(centroid?.lat).toBeCloseTo(-8.4, 8)
     expect(centroid?.lng).toBeCloseTo(115.1, 8)
     expect(centroidRegionDariKoleksi(koleksi, '51.04.99.9999')).toBeNull()
+  })
+
+  it('menghitung centroid gabungan Area kecamatan/kabupaten dari semua Region di dalamnya', () => {
+    const persegi = (barat: number, timur: number) => ({
+      type: 'Polygon' as const,
+      coordinates: [
+        [
+          [barat, -8.5],
+          [timur, -8.5],
+          [timur, -8.3],
+          [barat, -8.3],
+          [barat, -8.5],
+        ],
+      ],
+    })
+    const fitur = (kode: string, barat: number, timur: number) => ({
+      type: 'Feature' as const,
+      properties: { kode, nama: kode, kabupaten: 'Kabupaten Gianyar', kecamatan: 'Blahbatuh' },
+      geometry: persegi(barat, timur),
+    })
+    const koleksi: KoleksiBatas = {
+      type: 'FeatureCollection',
+      features: [
+        fitur('51.04.02.2007', 115.0, 115.2),
+        fitur('51.04.02.2008', 115.2, 115.4),
+        fitur('51.04.05.2002', 115.4, 115.6),
+      ],
+    }
+    // Kecamatan 51.04.02 mencakup dua fitur pertama (luas sama → pusat 115.2).
+    const kecamatan = centroidWilayahDariKoleksi(koleksi, '51.04.02')
+    expect(kecamatan?.lng).toBeCloseTo(115.2, 8)
+    expect(kecamatan?.lat).toBeCloseTo(-8.4, 8)
+    // Kabupaten 51.04 mencakup ketiganya (luas sama → pusat 115.3).
+    const kabupaten = centroidWilayahDariKoleksi(koleksi, '51.04')
+    expect(kabupaten?.lng).toBeCloseTo(115.3, 8)
+    expect(centroidWilayahDariKoleksi(koleksi, '51.03')).toBeNull()
   })
 })

@@ -6,6 +6,8 @@ import { PetaBali } from '@/components/peta/PetaBali'
 import { AtribusiPeta } from '@/components/AtribusiPeta'
 import type { PropsPetaAdapter } from '@/lib/adapter-peta'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
+import { LABEL_LEVEL_AREA, LEVEL_AREA } from '@/lib/area'
+import { cn } from 'cn'
 
 /**
  * Area peta Katalog: Leaflet + tile OpenStreetMap, batas desa/kelurahan Bali
@@ -19,6 +21,8 @@ export function AreaPeta({
   namaArea,
   tampilan = 'lebar',
   panelTerbuka,
+  levelArea = 'desa',
+  onLevelChange,
   jumlahArtikelArea,
   jumlahArtikelPerRegion,
   sinyalTampilkanSemuaBali,
@@ -52,6 +56,7 @@ export function AreaPeta({
       <PetaBali
         index={index}
         area={area}
+        levelArea={levelArea}
         sempit={sempit}
         panelTerbuka={panelTerbuka}
         jumlahArtikelArea={jumlahArtikelArea}
@@ -68,6 +73,35 @@ export function AreaPeta({
             : 'pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5'
         }
       >
+        <div
+          role="group"
+          aria-label="Level Area"
+          className="pointer-events-auto flex items-center gap-0.5 rounded-lg bg-white/90 p-1 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm"
+        >
+          {LEVEL_AREA.map((level) => {
+            const aktif = levelArea === level
+            return (
+              <Button
+                key={level}
+                type="button"
+                size="sm"
+                variant="ghost"
+                aria-pressed={aktif}
+                title={`Pilih Area level ${LABEL_LEVEL_AREA[level]}`}
+                onClick={() => onLevelChange?.(level)}
+                className={cn(
+                  'h-7 rounded-md px-2 text-[11px] font-semibold',
+                  aktif
+                    ? 'bg-terra text-primary-foreground hover:bg-terra-dark hover:text-primary-foreground'
+                    : 'text-ink-secondary hover:bg-parchment hover:text-basalt',
+                )}
+              >
+                {LABEL_LEVEL_AREA[level]}
+              </Button>
+            )
+          })}
+        </div>
+
         {area || !panelTerbuka ? (
           <div className="pointer-events-auto flex items-center gap-1.5">
             {panelTerbuka ? (

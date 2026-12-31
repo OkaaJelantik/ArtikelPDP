@@ -1,6 +1,7 @@
 import type { Geometry, Position } from 'geojson'
 import type { TitikLokasi } from '@/types'
 import type { KoleksiBatas } from '@/lib/batas-wilayah'
+import { areaMencakupKode } from '@/lib/area'
 
 interface CentroidLuas {
   lng: number
@@ -145,4 +146,24 @@ export function centroidRegionDariKoleksi(
   const fitur = koleksi.features.find((f) => f.properties.kode === kode)
   if (!fitur?.geometry) return null
   return centroidGeometri(fitur.geometry)
+}
+
+/**
+ * Centroid gabungan semua Region desa/kelurahan yang termasuk dalam Area
+ * (level desa, kecamatan, atau kabupaten), ditimbang dengan luas masing-masing
+ * polygon. Null bila tidak ada fitur yang cocok.
+ */
+export function centroidWilayahDariKoleksi(
+  koleksi: KoleksiBatas,
+  kodeArea: string,
+): TitikLokasi | null {
+  const fitur = koleksi.features.filter((f) => areaMencakupKode(kodeArea, f.properties.kode))
+  if (fitur.length === 0) return null
+  const hasil = gabungCentroid(
+    fitur
+      .map((f) => (f.geometry ? centroidBerbobot(f.geometry) : null))
+      .filter((c): c is CentroidLuas => c !== null),
+  )
+  if (!hasil) return null
+  return { lat: hasil.lat, lng: hasil.lng }
 }

@@ -13,6 +13,7 @@ import {
 import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatPetaPalsu, REGION_PALSU } from '@/test/peta-palsu'
 import { pasangFetchBatas } from '@/test/fetch-batas'
+import { klikKategori } from '@/test/filter-kategori'
 
 const dataArea = buatDataWeb([
   artikelUmumPura,
@@ -125,7 +126,7 @@ describe('Katalog: tutup Panel Daftar dan Badge Area', () => {
     expect(screen.getByRole('button', { name: 'Badge Area: 2 artikel' })).toBeVisible()
 
     await user.click(screen.getByRole('button', { name: 'Badge Area: 2 artikel' }))
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(judulKartu()).toEqual(['Artikel Bedulu Pura'])
 
     await user.click(screen.getByRole('button', { name: 'Tutup Panel Daftar' }))
@@ -155,7 +156,9 @@ describe('Katalog: tutup Panel Daftar dan Badge Area', () => {
 
     // Reset kategori/q/sort, Area tetap.
     expect(url.search()).toBe('?area=51.04.02.2007')
-    expect(screen.getByRole('button', { name: 'Pura' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent(
+      'Semua kategori',
+    )
     expect(screen.getByRole('searchbox', { name: 'Cari Artikel' })).toHaveValue('')
     expect(screen.getByRole('combobox', { name: 'Urutkan Artikel' })).toHaveTextContent('Terbaru')
     expect(judulKartu()).toEqual(['Artikel Bedulu Pura', 'Artikel Bedulu Tradisi'])
@@ -186,7 +189,7 @@ describe('Katalog: tutup Panel Daftar dan Badge Area', () => {
     render(<Katalog data={dataArea} adapterPeta={PetaPalsu} adapterUrl={url.adapter} />)
 
     await user.click(screen.getByRole('button', { name: 'Region Bedulu' }))
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(url.search()).toBe('?area=51.04.02.2007&kategori=Pura')
 
     await user.click(screen.getByRole('button', { name: 'Tutup Panel Daftar' }))

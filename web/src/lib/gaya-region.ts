@@ -60,7 +60,14 @@ export function gayaRegion({
   area,
   panelTerbuka,
 }: MasukanGayaRegion): GayaRegion {
-  if (kode && area && panelTerbuka && kode === area) return GAYA_REGION_AKTIF
+  if (
+    kode &&
+    area &&
+    panelTerbuka &&
+    (kode === area || kode.startsWith(`${area}.`))
+  ) {
+    return GAYA_REGION_AKTIF
+  }
   if (kode && kodeHover === kode) return GAYA_REGION_HOVER
   return GAYA_REGION_NORMAL
 }

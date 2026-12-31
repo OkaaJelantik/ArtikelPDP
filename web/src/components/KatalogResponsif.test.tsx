@@ -14,6 +14,7 @@ import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatAdapterViewport } from '@/test/adapter-viewport-palsu'
 import { buatPetaPalsu, REGION_PALSU } from '@/test/peta-palsu'
 import { pasangFetchBatas } from '@/test/fetch-batas'
+import { klikKategori } from '@/test/filter-kategori'
 
 const dataArea = buatDataWeb([
   artikelUmumPura,
@@ -280,7 +281,7 @@ describe('Katalog: filter, pencarian, sort, dan empty state di layar sempit', ()
     const { url } = renderPonsel()
     const sheet = () => sheetPonsel()!
 
-    await user.click(within(sheet()).getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura', sheet())
     expect(url.search()).toBe('?kategori=Pura')
 
     const cari = within(sheet()).getByRole('searchbox', { name: 'Cari Artikel' })

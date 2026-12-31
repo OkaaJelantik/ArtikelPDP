@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { filterArtikel, hitungArtikelPerRegion } from '@/lib/katalog'
 import {
+  areaMencakupKode,
   kabupatenUntukArea,
+  kodeAreaPadaLevel,
   kodeKabupatenDariArea,
+  levelDariKodeArea,
   namaRegionDariKoleksi,
   normalisasiKodeArea,
+  pilihWilayahDariProperti,
 } from '@/lib/area'
 import type { Artikel } from '@/types'
 import type { IndexBatas, KoleksiBatas } from '@/lib/batas-wilayah'
@@ -37,6 +41,18 @@ describe('filter Artikel per Area', () => {
       { kategori: [], q: '', area: bedulu },
     )
     expect(hasil.map((a) => a.id)).toEqual([1])
+  })
+
+  it('Area level kecamatan/kabupaten meloloskan semua Region yang termasuk di dalamnya', () => {
+    const daftar = [artikel(1, bedulu), artikel(2, ubud), artikel(3, '51.03.01.2001'), artikel(4, null)]
+    // Kecamatan 51.04.02 hanya mencakup Bedulu.
+    expect(
+      filterArtikel(daftar, { kategori: [], q: '', area: '51.04.02' }).map((a) => a.id),
+    ).toEqual([1])
+    // Kabupaten 51.04 mencakup Bedulu dan Ubud, tetapi bukan kabupaten lain.
+    expect(filterArtikel(daftar, { kategori: [], q: '', area: '51.04' }).map((a) => a.id)).toEqual([
+      1, 2,
+    ])
   })
 
   it('Artikel tanpa Region hanya muncul saat tidak ada Area aktif', () => {
@@ -80,9 +96,14 @@ describe('hitungArtikelPerRegion', () => {
 describe('identitas Region', () => {
   it('memvalidasi kode Kemendagri dan mengambil kode kabupaten dari 4 digit awal', () => {
     expect(normalisasiKodeArea(' 51.04.02.2007 ')).toBe('51.04.02.2007')
-    expect(normalisasiKodeArea('51.04')).toBeNull()
+    expect(normalisasiKodeArea('51.04.02')).toBe('51.04.02')
+    expect(normalisasiKodeArea('51.04')).toBe('51.04')
+    expect(normalisasiKodeArea('51')).toBeNull()
+    expect(normalisasiKodeArea('51.04.02.200')).toBeNull()
     expect(normalisasiKodeArea(null)).toBeNull()
     expect(kodeKabupatenDariArea('51.04.02.2007')).toBe('5104')
+    expect(kodeKabupatenDariArea('51.04.02')).toBe('5104')
+    expect(kodeKabupatenDariArea('51.04')).toBe('5104')
     const index: IndexBatas = {
       versi: 1,
       sumber: 'uji',
@@ -114,6 +135,42 @@ describe('identitas Region', () => {
       ],
     }
     expect(namaRegionDariKoleksi(bedulu, koleksi)).toBe('Bedulu')
+    expect(namaRegionDariKoleksi('51.04.02', koleksi)).toBe('Blahbatuh')
+    expect(namaRegionDariKoleksi('51.04', koleksi)).toBe('Kabupaten Gianyar')
     expect(namaRegionDariKoleksi('51.04.99.9999', koleksi)).toBeNull()
+  })
+
+  it('mengenali level Area, memotong kode ke leluhur, dan mencocokkan cakupan', () => {
+    expect(levelDariKodeArea(bedulu)).toBe('desa')
+    expect(levelDariKodeArea('51.04.02')).toBe('kecamatan')
+    expect(levelDariKodeArea('51.04')).toBe('kabupaten')
+    expect(levelDariKodeArea('abc')).toBeNull()
+    expect(kodeAreaPadaLevel(bedulu, 'kecamatan')).toBe('51.04.02')
+    expect(kodeAreaPadaLevel(bedulu, 'kabupaten')).toBe('51.04')
+    expect(kodeAreaPadaLevel(bedulu, 'desa')).toBe(bedulu)
+    expect(kodeAreaPadaLevel('51.04', 'desa')).toBeNull()
+    expect(areaMencakupKode('51.04', bedulu)).toBe(true)
+    expect(areaMencakupKode('51.04.02', bedulu)).toBe(true)
+    expect(areaMencakupKode('51.04.02', ubud)).toBe(false)
+    expect(areaMencakupKode(bedulu, bedulu)).toBe(true)
+    expect(areaMencakupKode(null, bedulu)).toBe(false)
+  })
+
+  it('memilih wilayah hasil klik polygon sesuai level Area', () => {
+    const properti = {
+      kode: bedulu,
+      nama: 'Bedulu',
+      kabupaten: 'Kabupaten Gianyar',
+      kecamatan: 'Blahbatuh',
+    }
+    expect(pilihWilayahDariProperti(properti, 'desa')).toEqual({ kode: bedulu, nama: 'Bedulu' })
+    expect(pilihWilayahDariProperti(properti, 'kecamatan')).toEqual({
+      kode: '51.04.02',
+      nama: 'Blahbatuh',
+    })
+    expect(pilihWilayahDariProperti(properti, 'kabupaten')).toEqual({
+      kode: '51.04',
+      nama: 'Kabupaten Gianyar',
+    })
   })
 })

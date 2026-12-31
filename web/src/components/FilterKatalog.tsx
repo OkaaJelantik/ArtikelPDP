@@ -1,6 +1,12 @@
-import { Search, X } from 'lucide-react'
+import { ChevronDown, Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Select,
   SelectContent,
@@ -19,8 +25,15 @@ export interface FilterKatalogProps {
   onQChange: (q: string) => void
   sort: SortArtikel
   onSortChange: (sort: SortArtikel) => void
-  /** `lembar` = di dalam bottom sheet ponsel: chip jadi rel gulir horizontal. */
+  /** `lembar` = di dalam bottom sheet ponsel: padding dan ukuran disesuaikan. */
   varian?: 'samping' | 'lembar'
+}
+
+/** Ringkasan teks kategori terpilih untuk trigger dropdown. */
+function labelKategoriTerpilih(kategori: readonly string[]): string {
+  if (kategori.length === 0) return 'Semua kategori'
+  if (kategori.length === 1) return kategori[0]
+  return `${kategori.length} kategori`
 }
 
 /** Kontrol filter Katalog: dropdown kategori multi-pilih dengan checkbox. */
@@ -32,9 +45,19 @@ export function FilterKatalog({
   onQChange,
   sort,
   onSortChange,
+  varian = 'samping',
 }: FilterKatalogProps) {
+  const dalamLembar = varian === 'lembar'
+
+  function ubahKategori(nama: string, dicentang: boolean) {
+    const terpilih = new Set(kategoriTerpilih)
+    if (dicentang) terpilih.add(nama)
+    else terpilih.delete(nama)
+    onKategoriChange([...terpilih])
+  }
+
   return (
-    <div className="flex flex-col gap-3 pb-4">
+    <div className={cn('flex flex-col gap-3 pb-4', dalamLembar ? 'px-4' : 'px-5')}>
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-ink-muted"
@@ -62,46 +85,36 @@ export function FilterKatalog({
         ) : null}
       </div>
       <div className="flex items-start justify-between gap-3">
-        <Select
-          value={(kategoriTerpilih[0] ?? '') as string}
-          onValueChange={(nilai: string) => {
-            const selected = new Set(kategoriTerpilih)
-            if (selected.has(nilai)) selected.delete(nilai)
-            else selected.add(nilai)
-            onKategoriChange([...selected])
-          }}
-          aria-label="Filter kategori"
-        >
-          <SelectTrigger size="sm" aria-label="Filter kategori" className="shrink-0 bg-white">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-label="Filter kategori"
+              className="min-w-0 flex-1 justify-between gap-1.5 bg-white text-left font-normal"
+            >
+              <span className="truncate">{labelKategoriTerpilih(kategoriTerpilih)}</span>
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="min-w-48">
             {kategoriTersedia.map((kategori) => (
-              <SelectItem
+              <DropdownMenuCheckboxItem
                 key={kategori.nama}
-                value={kategori.nama}
-                className={cn(
-                  'flex items-center gap-2',
-                  kategoriTerpilih.includes(kategori.nama)
-                    ? 'bg-terra text-primary-foreground'
-                    : '',
-                )}
+                checked={kategoriTerpilih.includes(kategori.nama)}
+                onCheckedChange={(dicentang) => ubahKategori(kategori.nama, dicentang === true)}
+                // Biarkan dropdown tetap terbuka agar beberapa kotak bisa dicentang berurutan.
+                onSelect={(event) => event.preventDefault()}
               >
-                <span
-                  className={cn(
-                    'shrink-0 rounded border',
-                    kategoriTerpilih.includes(kategori.nama)
-                      ? 'bg-terra border-terra'
-                      : 'bg-white border-border',
-                  )}
-                >
-                  {kategoriTerpilih.includes(kategori.nama) ? '✓' : ''}
-                </span>
                 {kategori.nama}
-              </SelectItem>
+                <span className="ml-auto text-[11px] text-ink-muted tabular-nums" aria-hidden="true">
+                  {kategori.jumlah}
+                </span>
+              </DropdownMenuCheckboxItem>
             ))}
-          </SelectContent>
-        </Select>
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Select value={sort} onValueChange={(nilai) => onSortChange(nilai as SortArtikel)}>
           <SelectTrigger size="sm" aria-label="Urutkan Artikel" className="shrink-0 bg-white">
             <SelectValue />

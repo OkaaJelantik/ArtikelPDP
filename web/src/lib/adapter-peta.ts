@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { Region } from '@/types'
+import type { LevelArea } from '@/lib/area'
 
 /** Region yang dipilih pengguna di peta; alias dari `Region` pada kontrak data web. */
 export type RegionDipilih = Region
@@ -22,6 +23,10 @@ export interface PropsPetaAdapter {
   namaArea: string | null
   /** Apakah Panel Daftar sedang terbuka. Saat false, highlight Area disembunyikan. */
   panelTerbuka: boolean
+  /** Level administrasi Area yang dipilih lewat chip level; default `desa`. */
+  levelArea?: LevelArea
+  /** Mengubah level Area (desa/kecamatan/kabupaten) lewat chip level. */
+  onLevelChange?: (level: LevelArea) => void
   /**
    * Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk teks Badge Area.
    * Tanpa Area nilainya 0 dan badge tidak ditampilkan.

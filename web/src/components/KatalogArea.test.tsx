@@ -13,6 +13,7 @@ import {
 import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatPetaPalsu } from '@/test/peta-palsu'
 import { pasangFetchBatas } from '@/test/fetch-batas'
+import { klikKategori } from '@/test/filter-kategori'
 
 const dataArea = buatDataWeb([
   artikelUmumPura,
@@ -55,7 +56,7 @@ describe('Katalog: jumlah Artikel per Region untuk Label Region', () => {
     expect(jumlahRegion('Mas')).toBe('1')
 
     // Filter kategori memengaruhi angka; Area tetap diabaikan.
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(jumlahRegion('Bedulu')).toBe('1')
     expect(jumlahRegion('Mas')).toBe('1')
 
@@ -66,7 +67,7 @@ describe('Katalog: jumlah Artikel per Region untuk Label Region', () => {
     expect(jumlahRegion('Mas')).toBe('0')
 
     // Tanpa filter kategori, pencarian saja menghasilkan hitungan per Region.
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(jumlahRegion('Bedulu')).toBe('1')
     expect(jumlahRegion('Mas')).toBe('0')
   })
@@ -128,6 +129,46 @@ describe('Katalog: seleksi Region menjadi Area', () => {
     ])
   })
 
+  it('chip level memperluas Area aktif ke kecamatan/kabupaten dan mempersempit menghapus Area', async () => {
+    const user = userEvent.setup()
+    const url = buatAdapterUrl()
+    render(<Katalog data={dataArea} adapterPeta={PetaPalsu} adapterUrl={url.adapter} />)
+
+    expect(screen.getByRole('group', { name: 'Level Area' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Desa' })).toHaveAttribute('aria-pressed', 'true')
+
+    await user.click(screen.getByRole('button', { name: 'Region Bedulu' }))
+    expect(screen.getByRole('button', { name: 'Desa' })).toHaveAttribute('aria-pressed', 'true')
+    expect(judulKartu()).toEqual(['Artikel Bedulu Pura', 'Artikel Bedulu Tradisi'])
+
+    // Perluas ke kecamatan: kode Area berubah ke leluhur kecamatan, nama ikut data batas.
+    await user.click(screen.getByRole('button', { name: 'Kecamatan' }))
+    expect(url.search()).toBe('?area=51.04.02')
+    expect(screen.getByRole('button', { name: 'Kecamatan' })).toHaveAttribute('aria-pressed', 'true')
+    expect(await screen.findByText('Area aktif · Blahbatuh')).toBeVisible()
+    expect(judulKartu()).toEqual(['Artikel Bedulu Pura', 'Artikel Bedulu Tradisi'])
+
+    // Perluas ke kabupaten: Artikel dari kecamatan lain di kabupaten yang sama ikut tampil.
+    await user.click(screen.getByRole('button', { name: 'Kabupaten' }))
+    expect(url.search()).toBe('?area=51.04')
+    expect(screen.getByRole('button', { name: 'Kabupaten' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(await screen.findByText('Area aktif · Kabupaten Gianyar')).toBeVisible()
+    expect(judulKartu()).toEqual([
+      'Artikel Mas Pura',
+      'Artikel Bedulu Pura',
+      'Artikel Bedulu Tradisi',
+    ])
+
+    // Mempersempit dari kabupaten ke kecamatan mengosongkan Area agar dipilih ulang.
+    await user.click(screen.getByRole('button', { name: 'Kecamatan' }))
+    expect(url.search()).toBe('')
+    expect(screen.getByRole('button', { name: 'Kecamatan' })).toHaveAttribute('aria-pressed', 'true')
+    expect(judulKartu()).toHaveLength(5)
+  })
+
   it('tombol Hapus Area menghapus Area tanpa mengubah parameter lain', async () => {
     const user = userEvent.setup()
     const url = buatAdapterUrl('?area=51.04.02.2007&kategori=Pura&utm=abc')
@@ -146,7 +187,7 @@ describe('Katalog: seleksi Region menjadi Area', () => {
     render(<Katalog data={dataArea} adapterPeta={PetaPalsu} adapterUrl={url.adapter} />)
 
     await user.click(screen.getByRole('button', { name: 'Region Bedulu' }))
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(judulKartu()).toEqual(['Artikel Bedulu Pura'])
     expect(url.search()).toBe('?area=51.04.02.2007&kategori=Pura')
 

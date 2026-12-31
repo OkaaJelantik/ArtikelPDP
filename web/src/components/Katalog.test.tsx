@@ -1,10 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Katalog, type KatalogProps } from '@/components/Katalog'
 import { artikelBaru, artikelLama, artikelTengah, buatDataWeb } from '@/test/fixtures'
 import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatPetaPalsu } from '@/test/peta-palsu'
+import {
+  bukaFilterKategori,
+  kategoriDicentang,
+  klikKategori,
+} from '@/test/filter-kategori'
 
 const data = buatDataWeb([artikelLama, artikelBaru, artikelTengah])
 
@@ -65,20 +70,38 @@ describe('Katalog', () => {
     expect(aktif).toHaveAttribute('aria-current', 'page')
   })
 
-  it('menggabungkan chip kategori multi-pilih dan menulis kategori terpilih ke URL', async () => {
+  it('menggabungkan pilihan kategori lewat dropdown checkbox dan menulisnya ke URL', async () => {
     const user = userEvent.setup()
     const url = buatAdapterUrl()
     renderKatalog({ adapterUrl: url.adapter })
 
-    const filter = screen.getByRole('toolbar', { name: 'Filter kategori' })
-    const chip = within(filter).getAllByRole('button')
-    expect(chip.map((tombol) => tombol.textContent)).toEqual(['Pura', 'Seni', 'Tradisi'])
+    const trigger = screen.getByRole('button', { name: 'Filter kategori' })
+    expect(trigger).toHaveTextContent('Semua kategori')
 
-    await user.click(within(filter).getByRole('button', { name: 'Pura' }))
-    await user.click(within(filter).getByRole('button', { name: 'Tradisi' }))
+    await bukaFilterKategori(user)
+    const item = screen.getAllByRole('menuitemcheckbox')
+    expect(item.map((el) => el.textContent?.replace(/\d+$/, ''))).toEqual([
+      'Pura',
+      'Seni',
+      'Tradisi',
+    ])
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Pura' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    )
 
-    expect(within(filter).getByRole('button', { name: 'Pura' })).toHaveAttribute('aria-pressed', 'true')
-    expect(within(filter).getByRole('button', { name: 'Tradisi' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Pura' }))
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Tradisi' }))
+
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Pura' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    expect(screen.getByRole('menuitemcheckbox', { name: 'Tradisi' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    expect(trigger).toHaveTextContent('2 kategori')
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Lama'])
     expect(url.search()).toBe('?kategori=Pura,Tradisi')
   })
@@ -107,7 +130,8 @@ describe('Katalog', () => {
     expect(url.riwayat()).toEqual([''])
   })
 
-  it('hanya menampilkan chip kategori yang ada di data, urut jumlah lalu nama', () => {
+  it('hanya menampilkan kategori yang ada di data, urut jumlah lalu nama', async () => {
+    const user = userEvent.setup()
     const dataKhusus = buatDataWeb([
       { ...artikelLama, id: 10, kategori: 'Pura' },
       { ...artikelTengah, id: 11, kategori: 'Pura' },
@@ -116,12 +140,11 @@ describe('Katalog', () => {
     const url = buatAdapterUrl()
     renderKatalog({ data: dataKhusus, adapterUrl: url.adapter })
 
-    const filter = screen.getByRole('toolbar', { name: 'Filter kategori' })
-    expect(within(filter).getAllByRole('button').map((tombol) => tombol.textContent)).toEqual([
-      'Pura',
-      'Tradisi',
-    ])
-    expect(within(filter).queryByRole('button', { name: 'Seni' })).not.toBeInTheDocument()
+    await bukaFilterKategori(user)
+    expect(
+      screen.getAllByRole('menuitemcheckbox').map((el) => el.textContent?.replace(/\d+$/, '')),
+    ).toEqual(['Pura', 'Tradisi'])
+    expect(screen.queryByRole('menuitemcheckbox', { name: 'Seni' })).not.toBeInTheDocument()
   })
 
   it('mengurutkan terlama dan judul A-Z (id-ID) lalu menulis sort non-default ke URL', async () => {
@@ -148,14 +171,15 @@ describe('Katalog', () => {
     expect(url.search()).toBe('')
   })
 
-  it('memulihkan kategori, pencarian, dan sort dari URL saat halaman dibuka', () => {
+  it('memulihkan kategori, pencarian, dan sort dari URL saat halaman dibuka', async () => {
+    const user = userEvent.setup()
     const url = buatAdapterUrl('?kategori=Tradisi,Pura&q=ringkasan&sort=judul')
     renderKatalog({ adapterUrl: url.adapter })
 
-    const filter = screen.getByRole('toolbar', { name: 'Filter kategori' })
-    expect(within(filter).getByRole('button', { name: 'Pura' })).toHaveAttribute('aria-pressed', 'true')
-    expect(within(filter).getByRole('button', { name: 'Tradisi' })).toHaveAttribute('aria-pressed', 'true')
-    expect(within(filter).getByRole('button', { name: 'Seni' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent('2 kategori')
+    expect(await kategoriDicentang(user, 'Pura')).toBe(true)
+    expect(await kategoriDicentang(user, 'Tradisi')).toBe(true)
+    expect(await kategoriDicentang(user, 'Seni')).toBe(false)
     expect(screen.getByRole('searchbox', { name: 'Cari Artikel' })).toHaveValue('ringkasan')
     expect(screen.getByRole('combobox', { name: 'Urutkan Artikel' })).toHaveTextContent('Judul A–Z')
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Lama'])
@@ -180,9 +204,9 @@ describe('Katalog', () => {
     const url = buatAdapterUrl()
     renderKatalog({ adapterUrl: url.adapter })
 
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(url.search()).toBe('?kategori=Pura')
-    await user.click(screen.getByRole('button', { name: 'Tradisi' }))
+    await klikKategori(user, 'Tradisi')
     expect(url.search()).toBe('?kategori=Pura,Tradisi')
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Lama'])
 
@@ -191,12 +215,18 @@ describe('Katalog', () => {
 
     // back dua langkah → state awal
     url.pindahKe(0)
-    expect(await screen.findByRole('button', { name: 'Pura', pressed: false })).toBeVisible()
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent(
+        'Semua kategori',
+      ),
+    )
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Tengah', 'Artikel Lama'])
 
-    // forward satu langkah → satu chip terpilih
+    // forward satu langkah → satu kategori terpilih
     url.pindahKe(1)
-    expect(await screen.findByRole('button', { name: 'Pura', pressed: true })).toBeVisible()
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent('Pura'),
+    )
     expect(judulKartu()).toEqual(['Artikel Lama'])
   })
 
@@ -205,7 +235,7 @@ describe('Katalog', () => {
     const url = buatAdapterUrl()
     renderKatalog({ adapterUrl: url.adapter })
 
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     await user.type(screen.getByRole('searchbox', { name: 'Cari Artikel' }), 'zzz')
 
     expect(screen.queryByRole('list', { name: 'Daftar Artikel' })).not.toBeInTheDocument()
@@ -218,7 +248,9 @@ describe('Katalog', () => {
     await user.click(screen.getByRole('button', { name: 'Atur Ulang Filter' }))
     expect(judulKartu()).toEqual(['Artikel Baru', 'Artikel Tengah', 'Artikel Lama'])
     expect(screen.getByRole('searchbox', { name: 'Cari Artikel' })).toHaveValue('')
-    expect(screen.getByRole('button', { name: 'Pura' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent(
+      'Semua kategori',
+    )
     expect(url.search()).toBe('')
   })
 
@@ -230,7 +262,7 @@ describe('Katalog', () => {
     expect(panel).toHaveTextContent('3 Artikel')
     expect(panel).toHaveTextContent('Termasuk 1 Bali (Umum)')
 
-    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    await klikKategori(user, 'Pura')
     expect(panel).toHaveTextContent('1 Artikel')
     expect(panel).toHaveTextContent('Termasuk 0 Bali (Umum)')
   })
@@ -242,14 +274,16 @@ describe('Katalog', () => {
 
     expect(judulKartu()).toEqual(['Artikel Lama'])
 
-    await user.click(screen.getByRole('button', { name: 'Tradisi' }))
+    await klikKategori(user, 'Tradisi')
     expect(window.location.search).toBe('?kategori=Pura,Tradisi')
 
     act(() => {
       window.history.replaceState({}, '', '/?kategori=Seni')
       window.dispatchEvent(new PopStateEvent('popstate'))
     })
-    expect(await screen.findByRole('button', { name: 'Seni', pressed: true })).toBeVisible()
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent('Seni'),
+    )
     expect(judulKartu()).toEqual(['Artikel Tengah'])
   })
 })

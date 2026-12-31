@@ -1,6 +1,6 @@
 import type { Artikel } from '@/types'
 import { urutkanArtikelTerbaru } from '@/lib/artikel'
-import { normalisasiKodeArea } from '@/lib/area'
+import { areaMencakupKode, normalisasiKodeArea } from '@/lib/area'
 
 export const SORT_ARTIKEL = ['terbaru', 'terlama', 'judul'] as const
 export type SortArtikel = (typeof SORT_ARTIKEL)[number]
@@ -43,7 +43,7 @@ export function filterArtikel(artikel: readonly Artikel[], filter: FilterArtikel
   return artikel.filter((a) => {
     const kategoriArtikel = a.kategori?.trim()
     if (pakaiKategori && !(kategoriArtikel && kategori.has(kategoriArtikel))) return false
-    if (area !== null && a.region?.kode !== area) return false
+    if (area !== null && !areaMencakupKode(area, a.region?.kode)) return false
     if (q.length > 0) {
       const judul = a.judul.toLocaleLowerCase('id-ID')
       const ringkasan = (a.ringkasan ?? '').toLocaleLowerCase('id-ID')

@@ -17,11 +17,15 @@ Koordinat hasil geocoding dari Lokasi yang dipakai untuk menentukan apakah sebua
 _Avoid_: Pin, marker
 
 **Area**:
-Region administratif yang sedang dipilih pengguna di peta; satu-satunya cara memfilter Artikel berdasarkan geografi. Hanya satu Area yang aktif pada satu waktu.
+Wilayah administratif yang sedang dipilih pengguna di peta pada salah satu Level Area; satu-satunya cara memfilter Artikel berdasarkan geografi. Area mencakup semua Region yang berada di dalamnya. Hanya satu Area yang aktif pada satu waktu.
 _Avoid_: Pin, kotak, marker
 
+**Level Area**:
+Tingkat wilayah untuk memilih Area: Desa (satu Region), Kecamatan (gabungan Region dalam satu kecamatan), atau Kabupaten (gabungan Region dalam satu kabupaten/kota).
+_Avoid_: Zoom, level peta
+
 **Region**:
-Wilayah administratif Bali level desa/kelurahan yang batasnya digambar di peta dan bisa diklik untuk menjadi Area.
+Wilayah administratif Bali level desa/kelurahan yang batasnya digambar di peta dan bisa diklik untuk menjadi Area pada level Desa.
 _Avoid_: Daerah, kabupaten
 
 **Katalog**:

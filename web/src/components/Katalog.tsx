@@ -7,7 +7,13 @@ import {
   hitungArtikelPerRegion,
   sortArtikel,
 } from '@/lib/katalog'
-import { muatNamaRegion, normalisasiKodeArea } from '@/lib/area'
+import {
+  kodeAreaPadaLevel,
+  levelDariKodeArea,
+  muatNamaRegion,
+  normalisasiKodeArea,
+  type LevelArea,
+} from '@/lib/area'
 import { parseStateUrl, serializeStateUrl, type KatalogState } from '@/lib/state-url'
 import { adapterUrlBrowser, type AdapterUrlState } from '@/lib/adapter-url'
 import { adapterViewportBrowser, useSempit, type AdapterViewport } from '@/lib/adapter-viewport'
@@ -51,6 +57,7 @@ function diKontrolTeks(target: EventTarget | null): boolean {
   if (target.closest('[contenteditable=""], [contenteditable="true"]')) return true
   const tag = target.tagName
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
+  if (target.closest('[role="menu"], [role="menuitemcheckbox"], [role="menuitem"]')) return true
   const role = target.getAttribute('role')
   return role === 'searchbox' || role === 'textbox' || role === 'combobox'
 }
@@ -73,9 +80,12 @@ export function Katalog({
   const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
   // Buka/tutup Panel Daftar adalah state lokal, bukan bagian URL; default terbuka.
   const [panelTerbuka, setPanelTerbuka] = useState(true)
+  // Level Area Pilihan lokal; bila Area aktif, levelnya mengikuti panjang kode Area di URL.
+  const [levelPilihan, setLevelPilihan] = useState<LevelArea>('desa')
   // Sinyal reset tampilan peta ke seluruh Bali; dinaikkan saat Escape.
   const [sinyalTampilkanSemuaBali, setSinyalTampilkanSemuaBali] = useState(0)
   const namaArea = state.area ? (namaPerArea[state.area] ?? null) : null
+  const levelArea = levelDariKodeArea(state.area) ?? levelPilihan
 
   useEffect(() => {
     const search = adapter.baca()
@@ -146,6 +156,23 @@ export function Katalog({
     perbarui({ area: null })
   }
 
+  /**
+   * Ganti level Area lewat chip level. Bila ada Area aktif, memperluas ke level
+   * yang lebih tinggi memotong kode Area ke leluhurnya (mis. desa -> kecamatan),
+   * sedangkan mempersempit ke level yang tidak bisa diturunkan dari kode saat
+   * ini akan menghapus Area agar pengguna memilih wilayah baru di peta.
+   */
+  function ubahLevelArea(level: LevelArea) {
+    setLevelPilihan(level)
+    if (!state.area) return
+    const kode = kodeAreaPadaLevel(state.area, level)
+    if (!kode || levelDariKodeArea(kode) !== level) {
+      perbarui({ area: null })
+      return
+    }
+    if (kode !== state.area) perbarui({ area: kode })
+  }
+
   // Escape: di ponsel saat bottom sheet Panel Daftar terbuka hanya menutup sheet
   // (Area tetap aktif). Selain itu melepas Area lewat jalur yang sama dengan
   // "Hapus Area" (filter lain dipertahankan) dan meminta peta kembali ke seluruh Bali.
@@ -171,6 +198,8 @@ export function Katalog({
       namaArea={namaArea}
       tampilan={tampilan}
       panelTerbuka={panelTerbuka}
+      levelArea={levelArea}
+      onLevelChange={ubahLevelArea}
       jumlahArtikelArea={jumlahArtikelArea}
       jumlahArtikelPerRegion={jumlahArtikelPerRegion}
       sinyalTampilkanSemuaBali={sinyalTampilkanSemuaBali}

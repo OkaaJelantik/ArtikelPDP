@@ -64,7 +64,7 @@ describe('Katalog: Escape melepas Area dan mengembalikan peta ke seluruh Bali', 
       'false',
     )
     expect(screen.getByText('Tanpa Area')).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Pura' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Filter kategori' })).toHaveTextContent('Pura')
     expect(screen.getByRole('searchbox', { name: 'Cari Artikel' })).toHaveValue('bedulu')
     expect(screen.getByRole('combobox', { name: 'Urutkan Artikel' })).toHaveTextContent('Judul A–Z')
     // q=bedulu + kategori Pura tetap aktif setelah Area dilepas.

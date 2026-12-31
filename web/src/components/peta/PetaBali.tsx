@@ -15,8 +15,12 @@ import {
   type KoleksiBatas,
   type PropertiBatas,
 } from '@/lib/batas-wilayah'
-import { kodeKabupatenDariArea } from '@/lib/area'
-import { centroidRegionDariKoleksi } from '@/lib/centroid'
+import {
+  kodeKabupatenDariArea,
+  pilihWilayahDariProperti,
+  type LevelArea,
+} from '@/lib/area'
+import { centroidWilayahDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
 import { targetZoomKlikRegion } from '@/lib/zoom-region'
 import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
@@ -81,6 +85,8 @@ export interface PetaBaliProps {
   index: IndexBatas | null
   /** Kode Region yang aktif sebagai Area, atau null. */
   area: string | null
+  /** Level administrasi Area yang dipilih (desa/kecamatan/kabupaten). */
+  levelArea?: LevelArea
   /** true = tata letak ponsel: kanvas interaktif diberi toleransi sentuh lebih longgar. */
   sempit?: boolean
   /** Saat Panel Daftar tertutup, highlight Area disembunyikan dan Badge Area tampil. */
@@ -112,6 +118,7 @@ export interface PetaBaliProps {
 export function PetaBali({
   index,
   area,
+  levelArea = 'desa',
   sempit = false,
   panelTerbuka,
   jumlahArtikelArea,
@@ -129,6 +136,7 @@ export function PetaBali({
   const sedangDimuatRef = useRef(new Set<string>())
   const muatKabupatenRef = useRef<((kab: KabupatenBatas) => Promise<void>) | null>(null)
   const areaRef = useRef(area)
+  const levelRef = useRef(levelArea)
   const panelRef = useRef(panelTerbuka)
   const pilihRef = useRef(onPilihRegion)
   const bukaPanelRef = useRef(onBukaPanel)
@@ -148,10 +156,11 @@ export function PetaBali({
   // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
   useEffect(() => {
     areaRef.current = area
+    levelRef.current = levelArea
     panelRef.current = panelTerbuka
     pilihRef.current = onPilihRegion
     bukaPanelRef.current = onBukaPanel
-  }, [area, panelTerbuka, onPilihRegion, onBukaPanel])
+  }, [area, levelArea, panelTerbuka, onPilihRegion, onBukaPanel])
 
   function gayaUntuk(kode: string | undefined) {
     return gayaRegion({
@@ -214,7 +223,7 @@ export function PetaBali({
   function pusatkanKeRegion(koleksi: KoleksiBatas, kode: string, naikkanZoom: boolean) {
     const peta = petaRef.current
     if (!peta) return
-    const centroid = centroidRegionDariKoleksi(koleksi, kode)
+    const centroid = centroidWilayahDariKoleksi(koleksi, kode)
     if (!centroid) return
     const ukuranPeta = peta.getSize()
     if (ukuranPeta.x <= 0 || ukuranPeta.y <= 0) return
@@ -336,13 +345,13 @@ export function PetaBali({
               lapisanPerKodeRef.current.set(properti.kode, layer)
             }
             layer.on('click', () => {
-              const { kode, nama } = properti
-              if (!kode) return
-              // Klik/tap Region aktif (untuk men-deselect Area) tetap
+              const dipilih = pilihWilayahDariProperti(properti, levelRef.current)
+              if (!dipilih) return
+              // Klik/tap wilayah aktif (untuk men-deselect Area) tetap
               // memusatkan peta tanpa mengubah zoom; memilih/mengganti Area
               // memusatkan sekaligus zoom in ringan.
-              pusatkanKeRegion(koleksi, kode, areaRef.current !== kode)
-              pilihRef.current?.({ kode, nama })
+              pusatkanKeRegion(koleksi, dipilih.kode, areaRef.current !== dipilih.kode)
+              pilihRef.current?.(dipilih)
             })
             const perbaruiHover = (event: L.LeafletMouseEvent) => {
               if (!properti.kode || !hoverDariMouse(event, pointerTerakhirRef.current)) return
@@ -448,7 +457,7 @@ export function PetaBali({
     const kodeKabupaten = kodeKabupatenDariArea(area)
     const koleksi = kodeKabupaten ? koleksiRef.current.get(kodeKabupaten) : undefined
     if (!koleksi) return
-    const centroidArea = centroidRegionDariKoleksi(koleksi, area)
+    const centroidArea = centroidWilayahDariKoleksi(koleksi, area)
     if (!centroidArea) return
 
     const wadah = document.createElement('div')

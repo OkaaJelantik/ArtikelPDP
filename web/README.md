@@ -85,7 +85,7 @@ State Katalog disimpan di query string agar tautan bisa dibagikan dan refresh/ba
 
 | Parameter | Nilai | Arti |
 | --- | --- | --- |
-| `area` | kode Kemendagri, mis. `51.04.02.2007` | Kode Region yang dipilih sebagai Area aktif. Hanya satu Area; tanpa `area` berarti tidak ada Area. |
+| `area` | kode Kemendagri, mis. `51.04.02.2007` (desa), `51.04.02` (kecamatan), `51.04` (kabupaten) | Kode wilayah yang dipilih sebagai Area aktif pada Level Area tertentu. Hanya satu Area; tanpa `area` berarti tidak ada Area. |
 | `kategori` | `Pura,Tradisi` | Chip kategori terpilih (multi-pilih, OR antar chip). Kategori yang tampil hanya yang ada di data, urut jumlah lalu nama A–Z. |
 | `q` | teks bebas | Pencarian tidak peka huruf besar-kecil pada judul dan ringkasan Artikel. |
 | `sort` | `terbaru` \| `terlama` \| `judul` | Urutan daftar; `judul` memakai locale `id-ID`. Default `terbaru`. |
@@ -159,8 +159,9 @@ adapter peta adalah satu-satunya seam.
   hanya lewat kontrol atribusi Leaflet (© OpenStreetMap + OCHA/BPS CC BY 3.0 IGO); catatan footer
   peta yang menduplikasi atribusi hanya tampil di desktop. `index.html` memakai
   `viewport-fit=cover` agar padding `env(safe-area-inset-*)` bekerja.
-- **Desktop** (≥ 64rem): tidak ada sheet; Panel Navigasi tetap panel kiri 84px, Panel Daftar
-  inline di kiri peta, dan perilaku #3–#7 tidak berubah. Saat viewport berubah, `Katalog` berpindah
+- **Desktop** (≥ 64rem): tidak ada sheet; Panel Navigasi tetap panel kiri 84px dalam keadaan
+  collapsed tetap (tidak bisa di-extend), Panel Daftar inline di kiri peta, dan perilaku #3–#7
+  tidak berubah. Saat viewport berubah, `Katalog` berpindah
   tata letak tanpa kehilangan state Area/filter/panel.
 - **Warna Panel Navigasi**: panel kiri desktop dan top bar ponsel memakai latar `ivory`
   (`#FAF8F4`) senada Panel Daftar, bukan hijau laut `segara`. Teks memakai `basalt` (`#1C1917`)
@@ -173,9 +174,10 @@ adapter peta adalah satu-satunya seam.
 
 ## Last Updated di Panel Navigasi
 
-- **Panel Navigasi** menampilkan label teks `Last Updated` beserta elemen `<time dateTime>` berisi
-  timestamp `DataWeb.diperbarui`; bila `diperbarui` absen/tidak valid, UI jatuh ke `dibuat`, dan
-  bila keduanya tidak valid label tidak dirender sama sekali.
+- **Panel Navigasi** menampilkan `Last Updated` sebagai chip tersendiri (`LastUpdatedChip`, pill
+  `parchment` ber-ring) berisi label teks `Last Updated` beserta elemen `<time dateTime>` timestamp
+  `DataWeb.diperbarui`; bila `diperbarui` absen/tidak valid, UI jatuh ke `dibuat`, dan bila
+  keduanya tidak valid chip tidak dirender sama sekali.
 - Timestamp diformat murni di klien dengan `Intl.DateTimeFormat('id-ID', …)` (tanggal + jam) di
   zona waktu Bali `Asia/Makassar` (WITA), mis. `2026-12-08T05:19:58.000Z` menjadi
   `8 Des 2026, 13.19`. Tidak ada panggilan jaringan atau database saat runtime; nilainya berasal
@@ -250,6 +252,22 @@ adapter peta adalah satu-satunya seam.
   `centroidRegionDariKoleksi`) dan `src/lib/panel-daftar.ts` (`aksiAturUlangFilter`,
   `aksiHapusAreaLihatSemua`, `hitungJumlahBadgeArea`); perilaku utamanya diuji lewat render
   `Katalog` dengan adapter peta palsu (`src/components/KatalogPanel.test.tsx`).
+
+## Level Area (desa/kecamatan/kabupaten)
+
+- Chip level (`role="group"` "Level Area": **Desa**, **Kecamatan**, **Kabupaten**) tampil di overlay
+  kiri atas peta (`AreaPeta`/`PetaBali`) dan meneruskan `levelArea`/`onLevelChange` lewat
+  `PropsPetaAdapter`. Saat Area aktif, level diturunkan dari panjang kode `area` di URL.
+- Mengklik polygon Region pada level Desa memilih Region itu; pada level Kecamatan memilih
+  kecamatan pemilik polygon (`51.04.02`); pada level Kabupaten memilih kabupaten/kota (`51.04`).
+  `filterArtikel` meloloskan semua Artikel yang `region.kode`-nya sama dengan Area atau berawalan
+  `area + "."`; highlight polygon dan centroid Badge Area memakai cakupan gabungan yang sama.
+- Mengganti chip level saat Area aktif memperluas Area ke leluhurnya (desa → kecamatan →
+  kabupaten) dengan kode dipotong; mempersempit ke level yang tidak bisa diturunkan dari kode
+  saat ini akan menghapus Area agar pengguna memilih wilayah baru di peta.
+- Nama Area level kecamatan diambil dari properti `kecamatan` fitur batas, level kabupaten dari
+  `kabupaten`/index; logika murninya ada di `src/lib/area.ts` (`LevelArea`, `levelDariKodeArea`,
+  `kodeAreaPadaLevel`, `areaMencakupKode`, `pilihWilayahDariProperti`).
 
 ## Peta & batas wilayah
 
@@ -328,8 +346,11 @@ adapter peta adalah satu-satunya seam.
   latar `ivory` (teks, item aktif, emblem, separator, cincin fokus) dan palet Panel Daftar.
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
   tutup panel; varian `samping` (desktop) atau `lembar` (isi bottom sheet ponsel).
-- `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui);
-  varian `lembar` membuat chip jadi rel gulir horizontal.
+- `src/components/FilterKatalog.tsx` — dropdown kategori multi-pilih dengan checkbox
+  (`ui/dropdown-menu`), pencarian, dan select sort (shadcn/ui); varian `lembar` menyesuaikan
+  padding di bottom sheet ponsel.
+- `src/components/LastUpdatedChip.tsx` — chip tersendiri `Last Updated` + `<time dateTime>`
+  (varian ringkas untuk top bar ponsel).
 - `src/components/PesanKosong.tsx` — empty state yang menjelaskan filter/pencarian/Area + aksi
   "Atur Ulang Filter" dan (saat Area aktif) "Hapus Area & Lihat Semua".
 - `src/components/KartuArtikel.tsx` — kartu Artikel = tautan ke budayabali.com (tab baru).
