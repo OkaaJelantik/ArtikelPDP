@@ -164,8 +164,9 @@ adapter peta adalah satu-satunya seam.
 - **Z-index**: `AreaPeta` memakai `isolate` sehingga pane/kontrol Leaflet (z-index internal) tidak
   bisa menimpa sheet (`z-50`); bilah "Buka Panel Daftar" di ponsel `z-[1100]`. Atribusi di ponsel
   hanya lewat kontrol atribusi Leaflet (© OpenStreetMap + OCHA/BPS CC BY 3.0 IGO); catatan footer
-  peta yang menduplikasi atribusi hanya tampil di desktop. `index.html` memakai
-  `viewport-fit=cover` agar padding `env(safe-area-inset-*)` bekerja.
+  peta yang menduplikasi atribusi hanya tampil di desktop. Panel Info bottom sheet di ponsel tidak
+  menyisihkan margin kanan atribusi, sehingga atribusi Leaflet tetap terlihat di layar.
+  `index.html` memakai `viewport-fit=cover` agar padding `env(safe-area-inset-*)` bekerja.
 - **Desktop** (≥ 64rem): tidak ada sheet; Panel Navigasi tetap panel kiri 56px (`w-14`) dalam
   keadaan collapsed ikon-saja (tanpa label teks, tidak bisa di-extend), Panel Daftar inline di
   kiri peta, dan perilaku #3–#7
@@ -175,15 +176,17 @@ adapter peta adalah satu-satunya seam.
   (`#FAF8F4`) senada Panel Daftar, bukan hijau laut `segara`. Teks memakai `basalt` (`#1C1917`)
   dan teks sekunder `ink-muted` (`#5E574F`). Item "Artikel" aktif berlatar `parchment`
   (`#F2EDE4`) dengan ikon terakota `terra` dan ring `#8A8178`; nama item tersedia lewat `title`
-  dan `aria-label`, dan cincin fokus item memakai `terra`. **Brand** (emblem `Flower2` di panel
-  kiri dan di top bar ponsel, beserta teks "Katalog Budaya Bali" di top bar ponsel) memakai palet
-  coklat: latar coklat muda, ikon/teks coklat tua, dan ring coklat muda yang kontrasnya memenuhi
-  WCAG AA non-teks. Brand bersifat **non-interaktif**: bukan tautan/tombol, tidak bisa difokus atau
+  dan `aria-label`, dan cincin fokus item memakai `terra`. **Emblem brand** `Flower2` (di panel
+  kiri dan top bar ponsel) memakai palet coklat: latar `sidebar-brand` coklat muda, ikon
+  `sidebar-brand-foreground` coklat tua, dan ring dekoratif `sidebar-brand-border` coklat muda.
+  Teks "Katalog Budaya Bali" di top bar ponsel tetap memakai `sidebar-foreground` (`basalt`),
+  bukan coklat. Brand bersifat **non-interaktif**: bukan tautan/tombol, tidak bisa difokus atau
   diklik, tanpa `hover:`/`cursor-pointer`; hanya item "Artikel" yang menjadi link navigasi. Semua
-  warna Panel Navigasi berasal dari token `sidebar-*` di `src/index.css`; brand memakai token
-  `sidebar-brand` (latar), `sidebar-brand-foreground` (ikon/teks), dan `sidebar-brand-border`
-  (ring), sehingga Panel Daftar, peta, dan komponen lain tidak berubah. Kontrasnya diuji di
-  `src/lib/tema-navigasi.test.ts` dan perilaku brand di `src/components/PanelNavigasi.test.tsx`.
+  warna Panel Navigasi berasal dari token `sidebar-*` di `src/index.css`, sehingga Panel Daftar,
+  peta, dan komponen lain tidak berubah. Ikon emblem diuji kontras ≥ 4.5:1 terhadap latar
+  coklatnya, sedangkan ring brand dekoratif hanya diuji keterbacaannya terhadap latar ivory
+  (≥ 1.2:1), bukan klaim WCAG AA non-teks; lihat `src/lib/tema-navigasi.test.ts` dan perilaku
+  brand di `src/components/PanelNavigasi.test.tsx`.
 
 ## Last Updated di Baris Chip Peta
 
@@ -302,7 +305,7 @@ adapter peta adalah satu-satunya seam.
   di luar wadah segmented Level Area. Menyalakannya menulis `?mode=sebaran` ke URL kanonik dan
   mematikannya menghapus parameter `mode`; perubahan memakai `pushState`, dan back/forward
   memulihkan state dari URL. Default mati tidak menulis `mode` ke URL.
-- Saat aktif, peta menjadi choropleth: fill setiap polygon Region diwarnai menurut jumlah Artikel
+- Saat aktif, peta menampilkan Mode Sebaran: fill setiap polygon Region diwarnai menurut jumlah Artikel
   yang cocok dengan filter kategori + pencarian aktif (`hitungArtikelPerRegion`, tanpa memfilter
   Area aktif), diagregasi sesuai Level Area aktif (`agregasiSebaran`: level Desa memakai jumlah per
   Region; level Kecamatan/Kabupaten menjumlahkan Region di bawahnya). Sebaran selalu mencakup
@@ -318,7 +321,8 @@ adapter peta adalah satu-satunya seam.
   Area>`, kotak netral untuk 0 Artikel lalu gradasi terang → gelap untuk wilayah berartikel, label
   `0 Artikel` sampai `<maksimum> Artikel`, atau `0 Artikel` saat tidak ada Artikel cocok. Di desktop
   legenda berada di atas catatan atribusi (`bottom-20`), di ponsel diangkat ke `bottom-12` agar
-  tidak menimpa atribusi Leaflet kanan bawah.
+  tidak menimpa kontrol atribusi Leaflet di kanan bawah; atribusi ponsel tidak disisihkan ruang
+  kanan oleh Panel Info.
 - Logika murni ada di `src/lib/sebaran.ts` (`agregasiSebaran`, `jumlahWilayahSebaran`,
   `warnaSebaran`, konstanta `WARNA_SEBARAN_*`); prioritas gaya Region di
   `src/lib/gaya-region.ts` (`sebaran` pada `gayaRegion`). Diuji di `src/lib/sebaran.test.ts` dan
@@ -331,8 +335,11 @@ adapter peta adalah satu-satunya seam.
   dinamis agar selalu dimulai di bawah baris chip peta dan tumpukan kontrol peta
   (`data-slot="baris-chip"` dan `data-slot="kontrol-peta"`), minimal 176px dari atas wadah peta
   dengan celah 12px (`topPanelInfoDesktop` di `src/lib/panel-info.ts`); jarak kanan/bawah 12px.
-  Saat Panel Info terbuka, atribusi kanan Leaflet dan catatan atribusi footer kiri disisihkan
-  selebar panel lewat CSS `data-panel-info-terbuka`. Toggle ikon `PanelRight`
+  Hanya di desktop saat Panel Info mengambang terbuka (`data-panel-info-terbuka="true"`),
+  atribusi kanan Leaflet dan catatan atribusi footer kiri disisihkan selebar panel lewat CSS
+  `@media (min-width: 64rem)` yang memakai `--lebar-panel-info` (total 340px). Di ponsel Panel
+  Info berupa bottom sheet dan area peta tidak menyisihkan margin kanan atribusi sehingga
+  atribusi Leaflet tetap terlihat di layar. Toggle ikon `PanelRight`
   (`data-slot="toggle-panel-info"`, `aria-label` "Tampilkan/Sembunyikan Panel Info",
   `aria-pressed`) duduk di pojok kanan atas peta (`top-3 right-3`); kontrol zoom peta turun ke
   `top-14 right-3` agar tidak bertabrakan.
@@ -437,14 +444,15 @@ adapter peta adalah satu-satunya seam.
   non-modal untuk Panel Daftar serta Panel Info; di desktop merender panel samping, peta, dan
   Panel Info mengambang. Panel Daftar/Panel Info hanya dirender saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri desktop collapsed ikon-saja selebar 56px (logo
-  brand coklat non-interaktif dan item "Artikel" aktif tanpa teks terlihat; nama lewat
+  emblem brand coklat non-interaktif dan item "Artikel" aktif tanpa teks terlihat; nama lewat
   `aria-label`/`title`) atau top bar ringkas ponsel (emblem + judul "Katalog Budaya Bali" sebagai
   teks non-klik, plus item "Artikel" aktif); memakai token `sidebar-*` berlatar `ivory` senada
-  Panel Daftar dan token brand coklat untuk emblem/teks brand.
-- `src/components/PanelNavigasi.test.tsx` — memastikan brand coklat non-interaktif (bukan
+  Panel Daftar dan token brand coklat untuk emblem brand (teks brand tetap `sidebar-foreground`).
+- `src/components/PanelNavigasi.test.tsx` — memastikan emblem brand coklat non-interaktif (bukan
   link/tombol, tanpa `hover:`/`cursor-pointer`) dan hanya item "Artikel" yang menjadi link.
 - `src/components/PanelInfo.tsx` — panel kanan mengambang / isi bottom sheet ponsel dengan tab
-  Recent dan Statistik, tombol collapse chevron, dan daftar/ringkasan dari `src/lib/statistik.ts`.
+  Recent dan Statistik, tombol collapse chevron, dan daftar Recent/statistik dari
+  `src/lib/statistik.ts`.
 - `src/components/PanelInfo.test.tsx` — menguji default buka/tutup per viewport, toggle pojok kanan
   atas, collapse chevron, isi tab Recent/Statistik, Tanpa Region, navigasi keyboard tab, sheet
   ponsel yang saling eksklusif, dan urutan `Escape` di ponsel.
@@ -455,7 +463,7 @@ adapter peta adalah satu-satunya seam.
 - `src/lib/last-updated.ts` — logika murni label Last Updated: memilih `diperbarui` lalu fallback
   `dibuat`, memformat `id-ID` di `Asia/Makassar` ke `{ iso, teks }`, null bila tidak valid.
 - `src/lib/tema-navigasi.test.ts` — pemeriksaan rasio kontras WCAG AA token `sidebar-*` terhadap
-  latar `ivory` (teks, item aktif, emblem/brand coklat, separator, cincin fokus) dan palet Panel
+  latar `ivory` (teks, item aktif, emblem brand coklat, separator, cincin fokus) dan palet Panel
   Daftar.
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
   tutup panel; varian `samping` (desktop) atau `lembar` (isi bottom sheet ponsel).
@@ -494,10 +502,12 @@ adapter peta adalah satu-satunya seam.
   per kabupaten/kota, `tanpaRegion`, maksimal `MAKS_RECENT` Artikel Recent) dan
   `LABEL_TANPA_REGION`; diuji di `src/lib/statistik.test.ts`.
 - `src/lib/panel-info.ts` — logika tata letak Panel Info mengambang desktop
-  (`TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas panel selalu di bawah baris chip
-  dan kontrol peta.
+  (`LEBAR_PANEL_INFO`, `TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas panel selalu
+  di bawah baris chip dan kontrol peta; `--lebar-panel-info` di `src/index.css` dipakai bersama
+  lebar panel dan reservasi atribusi.
 - `src/lib/panel-info.test.ts` — memastikan posisi Panel Info tidak menimpa baris chip, kontrol
-  peta, maupun atribusi, dan reservasi kanan CSS sejalan dengan lebar panel.
+  peta, maupun atribusi, serta reservasi kanan CSS hanya berlaku di desktop dan sejalan dengan
+  lebar panel.
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik (`area`, `kategori`,
   `mode`, `q`, `sort`, `parameterLain`).
@@ -519,4 +529,4 @@ adapter peta adalah satu-satunya seam.
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, terra-light, segara,
 segara-dark, map-*); Panel Navigasi memetakan token `sidebar-*` ke palet senada Panel Daftar
-(latar `ivory`) plus token brand coklat untuk emblem/teks brand.
+(latar `ivory`) plus token brand coklat untuk emblem brand (teks brand tetap `sidebar-foreground`).

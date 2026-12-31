@@ -70,7 +70,9 @@ export function AreaPeta({
     <section
       aria-label="Area Peta"
       data-slot="slot-peta"
-      data-panel-info-terbuka={panelInfoTerbuka ? 'true' : 'false'}
+      // Reservasi atribusi kanan hanya berlaku saat Panel Info mengambang di desktop;
+      // di ponsel Panel Info adalah bottom sheet sehingga atribusi tidak perlu digeser.
+      data-panel-info-terbuka={panelInfoTerbuka && !sempit ? 'true' : 'false'}
       className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden bg-map-sea"
     >
       <PetaBali
@@ -108,7 +110,10 @@ export function AreaPeta({
 
       <div
         data-slot="baris-chip"
-        className="pointer-events-none absolute top-3 right-16 left-3 z-[500] flex flex-wrap items-center gap-1.5"
+        // right-28 (112px) menyisakan ruang untuk toggle Panel Info dan tumpukan
+        // kontrol zoom/"Semua Bali" lebar ~100px agar baris chip yang membungkus
+        // tidak menimpanya di desktop sempit.
+        className="pointer-events-none absolute top-3 right-28 left-3 z-[500] flex flex-wrap items-center gap-1.5"
       >
         <div
           role="group"

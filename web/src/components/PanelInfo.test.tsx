@@ -9,6 +9,10 @@ import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatAdapterViewport } from '@/test/adapter-viewport-palsu'
 import { buatPetaPalsu } from '@/test/peta-palsu'
 import {
+  CELAH_PANEL_INFO,
+  TOP_MIN_PANEL_INFO,
+} from '@/lib/panel-info'
+import {
   artikelBeduluPura,
   artikelBeduluTradisi,
   artikelLuarBaliPura,
@@ -412,6 +416,9 @@ describe('Panel Info: toggle di AreaPeta', () => {
     const wadahZoom = zoom.closest('.absolute')
     expect(wadahZoom).not.toBeNull()
     expect(wadahZoom).toHaveClass('top-14', 'right-3')
+    const barisChip = document.querySelector('[data-slot="baris-chip"]')
+    expect(barisChip).toHaveClass('right-28')
+    expect(barisChip).not.toHaveClass('right-16')
     expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
     expect(screen.getByRole('group', { name: 'Level Area' })).toBeVisible()
   })
@@ -430,13 +437,15 @@ describe('Panel Info: toggle di AreaPeta', () => {
         height: tinggi,
         toJSON: () => ({}),
       }) as DOMRect
+    const kotakChip = buatKotak(12, 12, 452, 90)
+    const kotakKontrol = buatKotak(468, 56, 48, 110)
     const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
       function (this: Element) {
         if (this.matches('[data-slot="baris-chip"]')) {
-          return buatKotak(12, 12, 452, 90)
+          return kotakChip
         }
         if (this.matches('[data-slot="kontrol-peta"]')) {
-          return buatKotak(468, 56, 48, 110)
+          return kotakKontrol
         }
         return rectAsli.call(this)
       },
@@ -456,10 +465,16 @@ describe('Panel Info: toggle di AreaPeta', () => {
         '[data-slot="panel-info-mengambang"]',
       ) as HTMLElement
       await waitFor(() => {
-        expect(parseFloat(wadahPanel.style.top)).toBeGreaterThanOrEqual(102)
+        expect(parseFloat(wadahPanel.style.top)).toBeGreaterThanOrEqual(
+          kotakChip.bottom + CELAH_PANEL_INFO,
+        )
       })
-      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThan(90)
-      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThan(166)
+      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThanOrEqual(
+        TOP_MIN_PANEL_INFO,
+      )
+      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThanOrEqual(
+        kotakKontrol.bottom + CELAH_PANEL_INFO,
+      )
 
       const areaPeta = screen.getByRole('region', { name: 'Area Peta' })
       expect(areaPeta).toHaveAttribute('data-panel-info-terbuka', 'true')
@@ -467,5 +482,26 @@ describe('Panel Info: toggle di AreaPeta', () => {
     } finally {
       spy.mockRestore()
     }
+  })
+
+  it('di ponsel Panel Info bottom sheet tidak menyalakan reservasi atribusi kanan', async () => {
+    const user = userEvent.setup()
+    render(
+      <Katalog
+        data={dataArea}
+        adapterPeta={AreaPeta}
+        adapterUrl={buatAdapterUrl().adapter}
+        adapterViewport={buatAdapterViewport(true).adapter}
+      />,
+    )
+
+    const areaPeta = screen.getByRole('region', { name: 'Area Peta' })
+    expect(areaPeta).toHaveAttribute('data-panel-info-terbuka', 'false')
+    expect(areaPeta.querySelector('[data-slot="atribusi-footer"]')).toBeNull()
+
+    await user.click(toggleInfo())
+    expect(dialogInfo()).toBeInTheDocument()
+    // Bottom sheet tidak menggeser atribusi Leaflet ke luar layar.
+    expect(areaPeta).toHaveAttribute('data-panel-info-terbuka', 'false')
   })
 })

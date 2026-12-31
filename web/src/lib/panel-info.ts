@@ -1,12 +1,14 @@
 /**
  * Tata letak Panel Info mengambang di kanan peta desktop.
- * Nilai harus sejalan dengan kelas `right-3` / `w-[320px]` pada panel dan
- * reservasi atribusi di `index.css`.
+ * Nilai harus sejalan dengan kelas `right-3` / `w-[var(--lebar-panel-info)]`
+ * pada panel dan `--lebar-panel-info` di `index.css`.
  */
 export const LEBAR_PANEL_INFO = 320
 export const JARAK_PANEL_INFO_KE_TEPI = 12
 export const TOP_MIN_PANEL_INFO = 176
 export const CELAH_PANEL_INFO = 12
+/** Ruang kanan baris chip (kelas `right-28` = 112px) untuk kontrol peta. */
+export const RESERVASI_KANAN_BARIS_CHIP = 112
 /** Ruang kanan yang disisihkan untuk atribusi saat Panel Info terbuka. */
 export const RESERVASI_KANAN_PANEL_INFO =
   LEBAR_PANEL_INFO + JARAK_PANEL_INFO_KE_TEPI + 8

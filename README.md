@@ -31,7 +31,7 @@ Aplikasi web statis (Vite + React + TypeScript + Tailwind + shadcn/ui) ada di `w
 `web/src/data/artikel.json` saat build (ADR-0002). Alurnya: crawl lokal → ekspor → commit → push
 `main` → Vercel redeploy. Tidak ada database atau panggilan jaringan saat build.
 Katalog mendukung Area pada tiga Level Area (desa/kecamatan/kabupaten), Mode Sebaran
-(`?mode=sebaran`, choropleth per Region), dan Panel Info dengan tab Recent/Statistik; detail
+(`?mode=sebaran`, gradasi warna per Region), dan Panel Info dengan tab Recent/Statistik; detail
 perilaku dan kontrak URL ada di [`web/README.md`](web/README.md).
 
 ```bash
@@ -61,10 +61,12 @@ Ringkasan lengkap ada di [`web/README.md`](web/README.md).
   Panel Navigasi).
 - **Panel Navigasi** (panel kiri desktop yang collapsed ikon-saja selebar 56px dan top bar
   ponsel) memakai palet `sidebar-*` senada **Panel Daftar** (ivory): latar `ivory`, teks
-  `basalt`, teks sekunder `ink-muted`, aksen `terra`/`terra-dark`/`parchment`/putih, dan brand
-  coklat (emblem serta teks "Katalog Budaya Bali") yang non-interaktif — bukan tautan/tombol dan
-  tidak bisa diklik; hanya item "Artikel" yang menjadi link navigasi. Kontras memenuhi WCAG AA
-  (≥ 4.5:1 teks, ≥ 3:1 non-teks).
+  `basalt`, teks sekunder `ink-muted`, aksen `terra`/`terra-dark`/`parchment`/putih, dan emblem
+  brand coklat (token `sidebar-brand*`) yang non-interaktif — bukan tautan/tombol dan tidak bisa
+  diklik; teks brand "Katalog Budaya Bali" di top bar ponsel tetap memakai `sidebar-foreground`
+  (`basalt`), bukan coklat. Hanya item "Artikel" yang menjadi link navigasi. Kontras teks dan
+  item aktif memenuhi WCAG AA (≥ 4.5:1), sedangkan emblem/separator/cincin fokus memenuhi ≥ 3:1;
+  ring brand dekoratif hanya diuji keterbacaannya terhadap latar ivory (≥ 1.2:1).
 - **Panel Daftar**, peta, dan komponen lain tidak memakai palet `sidebar-*` dan tidak berubah
   warnanya. Kontras palet diuji di `web/src/lib/tema-navigasi.test.ts`; detail aturan ada di
   [`web/README.md`](web/README.md).
@@ -131,7 +133,10 @@ tampil di peta.
 Atribusi yang wajib tampil: "Batas wilayah: OCHA/BPS — HDX COD-AB Indonesia (Admin 4),
 CC BY 3.0 IGO" dan "© OpenStreetMap contributors" (kontrol atribusi Leaflet di desktop dan
 ponsel, ditambah catatan footer panel peta di desktop; di ponsel catatan footer disembunyikan
-agar peta lega, tetapi atribusi Leaflet tetap tampil).
+agar peta lega, tetapi atribusi Leaflet tetap tampil). Saat Panel Info mengambang terbuka di
+desktop, atribusi kanan Leaflet dan catatan footer kiri disisihkan selebar panel; di ponsel
+Panel Info berupa bottom sheet sehingga tidak ada reservasi kanan yang mendorong atribusi keluar
+layar.
 
 ## Titik Lokasi, Region, dan peta
 

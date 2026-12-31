@@ -5,6 +5,7 @@ import {
   CELAH_PANEL_INFO,
   JARAK_PANEL_INFO_KE_TEPI,
   LEBAR_PANEL_INFO,
+  RESERVASI_KANAN_BARIS_CHIP,
   RESERVASI_KANAN_PANEL_INFO,
   TOP_MIN_PANEL_INFO,
   topPanelInfoDesktop,
@@ -27,19 +28,34 @@ describe('tata letak Panel Info desktop', () => {
     {
       nama: '1024px (chip 2 baris)',
       lebarPeta: 1024 - 56 - 440,
-      chip: { kiri: 12, atas: 12, kanan: 1024 - 56 - 440 - 64, bawah: 12 + 56 },
+      chip: {
+        kiri: 12,
+        atas: 12,
+        kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
+        bawah: 12 + 56,
+      },
       kontrol: { kiri: 1024 - 56 - 440 - 60, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 166 },
     },
     {
       nama: '1024px (chip 3 baris karena Area aktif)',
       lebarPeta: 1024 - 56 - 440,
-      chip: { kiri: 12, atas: 12, kanan: 1024 - 56 - 440 - 64, bawah: 12 + 90 },
+      chip: {
+        kiri: 12,
+        atas: 12,
+        kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
+        bawah: 12 + 90,
+      },
       kontrol: { kiri: 1024 - 56 - 440 - 60, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 166 },
     },
     {
       nama: '1280px',
       lebarPeta: 1280 - 56 - 440,
-      chip: { kiri: 12, atas: 12, kanan: 1280 - 56 - 440 - 64, bawah: 12 + 28 },
+      chip: {
+        kiri: 12,
+        atas: 12,
+        kanan: 1280 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
+        bawah: 12 + 28,
+      },
       kontrol: { kiri: 1280 - 56 - 440 - 60, atas: 56, kanan: 1280 - 56 - 440 - 12, bawah: 166 },
     },
   ] as const
@@ -70,13 +86,30 @@ describe('tata letak Panel Info desktop', () => {
     expect(atribusiLeaflet.kanan).toBeLessThan(panel.kiri)
   })
 
-  it('cincin/sisa ruang atribusi di index.css sejalan dengan lebar Panel Info', () => {
+  it('reservasi atribusi di index.css hanya untuk desktop dan sejalan dengan lebar Panel Info', () => {
     const css = readFileSync('src/index.css', 'utf8')
-    const aturan = css.match(
+    const tokenLebar = css.match(/--lebar-panel-info:\s*([^;]+);/)?.[1]?.trim()
+    expect(tokenLebar).toBe(`${LEBAR_PANEL_INFO}px`)
+
+    // Aturan reservasi harus berada di dalam media query desktop (>= 64rem).
+    const mediaDesktop = css.match(/@media\s*\(min-width:\s*64rem\)\s*\{([\s\S]*)$/)?.[1]
+    expect(mediaDesktop).toBeDefined()
+    const aturan = mediaDesktop?.match(
       /\[data-slot="slot-peta"\]\[data-panel-info-terbuka="true"\]\s+\.leaflet-control-attribution\s*\{([^}]*)\}/,
     )?.[1]
     expect(aturan).toContain('margin-right')
-    expect(aturan).toContain('320px')
+    expect(aturan).toContain('var(--lebar-panel-info)')
+    expect(aturan).not.toContain('320px')
+
+    // Aturan untuk atribusi footer juga berada di blok desktop yang sama.
+    expect(mediaDesktop).toMatch(
+      /\[data-slot="slot-peta"\]\[data-panel-info-terbuka="true"\]\s+\[data-slot="atribusi-footer"\]\s*\{[^}]*var\(--lebar-panel-info\)/,
+    )
+
+    // Tidak ada aturan reservasi di luar media query desktop.
+    const sebelumDesktop = css.slice(0, css.search(/@media\s*\(min-width:\s*64rem\)/))
+    expect(sebelumDesktop).not.toContain('data-panel-info-terbuka')
+
     // Reservasi 340px = 320px + 0.75rem (12px) + 0.5rem (8px).
     expect(RESERVASI_KANAN_PANEL_INFO).toBe(340)
   })

@@ -30,6 +30,9 @@
        Dipakai juga oleh Katalog untuk menyisihkan ruang peta di atas sheet. */
     --tinggi-sheet-ponsel: min(62dvh, 560px);
     --tinggi-bilah-buka: calc(5.75rem + env(safe-area-inset-bottom));
+    /* Lebar Panel Info mengambang desktop; dipakai bersama lebar panel dan
+       reservasi atribusi agar keduanya tidak menyimpang. */
+    --lebar-panel-info: 320px;
 
     /* Pemetaan ke variabel tema shadcn */
     --background: var(--ivory);
@@ -168,12 +171,16 @@
     min-width: 0 !important;
 }
 
-/* Saat Panel Info mengambang di kanan peta terbuka, sisihkan atribusi kanan
-   Leaflet dan catatan atribusi kiri agar tidak tertutup panel (lebar 320px +
-   jarak tepi 0.75rem + celah 0.5rem). */
-[data-slot="slot-peta"][data-panel-info-terbuka="true"] .leaflet-control-attribution {
-    margin-right: calc(320px + 0.75rem + 0.5rem);
-}
-[data-slot="slot-peta"][data-panel-info-terbuka="true"] [data-slot="atribusi-footer"] {
-    padding-right: calc(320px + 0.75rem + 0.5rem);
+/* Saat Panel Info mengambang di kanan peta desktop terbuka, sisihkan atribusi
+   kanan Leaflet dan catatan atribusi kiri agar tidak tertutup panel (lebar
+   panel + jarak tepi 0.75rem + celah 0.5rem). Hanya desktop (>= 64rem): di
+   ponsel Panel Info berupa bottom sheet sehingga atribusi tidak boleh didorong
+   keluar layar oleh margin kanan ini. */
+@media (min-width: 64rem) {
+    [data-slot="slot-peta"][data-panel-info-terbuka="true"] .leaflet-control-attribution {
+        margin-right: calc(var(--lebar-panel-info) + 0.75rem + 0.5rem);
+    }
+    [data-slot="slot-peta"][data-panel-info-terbuka="true"] [data-slot="atribusi-footer"] {
+        padding-right: calc(var(--lebar-panel-info) + 0.75rem + 0.5rem);
+    }
 }

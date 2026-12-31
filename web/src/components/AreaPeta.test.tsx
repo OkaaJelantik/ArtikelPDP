@@ -70,6 +70,11 @@ describe('AreaPeta: wadah segmented control Level Area', () => {
     // Mode Sebaran tetap chip terpisah di luar wadah.
     expect(within(grup).queryByRole('button', { name: 'Mode Sebaran' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
+
+    // Baris chip menyisihkan ruang kanan untuk toggle + kontrol zoom/"Semua Bali".
+    const barisChip = document.querySelector('[data-slot="baris-chip"]')
+    expect(barisChip).toHaveClass('right-28')
+    expect(barisChip).not.toHaveClass('right-16')
   })
 
   it('tidak menyerap chip Area aktif/Hapus Area dan tetap bisa berganti level', async () => {

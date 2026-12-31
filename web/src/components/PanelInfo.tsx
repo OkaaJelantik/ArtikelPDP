@@ -112,7 +112,7 @@ export function PanelInfo({
         'flex flex-col overflow-hidden bg-ivory text-basalt',
         dalamLembar
           ? 'h-full w-full'
-          : 'max-h-full w-[320px] rounded-2xl shadow-[0_8px_24px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10',
+          : 'max-h-full w-[var(--lebar-panel-info)] rounded-2xl shadow-[0_8px_24px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10',
       )}
     >
       {dalamLembar ? (
