@@ -7,6 +7,8 @@ import { AtribusiPeta } from '@/components/AtribusiPeta'
 import type { PropsPetaAdapter } from '@/lib/adapter-peta'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 import { LABEL_LEVEL_AREA, LEVEL_AREA } from '@/lib/area'
+import { pilihWaktuLastUpdated } from '@/lib/last-updated'
+import { LastUpdatedChip } from '@/components/LastUpdatedChip'
 import { cn } from 'cn'
 
 /**
@@ -23,6 +25,8 @@ export function AreaPeta({
   panelTerbuka,
   levelArea = 'desa',
   onLevelChange,
+  diperbarui,
+  dibuat,
   jumlahArtikelArea,
   jumlahArtikelPerRegion,
   sinyalTampilkanSemuaBali,
@@ -32,6 +36,7 @@ export function AreaPeta({
 }: PropsPetaAdapter) {
   const [index, setIndex] = useState<IndexBatas | null>(null)
   const sempit = tampilan === 'sempit'
+  const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
 
   useEffect(() => {
     let aktif = true
@@ -67,16 +72,13 @@ export function AreaPeta({
       />
 
       <div
-        className={
-          sempit
-            ? 'pointer-events-none absolute top-3 left-3 z-[500] flex flex-col items-start gap-1.5'
-            : 'pointer-events-none absolute top-3 left-14 z-[500] flex flex-col items-start gap-1.5'
-        }
+        data-slot="baris-chip"
+        className="pointer-events-none absolute top-3 right-16 left-3 z-[500] flex flex-wrap items-center gap-1.5"
       >
         <div
           role="group"
           aria-label="Level Area"
-          className="pointer-events-auto flex items-center gap-0.5 rounded-lg bg-white/90 p-1 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm"
+          className="pointer-events-auto inline-flex items-center gap-1.5"
         >
           {LEVEL_AREA.map((level) => {
             const aktif = levelArea === level
@@ -90,10 +92,10 @@ export function AreaPeta({
                 title={`Pilih Area level ${LABEL_LEVEL_AREA[level]}`}
                 onClick={() => onLevelChange?.(level)}
                 className={cn(
-                  'h-7 rounded-md px-2 text-[11px] font-semibold',
+                  'h-7 rounded-full px-2.5 text-[11px] font-semibold shadow-sm ring-1 backdrop-blur-sm',
                   aktif
-                    ? 'bg-terra text-primary-foreground hover:bg-terra-dark hover:text-primary-foreground'
-                    : 'text-ink-secondary hover:bg-parchment hover:text-basalt',
+                    ? 'bg-terra text-primary-foreground ring-terra hover:bg-terra-dark hover:text-primary-foreground'
+                    : 'bg-white/90 text-ink-secondary ring-basalt/10 hover:bg-parchment hover:text-basalt',
                 )}
               >
                 {LABEL_LEVEL_AREA[level]}
@@ -102,66 +104,66 @@ export function AreaPeta({
           })}
         </div>
 
-        {area || !panelTerbuka ? (
-          <div className="pointer-events-auto flex items-center gap-1.5">
-            {panelTerbuka ? (
-              <div className="flex items-center gap-1.5 rounded-md bg-white/90 p-1 pl-2 shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm">
-                <Badge className="h-auto rounded-md bg-terra px-2 py-1 text-[11px] font-semibold text-primary-foreground">
-                  Area aktif · {namaArea ?? area}
-                </Badge>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  title="Hapus Area"
-                  onClick={onHapusArea}
-                  className="h-7 gap-1 px-2 text-xs"
-                >
-                  <X aria-hidden="true" className="size-3.5" />
-                  Hapus Area
-                </Button>
-              </div>
-            ) : (
-              <>
-                {sempit ? null : (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    title="Buka Panel Daftar"
-                    onClick={onBukaPanel}
-                    className="shadow-md"
-                  >
-                    <PanelLeftOpen aria-hidden="true" />
-                    Buka Panel Daftar
-                  </Button>
-                )}
-                {area ? (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    title="Hapus Area"
-                    onClick={onHapusArea}
-                    className="h-8 gap-1 px-2.5 text-xs shadow-md"
-                  >
-                    <X aria-hidden="true" className="size-3.5" />
-                    Hapus Area
-                  </Button>
-                ) : null}
-              </>
+        {area && panelTerbuka ? (
+          <>
+            <Badge className="pointer-events-auto h-7 shrink-0 rounded-full bg-terra px-2.5 text-[11px] font-semibold whitespace-nowrap text-primary-foreground shadow-sm">
+              Area aktif · {namaArea ?? area}
+            </Badge>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              title="Hapus Area"
+              onClick={onHapusArea}
+              className="pointer-events-auto h-7 shrink-0 gap-1 rounded-full bg-white/90 px-2.5 text-[11px] font-semibold text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm hover:bg-parchment hover:text-basalt"
+            >
+              <X aria-hidden="true" className="size-3.5" />
+              Hapus Area
+            </Button>
+          </>
+        ) : null}
+
+        {!panelTerbuka ? (
+          <>
+            {sempit ? null : (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                title="Buka Panel Daftar"
+                onClick={onBukaPanel}
+                className="pointer-events-auto h-7 shrink-0 gap-1 rounded-full bg-white/90 px-2.5 text-[11px] font-semibold text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm hover:bg-parchment hover:text-basalt"
+              >
+                <PanelLeftOpen aria-hidden="true" />
+                Buka Panel Daftar
+              </Button>
             )}
-          </div>
+            {area ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                title="Hapus Area"
+                onClick={onHapusArea}
+                className="pointer-events-auto h-7 shrink-0 gap-1 rounded-full bg-white/90 px-2.5 text-[11px] font-semibold text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm hover:bg-parchment hover:text-basalt"
+              >
+                <X aria-hidden="true" className="size-3.5" />
+                Hapus Area
+              </Button>
+            ) : null}
+          </>
         ) : null}
 
         {index ? (
           <Badge
             variant="secondary"
-            className="h-auto rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-ink-secondary shadow-sm ring-1 ring-basalt/10"
+            className="pointer-events-auto h-7 shrink-0 rounded-full bg-white/90 px-2.5 text-[11px] font-medium whitespace-nowrap text-ink-secondary shadow-sm ring-1 ring-basalt/10 backdrop-blur-sm"
           >
             {index.total.toLocaleString('id-ID')} desa/kelurahan
           </Badge>
         ) : null}
+
+        {waktu ? <LastUpdatedChip waktu={waktu} className="pointer-events-auto" /> : null}
       </div>
 
       {sempit ? null : (

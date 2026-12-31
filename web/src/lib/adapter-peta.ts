@@ -27,6 +27,10 @@ export interface PropsPetaAdapter {
   levelArea?: LevelArea
   /** Mengubah level Area (desa/kecamatan/kabupaten) lewat chip level. */
   onLevelChange?: (level: LevelArea) => void
+  /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC), dari DataWeb. */
+  diperbarui?: string | null
+  /** Waktu ekspor (ISO 8601 UTC); fallback bila `diperbarui` tidak valid. */
+  dibuat?: string | null
   /**
    * Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk teks Badge Area.
    * Tanpa Area nilainya 0 dan badge tidak ditampilkan.

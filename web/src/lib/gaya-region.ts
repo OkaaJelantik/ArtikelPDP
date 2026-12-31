@@ -68,6 +68,8 @@ export function gayaRegion({
   ) {
     return GAYA_REGION_AKTIF
   }
-  if (kode && kodeHover === kode) return GAYA_REGION_HOVER
+  if (kode && kodeHover && (kode === kodeHover || kode.startsWith(`${kodeHover}.`))) {
+    return GAYA_REGION_HOVER
+  }
   return GAYA_REGION_NORMAL
 }

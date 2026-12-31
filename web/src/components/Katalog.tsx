@@ -200,6 +200,8 @@ export function Katalog({
       panelTerbuka={panelTerbuka}
       levelArea={levelArea}
       onLevelChange={ubahLevelArea}
+      diperbarui={data.diperbarui}
+      dibuat={data.dibuat}
       jumlahArtikelArea={jumlahArtikelArea}
       jumlahArtikelPerRegion={jumlahArtikelPerRegion}
       sinyalTampilkanSemuaBali={sinyalTampilkanSemuaBali}
@@ -236,7 +238,7 @@ export function Katalog({
         data-tampilan="sempit"
         className="flex h-dvh flex-col overflow-hidden bg-ivory text-basalt"
       >
-        <PanelNavigasi sempit diperbarui={data.diperbarui} dibuat={data.dibuat} />
+        <PanelNavigasi sempit />
         <main
           className={cn(
             'relative flex min-h-0 min-w-0 flex-1 flex-col',
@@ -315,7 +317,7 @@ export function Katalog({
       data-tampilan="lebar"
       className="flex h-dvh overflow-hidden bg-ivory text-basalt"
     >
-      <PanelNavigasi diperbarui={data.diperbarui} dibuat={data.dibuat} />
+      <PanelNavigasi />
       <main className="flex min-w-0 flex-1">
         {panelTerbuka ? panelDaftar('samping') : null}
         {elemenPeta}

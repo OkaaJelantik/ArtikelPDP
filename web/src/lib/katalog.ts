@@ -73,6 +73,24 @@ export function hitungArtikelPerRegion(
   return jumlah
 }
 
+/**
+ * Jumlah Artikel di bawah satu cakupan Area (desa/kecamatan/kabupaten) dengan
+ * menjumlahkan hitungan per Region yang kodenya termasuk cakupan tersebut.
+ * Cakupan tidak sah atau null menghasilkan 0.
+ */
+export function jumlahArtikelDalamCakupan(
+  jumlahPerRegion: Record<string, number>,
+  cakupan: string | null | undefined,
+): number {
+  const area = normalisasiKodeArea(cakupan)
+  if (!area) return 0
+  let total = 0
+  for (const [kode, jumlah] of Object.entries(jumlahPerRegion)) {
+    if (areaMencakupKode(area, kode)) total += jumlah
+  }
+  return total
+}
+
 export const LABEL_SORT: Record<SortArtikel, string> = {
   terbaru: 'Terbaru',
   terlama: 'Terlama',

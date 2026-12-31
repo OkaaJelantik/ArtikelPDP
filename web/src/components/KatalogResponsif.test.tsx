@@ -81,17 +81,26 @@ describe('Katalog: tata letak ponsel dan bottom sheet Panel Daftar', () => {
     expect(url.search()).toBe('')
   })
 
-  it('menampilkan Last Updated ringkas di top bar ponsel tanpa membuka Panel Daftar', async () => {
+  it('menampilkan Last Updated di baris chip peta tanpa membuka Panel Daftar', async () => {
     const user = userEvent.setup()
-    renderPonsel(buatAdapterUrl(), {
-      ...dataArea,
-      diperbarui: '2026-12-08T05:19:58.000Z',
-    })
+    const viewport = buatAdapterViewport(true)
+    render(
+      <Katalog
+        data={{ ...dataArea, diperbarui: '2026-12-08T05:19:58.000Z' }}
+        adapterUrl={buatAdapterUrl().adapter}
+        adapterViewport={viewport.adapter}
+      />,
+    )
 
     const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
     expect(nav).toHaveAttribute('data-tampilan', 'sempit')
-    expect(within(nav).getByText('Last Updated')).toBeVisible()
-    const waktu = nav.querySelector('time')
+    const chipBar = screen
+      .getByRole('region', { name: 'Area Peta' })
+      .querySelector('[data-slot="baris-chip"]') as HTMLElement | null
+    expect(chipBar).not.toBeNull()
+    expect(chipBar).toHaveClass('flex')
+    expect(within(chipBar!).getByText('Last Updated')).toBeVisible()
+    const waktu = chipBar!.querySelector('time')
     expect(waktu).toHaveAttribute('dateTime', '2026-12-08T05:19:58.000Z')
     expect(waktu?.textContent).toBe('8 Des 2026, 13.19')
     // Top bar tetap setinggi 48px (h-12).
@@ -100,8 +109,8 @@ describe('Katalog: tata letak ponsel dan bottom sheet Panel Daftar', () => {
     // Menutup Panel Daftar tidak menyembunyikan label.
     await user.click(screen.getByRole('button', { name: 'Tutup Panel Daftar' }))
     expect(sheetPonsel()).not.toBeInTheDocument()
-    expect(within(nav).getByText('Last Updated')).toBeVisible()
-    expect(within(nav).getByText('8 Des 2026, 13.19')).toBeVisible()
+    expect(within(chipBar!).getByText('Last Updated')).toBeVisible()
+    expect(within(chipBar!).getByText('8 Des 2026, 13.19')).toBeVisible()
   })
 
   it('AreaPeta tetap dirender di layar sempit (tidak lagi hidden lg:block)', () => {
@@ -367,8 +376,9 @@ describe('Katalog: seam viewport', () => {
     expect(panelDaftar()).toBeVisible()
     const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
     expect(nav).toHaveAttribute('data-tampilan', 'samping')
-    expect(within(nav).getByText('Budaya')).toBeVisible()
-    expect(within(nav).getByText('v1')).toBeVisible()
+    expect(within(nav).queryByText('Budaya')).not.toBeInTheDocument()
+    expect(within(nav).queryByText('Artikel')).not.toBeInTheDocument()
+    expect(nav).toHaveClass('w-14')
 
     act(() => viewport.aturSempit(true))
 

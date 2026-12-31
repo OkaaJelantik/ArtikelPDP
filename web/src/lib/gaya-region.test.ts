@@ -85,6 +85,26 @@ describe('gaya Region', () => {
     expect(lain).toEqual(NORMAL)
   })
 
+  it('hover level kecamatan/kabupaten mencakup semua Region desa di bawahnya', () => {
+    const kecamatan = {
+      kodeHover: '51.04.02',
+      area: null,
+      panelTerbuka: true,
+    }
+    expect(gayaRegion({ ...kecamatan, kode: '51.04.02.2007' }).fillColor).toBe('#1C1917')
+    expect(gayaRegion({ ...kecamatan, kode: '51.04.02.2008' }).fillColor).toBe('#1C1917')
+    expect(gayaRegion({ ...kecamatan, kode: '51.04.05.2002' })).toEqual(NORMAL)
+
+    const kabupaten = {
+      kodeHover: '51.04',
+      area: null,
+      panelTerbuka: true,
+    }
+    expect(gayaRegion({ ...kabupaten, kode: '51.04.02.2007' }).fillColor).toBe('#1C1917')
+    expect(gayaRegion({ ...kabupaten, kode: '51.04.05.2002' }).fillColor).toBe('#1C1917')
+    expect(gayaRegion({ ...kabupaten, kode: '51.03.01.2001' })).toEqual(NORMAL)
+  })
+
   it('saat Panel Daftar tertutup Area aktif memakai gaya normal, tetapi hover tetap tampil', () => {
     expect(
       gayaRegion({

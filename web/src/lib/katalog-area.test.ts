@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { filterArtikel, hitungArtikelPerRegion } from '@/lib/katalog'
+import {
+  filterArtikel,
+  hitungArtikelPerRegion,
+  jumlahArtikelDalamCakupan,
+} from '@/lib/katalog'
 import {
   areaMencakupKode,
   kabupatenUntukArea,
@@ -90,6 +94,15 @@ describe('hitungArtikelPerRegion', () => {
     expect(Object.keys(hasil)).toEqual([bedulu, ubud])
     expect(hitungArtikelPerRegion(daftar, { kategori: [], q: 'tidak-ada' })).toEqual({})
     expect(hitungArtikelPerRegion([], { kategori: [], q: '' })).toEqual({})
+  })
+
+  it('menjumlahkan Artikel per Region di bawah cakupan desa/kecamatan/kabupaten', () => {
+    const jumlah = { '51.04.02.2007': 2, '51.04.02.2008': 1, '51.04.05.2002': 1 }
+    expect(jumlahArtikelDalamCakupan(jumlah, '51.04.02.2007')).toBe(2)
+    expect(jumlahArtikelDalamCakupan(jumlah, '51.04.02')).toBe(3)
+    expect(jumlahArtikelDalamCakupan(jumlah, '51.04')).toBe(4)
+    expect(jumlahArtikelDalamCakupan(jumlah, '51.03')).toBe(0)
+    expect(jumlahArtikelDalamCakupan(jumlah, null)).toBe(0)
   })
 })
 

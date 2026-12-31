@@ -1,10 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Katalog, type KatalogProps } from '@/components/Katalog'
 import { artikelBaru, artikelLama, artikelTengah, buatDataWeb } from '@/test/fixtures'
 import { buatAdapterUrl } from '@/test/adapter-url-palsu'
 import { buatPetaPalsu } from '@/test/peta-palsu'
+import { pasangFetchBatas } from '@/test/fetch-batas'
 import {
   bukaFilterKategori,
   kategoriDicentang,
@@ -65,7 +66,10 @@ describe('Katalog', () => {
     renderKatalog()
 
     const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
-    expect(within(nav).getByText('Budaya')).toBeVisible()
+    // Panel kiri desktop collapsed: hanya ikon, tanpa label teks yang memakan ruang.
+    expect(within(nav).queryByText('Budaya')).not.toBeInTheDocument()
+    expect(within(nav).queryByText('Artikel')).not.toBeInTheDocument()
+    expect(nav).toHaveClass('w-14')
     const aktif = within(nav).getByRole('link', { name: 'Artikel' })
     expect(aktif).toHaveAttribute('aria-current', 'page')
   })
@@ -288,41 +292,68 @@ describe('Katalog', () => {
   })
 })
 
-describe('Katalog: label Last Updated di Panel Navigasi', () => {
-  it('menampilkan Last Updated dari data.diperbarui sebagai <time dateTime> terformat WITA', () => {
-    renderKatalog({
-      data: { ...data, diperbarui: '2026-12-08T05:19:58.000Z' },
-    })
+describe('Katalog: label Last Updated di baris chip peta', () => {
+  it('mengumpulkan Last Updated bersama chip peta lain dalam satu baris horizontal', () => {
+    pasangFetchBatas()
+    render(
+      <Katalog
+        data={{ ...data, diperbarui: '2026-12-08T05:19:58.000Z' }}
+        adapterUrl={buatAdapterUrl().adapter}
+      />,
+    )
 
-    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
-    expect(within(nav).getByText('Last Updated')).toBeVisible()
-    const waktu = nav.querySelector('time')
+    const peta = screen.getByRole('region', { name: 'Area Peta' })
+    const chipBar = peta.querySelector('[data-slot="baris-chip"]') as HTMLElement | null
+    expect(chipBar).not.toBeNull()
+    expect(chipBar).toHaveClass('flex')
+    expect(within(chipBar!).getByRole('group', { name: 'Level Area' })).toBeVisible()
+    expect(within(chipBar!).getByText('Last Updated')).toBeVisible()
+  })
+
+  it('menampilkan Last Updated dari data.diperbarui sebagai <time dateTime> terformat WITA', () => {
+    pasangFetchBatas()
+    render(
+      <Katalog
+        data={{ ...data, diperbarui: '2026-12-08T05:19:58.000Z' }}
+        adapterUrl={buatAdapterUrl().adapter}
+      />,
+    )
+
+    const peta = screen.getByRole('region', { name: 'Area Peta' })
+    expect(within(peta).getByText('Last Updated')).toBeVisible()
+    const waktu = peta.querySelector('time')
     expect(waktu).not.toBeNull()
     expect(waktu).toHaveAttribute('dateTime', '2026-12-08T05:19:58.000Z')
     expect(waktu?.textContent).toBe('8 Des 2026, 13.19')
   })
 
   it('jatuh ke data.dibuat bila data.diperbarui tidak ada', () => {
-    renderKatalog()
+    pasangFetchBatas()
+    render(<Katalog data={data} adapterUrl={buatAdapterUrl().adapter} />)
 
-    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
-    expect(within(nav).getByText('Last Updated')).toBeVisible()
-    const waktu = nav.querySelector('time')
+    const peta = screen.getByRole('region', { name: 'Area Peta' })
+    expect(within(peta).getByText('Last Updated')).toBeVisible()
+    const waktu = peta.querySelector('time')
     expect(waktu).toHaveAttribute('dateTime', '2026-12-26T00:00:00.000Z')
     expect(waktu?.textContent).toBe('26 Des 2026, 08.00')
   })
 
   it('menyembunyikan label bila diperbarui dan dibuat tidak valid', () => {
-    renderKatalog({
-      data: { ...data, diperbarui: 'bukan-tanggal', dibuat: 'juga-bukan-tanggal' },
-    })
+    pasangFetchBatas()
+    render(
+      <Katalog
+        data={{ ...data, diperbarui: 'bukan-tanggal', dibuat: 'juga-bukan-tanggal' }}
+        adapterUrl={buatAdapterUrl().adapter}
+      />,
+    )
 
-    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
-    expect(within(nav).queryByText('Last Updated')).not.toBeInTheDocument()
-    expect(nav.querySelector('time')).toBeNull()
+    const peta = screen.getByRole('region', { name: 'Area Peta' })
+    expect(within(peta).queryByText('Last Updated')).not.toBeInTheDocument()
+    expect(peta.querySelector('time')).toBeNull()
   })
 })
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   window.history.replaceState({}, '', '/')
 })

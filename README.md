@@ -45,18 +45,19 @@ penulis, tanggal, lokasi, url` ditambah field nullable `titikLokasi` dan `region
 `dibuat`, `diperbarui`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. `diperbarui`
 adalah waktu database Artikel terakhir diperbarui (ISO 8601 UTC) dari timestamp
 `artikel.diperbarui` terbaru, dengan fallback ke `dibuat` bila tidak ada yang valid. Label
-**Last Updated** di **Panel Navigasi** menampilkan `diperbarui` (fallback `dibuat`) sebagai
-`<time dateTime>` terformat `id-ID` di zona `Asia/Makassar`; di desktop tampil di bawah panel
-kiri (berdampingan dengan `v1`), di ponsel ringkas di top bar, dan disembunyikan bila keduanya
-tidak valid. Ringkasan lengkap ada di [`web/README.md`](web/README.md).
+**Last Updated** tampil sebagai chip di baris chip peta (bersama chip level Area dan chip
+informasi lain) yang menampilkan `diperbarui` (fallback `dibuat`) sebagai `<time dateTime>`
+terformat `id-ID` di zona `Asia/Makassar`, dan disembunyikan bila keduanya tidak valid.
+Ringkasan lengkap ada di [`web/README.md`](web/README.md).
 
 ### Aturan desain
 
 - Token tema "Lontar & Peta" ada di `web/src/index.css` (basalt, ivory, parchment, terra,
   terra-dark, terra-light, segara, map-*).
-- **Panel Navigasi** (panel kiri desktop dan top bar ponsel) memakai palet `sidebar-*` senada
-  **Panel Daftar** (ivory): latar `ivory`, teks `basalt`, teks sekunder `ink-muted`, aksen
-  `terra`/`terra-dark`/`parchment`/putih, dengan kontras WCAG AA (≥ 4.5:1 teks, ≥ 3:1 non-teks).
+- **Panel Navigasi** (panel kiri desktop yang collapsed ikon-saja selebar 56px dan top bar
+  ponsel) memakai palet `sidebar-*` senada **Panel Daftar** (ivory): latar `ivory`, teks
+  `basalt`, teks sekunder `ink-muted`, aksen `terra`/`terra-dark`/`parchment`/putih, dengan
+  kontras WCAG AA (≥ 4.5:1 teks, ≥ 3:1 non-teks).
 - **Panel Daftar**, peta, dan komponen lain tidak memakai palet `sidebar-*` dan tidak berubah
   warnanya. Kontras palet diuji di `web/src/lib/tema-navigasi.test.ts`; detail aturan ada di
   [`web/README.md`](web/README.md).
@@ -160,9 +161,10 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   CC BY 3.0 IGO" dan "© OpenStreetMap contributors" pada kontrol atribusi Leaflet dan catatan
   di footer panel peta. Data geocoding berasal dari Nominatim/OpenStreetMap (ODbL).
 - **Hover Region & Label Region**: saat kursor mouse di atas sebuah Region (perangkat sentuh tidak
-  memicu hover), hanya Region itu yang mendapat highlight halus (fill gelap transparan tipis +
-  stroke lebih tegas) dan muncul **Label Region** yang mengikuti kursor berisi nama Region serta
-  jumlah Artikel di Region itu yang cocok dengan filter kategori + pencarian aktif (Area aktif tidak
+  memicu hover), Region pada level Area aktif (desa/kecamatan/kabupaten) mendapat highlight halus
+  (fill gelap transparan tipis + stroke lebih tegas) dan muncul **Label Region** yang mengikuti
+  kursor berisi nama wilayah sesuai level serta jumlah Artikel di cakupan itu yang cocok dengan
+  filter kategori + pencarian aktif (Area aktif tidak
   memfilter angka; Region tanpa Artikel cocok menampilkan `0 Artikel`; angka ikut berubah saat
   filter berubah tanpa harus keluar-masuk hover). Area aktif tetap terakota saat di-hover ketika
   Panel Daftar terbuka; saat panel tertutup Area aktif kembali ke gaya normal tetapi hover tetap

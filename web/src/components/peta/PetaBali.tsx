@@ -16,12 +16,14 @@ import {
   type PropertiBatas,
 } from '@/lib/batas-wilayah'
 import {
+  areaMencakupKode,
   kodeKabupatenDariArea,
   pilihWilayahDariProperti,
   type LevelArea,
 } from '@/lib/area'
 import { centroidWilayahDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
+import { jumlahArtikelDalamCakupan } from '@/lib/katalog'
 import { targetZoomKlikRegion } from '@/lib/zoom-region'
 import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
@@ -171,25 +173,29 @@ export function PetaBali({
     })
   }
 
-  function perbaruiGayaRegion(kode: string) {
-    lapisanPerKodeRef.current.get(kode)?.setStyle(gayaUntuk(kode))
+  /** Perbarui semua polygon desa yang termasuk dalam cakupan kode Area. */
+  function perbaruiGayaCakupan(cakupan: string) {
+    for (const [kode, layer] of lapisanPerKodeRef.current) {
+      if (areaMencakupKode(cakupan, kode)) layer.setStyle(gayaUntuk(kode))
+    }
   }
 
   function bersihkanHover() {
     const kodeLama = hoverRef.current
     hoverRef.current = null
-    if (kodeLama) perbaruiGayaRegion(kodeLama)
+    if (kodeLama) perbaruiGayaCakupan(kodeLama)
     setHover(null)
   }
 
   function tampilkanHover(properti: PropertiBatas, titik: PosisiLabelRegion) {
-    if (!properti.kode) return
+    const dipilih = pilihWilayahDariProperti(properti, levelRef.current)
+    if (!dipilih) return
     const kodeLama = hoverRef.current
-    const berubah = kodeLama !== properti.kode
+    const berubah = kodeLama !== dipilih.kode
     if (berubah) {
-      hoverRef.current = properti.kode
-      if (kodeLama) perbaruiGayaRegion(kodeLama)
-      perbaruiGayaRegion(properti.kode)
+      hoverRef.current = dipilih.kode
+      if (kodeLama) perbaruiGayaCakupan(kodeLama)
+      perbaruiGayaCakupan(dipilih.kode)
     }
     const posisi = {
       x: titik.x + OFFSET_LABEL_REGION,
@@ -198,8 +204,8 @@ export function PetaBali({
     setHover((sebelumnya) =>
       berubah || !sebelumnya
         ? {
-            kode: properti.kode,
-            nama: properti.nama,
+            kode: dipilih.kode,
+            nama: dipilih.nama,
             posisi,
           }
         : { ...sebelumnya, posisi },
@@ -208,7 +214,10 @@ export function PetaBali({
 
   function aturHover(properti: PropertiBatas, titik: PosisiLabelRegion | null) {
     if (titik) tampilkanHover(properti, titik)
-    else if (hoverRef.current === properti.kode) bersihkanHover()
+    else {
+      const dipilih = pilihWilayahDariProperti(properti, levelRef.current)
+      if (dipilih && hoverRef.current === dipilih.kode) bersihkanHover()
+    }
   }
 
   /**
@@ -441,6 +450,12 @@ export function PetaBali({
     bersihkanHover()
   }, [panelTerbuka])
 
+  // Perubahan level Area mengubah cakupan hover; bersihkan agar Label dan
+  // highlight tidak menunjuk cakupan level lama.
+  useEffect(() => {
+    bersihkanHover()
+  }, [levelArea])
+
   // Highlight Area aktif baik yang dipilih lewat klik maupun dipulihkan dari URL,
   // termasuk file kabupaten yang baru selesai dimuat belakangan. Saat Panel
   // Daftar tertutup, polygon kembali ke style biasa.
@@ -508,7 +523,7 @@ export function PetaBali({
       {hover ? (
         <LabelRegion
           nama={hover.nama}
-          jumlahArtikel={jumlahArtikelPerRegion[hover.kode] ?? 0}
+          jumlahArtikel={jumlahArtikelDalamCakupan(jumlahArtikelPerRegion, hover.kode)}
           posisi={hover.posisi}
         />
       ) : null}

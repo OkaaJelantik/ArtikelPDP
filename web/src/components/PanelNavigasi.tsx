@@ -1,25 +1,16 @@
 import { BookOpen, Flower2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
-import { pilihWaktuLastUpdated } from '@/lib/last-updated'
-import { LastUpdatedChip } from '@/components/LastUpdatedChip'
 
 export interface PanelNavigasiProps {
   /** true di layar sempit (< breakpoint `lg`): tampil sebagai top bar ringkas. */
   sempit?: boolean
-  /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC), dari DataWeb. */
-  diperbarui?: string | null
-  /** Waktu ekspor (ISO 8601 UTC); fallback bila `diperbarui` tidak valid. */
-  dibuat?: string | null
 }
 
 /**
- * Panel Navigasi: panel kiri di desktop dalam keadaan collapsed tetap (84px,
- * tidak bisa di-extend), top bar ringkas di layar sempit (v1).
+ * Panel Navigasi: panel kiri di desktop dalam keadaan collapsed tetap (56px,
+ * ikon saja, tidak bisa di-extend), top bar ringkas di layar sempit (v1).
  */
-export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavigasiProps) {
-  const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
-
+export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
   if (sempit) {
     return (
       <nav
@@ -45,8 +36,6 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
             </span>
           </a>
 
-          {waktu ? <LastUpdatedChip waktu={waktu} ringkas /> : null}
-
           <Button
             asChild
             variant="ghost"
@@ -67,40 +56,34 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
     <nav
       aria-label="Panel Navigasi"
       data-tampilan="samping"
-      className="flex w-[84px] shrink-0 flex-col items-center gap-5 bg-sidebar px-3 py-5 text-sidebar-foreground"
+      className="flex w-14 shrink-0 flex-col items-center gap-3 bg-sidebar px-1.5 py-4 text-sidebar-foreground"
     >
       <a
         href="/"
         aria-label="Beranda ArtikelPDP"
-        className="flex flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
+        title="Katalog Budaya Bali"
+        className="flex items-center justify-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
       >
         <span
           aria-hidden="true"
-          className="flex size-10 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
+          className="flex size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
         >
-          <Flower2 className="size-5" strokeWidth={1.75} />
+          <Flower2 className="size-4.5" strokeWidth={1.75} />
         </span>
-        <span className="font-serif text-[11px] font-semibold tracking-wide">Budaya</span>
       </a>
-
-      <Separator className="w-9 bg-sidebar-border" />
 
       <Button
         asChild
         variant="ghost"
         aria-current="page"
-        className="h-auto w-[60px] flex-col gap-1 rounded-xl bg-sidebar-accent px-2 py-3 text-[11px] font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
+        title="Artikel"
+        className="size-10 rounded-xl bg-sidebar-accent p-0 text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
       >
-        <a href="/">
+        <a href="/" aria-label="Artikel">
           <BookOpen className="size-5 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
-          Artikel
         </a>
       </Button>
 
-      <div className="mt-auto flex w-full flex-col items-center gap-1.5 text-center text-sidebar-muted-foreground">
-        {waktu ? <LastUpdatedChip waktu={waktu} /> : null}
-        <span className="text-[11px] font-medium">v1</span>
-      </div>
     </nav>
   )
 }
