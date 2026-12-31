@@ -35,3 +35,7 @@ _Avoid_: Sidebar
 **Badge Area**:
 Label di tengah Area yang menampilkan jumlah Artikel yang lolos filter aktif di Area tersebut saat Panel Daftar ditutup. Badge bisa diklik untuk membuka kembali Panel Daftar dan menampilkan Area.
 _Avoid_: Pin, label harga
+
+**Label Region**:
+Keterangan kontekstual yang muncul saat kursor berada di atas sebuah Region di peta, menampilkan identitas Region tersebut (nama serta kecamatan dan kabupatennya) tanpa mengubah Area aktif. Hanya Region yang sedang di-hover yang diberi label.
+_Avoid_: Legend, tooltip, label peta
