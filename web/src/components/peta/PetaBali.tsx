@@ -17,23 +17,38 @@ import {
 } from '@/lib/batas-wilayah'
 import { kodeKabupatenDariArea } from '@/lib/area'
 import { centroidRegionDariKoleksi } from '@/lib/centroid'
+import { gayaRegion } from '@/lib/gaya-region'
+import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
 
-const GAYA_BATAS: L.PathOptions = {
-  color: '#B7AC99',
-  weight: 0.7,
-  opacity: 0.95,
-  fillColor: '#F4F0E7',
-  fillOpacity: 0.35,
+/** Jarak Label Region dari ujung kursor agar tidak menutupi polygon yang ditunjuk. */
+const OFFSET_LABEL_REGION = 14
+
+interface RegionHover {
+  nama: string
+  kecamatan: string
+  kabupaten: string
+  posisi: PosisiLabelRegion
 }
 
-/** Area aktif: polygon utuh fill terakota + stroke (DESIGN-NOTES). */
-const GAYA_AREA_AKTIF: L.PathOptions = {
-  color: '#8C361B',
-  weight: 2,
-  opacity: 1,
-  fillColor: '#B44B2A',
-  fillOpacity: 0.45,
+type EventAsliMouse = MouseEvent & {
+  pointerType?: string
+  sourceCapabilities?: { firesTouchEvents?: boolean } | null
+}
+
+/**
+ * Hover hanya untuk pointer mouse: abaikan event yang berasal dari sentuhan
+ * atau pen, termasuk mouse event kompatibilitas yang disintesis browser setelah tap.
+ */
+function hoverDariMouse(
+  event: L.LeafletMouseEvent,
+  pointerTerakhir: string | null,
+): boolean {
+  if (pointerTerakhir === 'touch' || pointerTerakhir === 'pen') return false
+  const asli = event.originalEvent as EventAsliMouse | undefined
+  if (asli?.pointerType && asli.pointerType !== 'mouse') return false
+  if (asli?.sourceCapabilities?.firesTouchEvents) return false
+  return true
 }
 
 const BATAS_BALI = L.latLngBounds(
@@ -43,14 +58,6 @@ const BATAS_BALI = L.latLngBounds(
 
 function tampilkanSeluruhBali(peta: L.Map | null) {
   peta?.fitBounds(BATAS_BALI, { padding: [12, 12] })
-}
-
-function gayaFitur(
-  kode: string | undefined,
-  area: string | null,
-  panelTerbuka: boolean,
-): L.PathOptions {
-  return kode && area && panelTerbuka && kode === area ? GAYA_AREA_AKTIF : GAYA_BATAS
 }
 
 function BadgeArea({
@@ -110,6 +117,7 @@ export function PetaBali({
   const wadahRef = useRef<HTMLDivElement>(null)
   const petaRef = useRef<L.Map | null>(null)
   const lapisanRef = useRef(new Map<string, L.GeoJSON<PropertiBatas>>())
+  const lapisanPerKodeRef = useRef(new Map<string, L.Path>())
   const koleksiRef = useRef(new Map<string, KoleksiBatas>())
   const sedangDimuatRef = useRef(new Set<string>())
   const muatKabupatenRef = useRef<((kab: KabupatenBatas) => Promise<void>) | null>(null)
@@ -117,8 +125,11 @@ export function PetaBali({
   const panelRef = useRef(panelTerbuka)
   const pilihRef = useRef(onPilihRegion)
   const bukaPanelRef = useRef(onBukaPanel)
+  const hoverRef = useRef<string | null>(null)
+  const pointerTerakhirRef = useRef<string | null>(null)
   const [siap, setSiap] = useState(false)
   const [versiKoleksi, setVersiKoleksi] = useState(0)
+  const [hover, setHover] = useState<RegionHover | null>(null)
 
   // Sinkronkan nilai terbaru ke ref lewat effect (bukan saat render) agar
   // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
@@ -128,6 +139,56 @@ export function PetaBali({
     pilihRef.current = onPilihRegion
     bukaPanelRef.current = onBukaPanel
   }, [area, panelTerbuka, onPilihRegion, onBukaPanel])
+
+  function gayaUntuk(kode: string | undefined) {
+    return gayaRegion({
+      kode,
+      kodeHover: hoverRef.current,
+      area: areaRef.current,
+      panelTerbuka: panelRef.current,
+    })
+  }
+
+  function perbaruiGayaRegion(kode: string) {
+    lapisanPerKodeRef.current.get(kode)?.setStyle(gayaUntuk(kode))
+  }
+
+  function bersihkanHover() {
+    const kodeLama = hoverRef.current
+    hoverRef.current = null
+    if (kodeLama) perbaruiGayaRegion(kodeLama)
+    setHover(null)
+  }
+
+  function tampilkanHover(properti: PropertiBatas, titik: PosisiLabelRegion) {
+    if (!properti.kode) return
+    const kodeLama = hoverRef.current
+    const berubah = kodeLama !== properti.kode
+    if (berubah) {
+      hoverRef.current = properti.kode
+      if (kodeLama) perbaruiGayaRegion(kodeLama)
+      perbaruiGayaRegion(properti.kode)
+    }
+    const posisi = {
+      x: titik.x + OFFSET_LABEL_REGION,
+      y: titik.y + OFFSET_LABEL_REGION,
+    }
+    setHover((sebelumnya) =>
+      berubah || !sebelumnya
+        ? {
+            nama: properti.nama,
+            kecamatan: properti.kecamatan,
+            kabupaten: properti.kabupaten,
+            posisi,
+          }
+        : { ...sebelumnya, posisi },
+    )
+  }
+
+  function aturHover(properti: PropertiBatas, titik: PosisiLabelRegion | null) {
+    if (titik) tampilkanHover(properti, titik)
+    else if (hoverRef.current === properti.kode) bersihkanHover()
+  }
 
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
   // Di jsdom/lingkungan tanpa layout, peta tidak pernah dibuat.
@@ -146,9 +207,11 @@ export function PetaBali({
 
   useEffect(() => {
     if (!siap || petaRef.current || !wadahRef.current) return
+    const el = wadahRef.current
     const lapisan = lapisanRef.current
+    const lapisanPerKode = lapisanPerKodeRef.current
     const sedangDimuat = sedangDimuatRef.current
-    const peta = L.map(wadahRef.current, {
+    const peta = L.map(el, {
       center: [BATAS_BALI.getCenter().lat, BATAS_BALI.getCenter().lng],
       zoom: 9,
       minZoom: 8,
@@ -165,11 +228,31 @@ export function PetaBali({
     }).addTo(peta)
     peta.attributionControl.addAttribution(atribusiBatasHtml())
     peta.fitBounds(BATAS_BALI, { padding: [12, 12] })
+
+    // Lacak jenis pointer terakhir agar hover khusus mouse dan event mouse
+    // kompatibilitas setelah sentuhan tidak memicu highlight/Label Region.
+    // Tap tetap memakai handler click Leaflet yang sudah ada.
+    const catatPointer = (event: PointerEvent) => {
+      pointerTerakhirRef.current = event.pointerType || null
+      if (event.pointerType !== 'mouse') bersihkanHover()
+    }
+    const catatSentuh = () => {
+      pointerTerakhirRef.current = 'touch'
+      bersihkanHover()
+    }
+    el.addEventListener('pointerdown', catatPointer, true)
+    el.addEventListener('pointermove', catatPointer, true)
+    el.addEventListener('touchstart', catatSentuh, { capture: true, passive: true })
+
     petaRef.current = peta
     return () => {
+      el.removeEventListener('pointerdown', catatPointer, true)
+      el.removeEventListener('pointermove', catatPointer, true)
+      el.removeEventListener('touchstart', catatSentuh, true)
       peta.remove()
       petaRef.current = null
       lapisan.clear()
+      lapisanPerKode.clear()
       sedangDimuat.clear()
     }
   }, [siap])
@@ -195,6 +278,7 @@ export function PetaBali({
     if (!siap || !index || !peta) return
     let aktif = true
     const lapisan = lapisanRef.current
+    const lapisanPerKode = lapisanPerKodeRef.current
     const koleksiTersimpan = koleksiRef.current
     const sedangDimuat = sedangDimuatRef.current
     const grup = L.layerGroup().addTo(peta)
@@ -206,14 +290,29 @@ export function PetaBali({
         const koleksi: KoleksiBatas = await ambilBatasKabupaten(kab.berkas)
         if (!aktif) return
         const lapisanKab = L.geoJSON<PropertiBatas>(koleksi, {
-          style: (fitur) =>
-            gayaFitur(fitur?.properties?.kode, areaRef.current, panelRef.current),
+          style: (fitur) => gayaUntuk(fitur?.properties?.kode),
           interactive: true,
           onEachFeature: (fitur, layer) => {
+            const properti = fitur.properties
+            if (properti.kode && layer instanceof L.Path) {
+              lapisanPerKodeRef.current.set(properti.kode, layer)
+            }
             layer.on('click', () => {
-              const { kode, nama } = fitur.properties
+              const { kode, nama } = properti
               if (!kode) return
               pilihRef.current?.({ kode, nama })
+            })
+            layer.on('mouseover', (event) => {
+              if (!properti.kode || !hoverDariMouse(event, pointerTerakhirRef.current)) return
+              aturHover(properti, event.containerPoint)
+            })
+            layer.on('mousemove', (event) => {
+              if (!properti.kode || !hoverDariMouse(event, pointerTerakhirRef.current)) return
+              aturHover(properti, event.containerPoint)
+            })
+            layer.on('mouseout', (event) => {
+              if (!hoverDariMouse(event, pointerTerakhirRef.current)) return
+              aturHover(properti, null)
             })
           },
         })
@@ -240,12 +339,15 @@ export function PetaBali({
     muatKabupatenRef.current = muatKabupaten
     void muatYangTerlihat()
     peta.on('moveend zoomend', muatYangTerlihat)
+    peta.on('movestart zoomstart', bersihkanHover)
     return () => {
       aktif = false
       muatKabupatenRef.current = null
       peta.off('moveend zoomend', muatYangTerlihat)
+      peta.off('movestart zoomstart', bersihkanHover)
       grup.remove()
       lapisan.clear()
+      lapisanPerKode.clear()
       koleksiTersimpan.clear()
       sedangDimuat.clear()
     }
@@ -268,6 +370,19 @@ export function PetaBali({
     const kabupaten = index.kabupaten.find((kab) => kab.kode === kodeKabupaten)
     if (kabupaten) void muatKabupatenRef.current?.(kabupaten)
   }, [siap, index, area])
+
+  // Lapisan kabupaten dimuat ulang saat index berganti; hover lama bisa
+  // menunjuk Region yang sudah tidak tampil, jadi bersihkan.
+  useEffect(() => {
+    bersihkanHover()
+    lapisanPerKodeRef.current.clear()
+  }, [index])
+
+  // Panel Daftar buka/tutup mengubah lebar wadah peta, sehingga koordinat kursor
+  // relatif peta bisa bergeser; bersihkan hover agar Label Region tidak tertinggal.
+  useEffect(() => {
+    bersihkanHover()
+  }, [panelTerbuka])
 
   // Highlight Area aktif baik yang dipilih lewat klik maupun dipulihkan dari URL,
   // termasuk file kabupaten yang baru selesai dimuat belakangan. Saat Panel
@@ -331,6 +446,15 @@ export function PetaBali({
             Memuat peta Bali…
           </p>
         </div>
+      ) : null}
+
+      {hover ? (
+        <LabelRegion
+          nama={hover.nama}
+          kecamatan={hover.kecamatan}
+          kabupaten={hover.kabupaten}
+          posisi={hover.posisi}
+        />
       ) : null}
 
       <div className="pointer-events-none absolute top-3 right-3 z-[500] flex flex-col items-end gap-1.5">

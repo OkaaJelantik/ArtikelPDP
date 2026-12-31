@@ -223,6 +223,24 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   dimuat walau belum masuk viewport), dan saat file kabupaten baru selesai dimuat belakangan.
   Saat panel tertutup, PetaBali menampilkan Badge Area di centroid Region (overlay Leaflet) dan
   memanggil `onBukaPanel` saat diklik.
+- **Hover Region & Label Region**: `PetaBali` memasang `mouseover`/`mousemove`/`mouseout` pada
+  tiap polygon Region untuk memperbarui Region hover + koordinat kursor relatif wadah peta.
+  Hanya pointer mouse yang memicu hover: pointer sentuh/pen dan mouse event kompatibilitas
+  setelah tap diabaikan, sehingga tap pemilihan Region tidak terganggu. Highlight hanya berlaku
+  pada Region yang di-hover dan memakai `gayaRegion` murni dari `src/lib/gaya-region.ts`
+  (`normal`, `hover`, `area-aktif`): Area aktif menang atas hover saat Panel Daftar terbuka,
+  sedangkan saat panel tertutup Area aktif memakai gaya normal tetapi hover tetap tampil. Hover
+  dan Label Region dibersihkan saat kursor keluar Region/peta, peta digeser/di-zoom (`movestart`/
+  `zoomstart`), Panel Daftar dibuka/ditutup, atau lapisan kabupaten dimuat ulang.
+- `src/components/LabelRegion.tsx` — komponen React presentasional reusable untuk **Label Region**
+  (props `nama`, `kecamatan`, `kabupaten`, `posisi`): menampilkan nama Region sebagai baris utama
+  serta "kecamatan, kabupaten" sebagai baris sekunder, diposisikan absolut dari koordinat kursor
+  relatif wadah peta (`role="tooltip"`, `pointer-events-none`) di dalam `PetaBali` — bukan
+  `bindTooltip`/`L.tooltip` dan bukan string HTML. Hanya satu Label Region tampil untuk Region
+  yang sedang di-hover, termasuk saat meng-hover Area aktif.
+- `src/lib/gaya-region.ts` — fungsi murni `gayaRegion({ kode, kodeHover, area, panelTerbuka })`
+  penentu gaya Region (`normal`, `hover`, `area-aktif`) beserta konstanta warnanya; diuji tanpa
+  Leaflet di `src/lib/gaya-region.test.ts`.
 - `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox, konstanta atribusi
   (`ATRIBUSI_BATAS`/`ATRIBUSI_OSM`) + helper HTML tautan untuk kontrol atribusi Leaflet.
 - `src/components/AtribusiPeta.tsx` — catatan atribusi footer panel peta (OCHA/BPS CC BY 3.0 IGO
@@ -268,6 +286,9 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   `panelTerbuka`, `jumlahArtikelArea`, dan `onBukaPanel` di samping `area`, `namaArea`,
   `onPilihRegion`, `onHapusArea`.
 - `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
+- `src/lib/gaya-region.ts` — logika murni gaya Region (normal/hover/Area aktif, prioritas hover
+  dan status panel) + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti
+  kursor di peta.
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
