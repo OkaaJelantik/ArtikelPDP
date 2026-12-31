@@ -7,6 +7,12 @@ export interface PanelNavigasiProps {
 }
 
 /**
+ * Branding non-interaktif: latar coklat muda dengan ikon coklat tua agar
+ * selaras palet ivory/terakota dan tetap kontras (WCAG AA non-teks).
+ */
+const gayaBrand = 'bg-[#F2E4D4] text-[#6B4423] ring-1 ring-[#D8C0A8]'
+
+/**
  * Panel Navigasi: panel kiri di desktop dalam keadaan collapsed tetap (56px,
  * ikon saja, tidak bisa di-extend), top bar ringkas di layar sempit (v1).
  */
@@ -20,21 +26,17 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <div className="flex h-12 items-center justify-between gap-3 px-4">
-          <a
-            href="/"
-            aria-label="Beranda ArtikelPDP"
-            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
-          >
+          <div className="flex min-w-0 items-center gap-2">
             <span
               aria-hidden="true"
-              className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
+              className={`flex size-7 shrink-0 items-center justify-center rounded-lg shadow-sm ${gayaBrand}`}
             >
               <Flower2 className="size-4" strokeWidth={1.75} />
             </span>
             <span className="truncate font-serif text-sm font-semibold tracking-wide">
               Katalog Budaya Bali
             </span>
-          </a>
+          </div>
 
           <Button
             asChild
@@ -58,19 +60,17 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
       data-tampilan="samping"
       className="flex w-14 shrink-0 flex-col items-center gap-3 bg-sidebar px-1.5 py-4 text-sidebar-foreground"
     >
-      <a
-        href="/"
-        aria-label="Beranda ArtikelPDP"
+      <div
         title="Katalog Budaya Bali"
-        className="flex items-center justify-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
+        className="flex items-center justify-center"
       >
         <span
           aria-hidden="true"
-          className="flex size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
+          className={`flex size-9 items-center justify-center rounded-xl shadow-sm ${gayaBrand}`}
         >
           <Flower2 className="size-4.5" strokeWidth={1.75} />
         </span>
-      </a>
+      </div>
 
       <Button
         asChild
