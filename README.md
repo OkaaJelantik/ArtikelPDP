@@ -159,6 +159,14 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   berjalan seperti biasa. Di ponsel saat bottom sheet Panel Daftar terbuka, pusat mengacu pada area
   peta yang terlihat di atas sheet (wadah peta di ponsel sudah disisihkan di atas sheet oleh
   padding `main` di `Katalog`). Centroid dihitung lewat `web/src/lib/centroid.ts`.
+- **Escape melepas Area & kembali ke seluruh Bali**: menekan `Escape` melepas Area aktif lewat
+  jalur yang sama dengan tombol "Hapus Area" (parameter `area` hilang dari URL; kategori,
+  pencarian, sort, dan parameter lain dipertahankan) lalu mengembalikan peta ke tampilan seluruh
+  Bali dengan `fitBounds` yang sama seperti tombol "Semua Bali", juga saat tidak ada Area aktif.
+  Shortcut diabaikan saat fokus berada di input/pencarian/textarea/select/contenteditable. Di
+  ponsel saat bottom sheet Panel Daftar terbuka, `Escape` hanya menutup sheet dan Area tetap
+  aktif; saat sheet tertutup `Escape` melepas Area. Katalog meneruskan sinyal reset tampilan
+  lewat prop adapter `sinyalTampilkanSemuaBali` ke `AreaPeta`/`PetaBali`.
 
 ## Aturan yang dipakai
 
