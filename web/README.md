@@ -148,6 +148,13 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - **Desktop** (≥ 64rem): tidak ada sheet; Panel Navigasi tetap panel kiri 84px, Panel Daftar
   inline di kiri peta, dan perilaku #3–#7 tidak berubah. Saat viewport berubah, `Katalog` berpindah
   tata letak tanpa kehilangan state Area/filter/panel.
+- **Warna Panel Navigasi**: panel kiri desktop dan top bar ponsel memakai latar hijau laut dalam
+  `segara` (`#1C5A52`, bukan `basalt` polos) dengan teks `ivory`. Emblem dan ikon "Artikel" aktif
+  memakai aksen terakota terang `terra-light` (`#F2B79A`) dengan ikon `segara-dark` (`#14443E`);
+  item "Artikel" aktif berlatar `segara-dark` dengan ring `#8FB5B0`; separator, label `v1`, dan
+  cincin fokus disesuaikan agar tetap memenuhi kontras WCAG AA. Semua warna berasal dari token
+  `sidebar-*` di `src/index.css` sehingga Panel Daftar, peta, dan komponen lain tidak berubah;
+  kontrasnya diuji di `src/lib/tema-navigasi.test.ts`.
 
 ## Area dan Region
 
@@ -239,7 +246,10 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   Daftar", dan Sheet non-modal; di desktop merender panel samping. Panel Daftar hanya dirender
   saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri desktop (logo "Budaya" + item "Artikel" aktif)
-  atau top bar ringkas ponsel (judul "Katalog Budaya Bali" + item "Artikel" aktif).
+  atau top bar ringkas ponsel (judul "Katalog Budaya Bali" + item "Artikel" aktif); memakai token
+  `sidebar-*` berlatar `segara` gelap.
+- `src/lib/tema-navigasi.test.ts` — pemeriksaan rasio kontras WCAG AA token `sidebar-*` terhadap
+  latar `segara` (teks, item aktif, emblem, separator, cincin fokus).
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
   tutup panel; varian `samping` (desktop) atau `lembar` (isi bottom sheet ponsel).
 - `src/components/FilterKatalog.tsx` — chip kategori, pencarian, dan select sort (shadcn/ui);
@@ -274,4 +284,5 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   tap Region, filter/empty state, dan seam viewport.
 
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
-Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, segara, map-*).
+Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, terra-light, segara,
+segara-dark, map-*); Panel Navigasi memetakan token `sidebar-*` ke latar `segara` gelap.

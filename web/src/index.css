@@ -18,7 +18,9 @@
     --terra-dark: #8C361B;
     --terra-soft: #F9EBE5;
     --segara: #1C5A52;
+    --segara-dark: #14443E;
     --segara-soft: #E5F2F0;
+    --terra-light: #F2B79A;
     --map-sea: #DCE9EE;
     --map-land: #F4F0E7;
     --map-boundary: #B7AC99;
@@ -54,14 +56,17 @@
     --chart-4: var(--map-boundary);
     --chart-5: var(--ink-muted);
     --radius: 0.75rem;
-    --sidebar: var(--basalt);
+    /* Panel Navigasi memakai hijau laut dalam (segara) agar senada peta/laut;
+       aksen terakota dicerahkan untuk menjaga kontras WCAG AA. */
+    --sidebar: var(--segara);
     --sidebar-foreground: var(--ivory);
-    --sidebar-primary: var(--terra);
-    --sidebar-primary-foreground: var(--ivory);
-    --sidebar-accent: var(--basalt-elev);
+    --sidebar-muted-foreground: #CED8D4;
+    --sidebar-primary: var(--terra-light);
+    --sidebar-primary-foreground: var(--segara-dark);
+    --sidebar-accent: var(--segara-dark);
     --sidebar-accent-foreground: var(--ivory);
-    --sidebar-border: #FFFFFF1A;
-    --sidebar-ring: var(--terra);
+    --sidebar-border: #8FB5B0;
+    --sidebar-ring: var(--terra-light);
 }
 
 @theme inline {
@@ -78,7 +83,9 @@
     --color-terra-dark: var(--terra-dark);
     --color-terra-soft: var(--terra-soft);
     --color-segara: var(--segara);
+    --color-segara-dark: var(--segara-dark);
     --color-segara-soft: var(--segara-soft);
+    --color-terra-light: var(--terra-light);
     --color-map-sea: var(--map-sea);
     --color-map-land: var(--map-land);
     --color-map-boundary: var(--map-boundary);
@@ -89,6 +96,7 @@
     --color-sidebar-accent: var(--sidebar-accent);
     --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
     --color-chart-5: var(--chart-5);

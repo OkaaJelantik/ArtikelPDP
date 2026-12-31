@@ -21,11 +21,11 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
           <a
             href="/"
             aria-label="Beranda ArtikelPDP"
-            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60"
+            className="flex min-w-0 items-center gap-2 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
           >
             <span
               aria-hidden="true"
-              className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-terra text-ivory shadow-sm"
+              className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
             >
               <Flower2 className="size-4" strokeWidth={1.75} />
             </span>
@@ -41,7 +41,7 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
             className="h-8 shrink-0 gap-1.5 rounded-lg bg-sidebar-accent px-3 text-xs font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
           >
             <a href="/">
-              <BookOpen className="size-4 text-terra" strokeWidth={1.8} aria-hidden="true" />
+              <BookOpen className="size-4 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
               Artikel
             </a>
           </Button>
@@ -59,11 +59,11 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
       <a
         href="/"
         aria-label="Beranda ArtikelPDP"
-        className="flex flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60"
+        className="flex flex-col items-center gap-2 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring"
       >
         <span
           aria-hidden="true"
-          className="flex size-10 items-center justify-center rounded-xl bg-terra text-ivory shadow-sm"
+          className="flex size-10 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
         >
           <Flower2 className="size-5" strokeWidth={1.75} />
         </span>
@@ -79,12 +79,12 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
         className="h-auto w-[60px] flex-col gap-1 rounded-xl bg-sidebar-accent px-2 py-3 text-[11px] font-semibold text-sidebar-foreground ring-1 ring-sidebar-border hover:bg-sidebar-accent hover:text-sidebar-foreground"
       >
         <a href="/">
-          <BookOpen className="size-5 text-terra" strokeWidth={1.8} aria-hidden="true" />
+          <BookOpen className="size-5 text-sidebar-primary" strokeWidth={1.8} aria-hidden="true" />
           Artikel
         </a>
       </Button>
 
-      <span className="mt-auto text-[11px] font-medium text-sidebar-foreground/55">v1</span>
+      <span className="mt-auto text-[11px] font-medium text-sidebar-muted-foreground">v1</span>
     </nav>
   )
 }
