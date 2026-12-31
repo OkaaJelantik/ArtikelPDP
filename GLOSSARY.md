@@ -37,5 +37,5 @@ Label di tengah Area yang menampilkan jumlah Artikel yang lolos filter aktif di 
 _Avoid_: Pin, label harga
 
 **Label Region**:
-Keterangan kontekstual yang muncul saat kursor berada di atas sebuah Region di peta, menampilkan identitas Region tersebut (nama serta kecamatan dan kabupatennya) tanpa mengubah Area aktif. Hanya Region yang sedang di-hover yang diberi label.
+Keterangan kontekstual yang muncul saat kursor berada di atas sebuah Region di peta, menampilkan nama Region tersebut dan jumlah Artikel di Region itu yang cocok dengan filter kategori + pencarian aktif (Area aktif tidak memengaruhi angka; Region tanpa Artikel cocok menampilkan `0 Artikel`) tanpa mengubah Area aktif. Hanya Region yang sedang di-hover yang diberi label.
 _Avoid_: Legend, tooltip, label peta

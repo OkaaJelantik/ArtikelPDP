@@ -102,9 +102,12 @@ Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
 itu dipakai `window.location.search` + `history` + `popstate`. Prop `adapterPeta` menerima komponen
-(`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea, onPilihRegion,
-onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop ini, sedangkan default-nya
-`AreaPeta` (Leaflet). Tidak ada prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
+(`AdapterPeta`) dengan props `{ area, namaArea, panelTerbuka, jumlahArtikelArea,
+jumlahArtikelPerRegion, onPilihRegion, onHapusArea, onBukaPanel, tampilan }`; `jumlahArtikelPerRegion`
+adalah map `kode Region → jumlah Artikel` yang cocok dengan filter kategori + pencarian aktif tanpa
+memfilter Area (dipakai Label Region saat hover; Region tanpa Artikel cocok tidak ada di map).
+Test menginjeksi peta palsu lewat prop ini, sedangkan default-nya `AreaPeta` (Leaflet). Tidak ada
+prop slot peta statis terpisah; adapter peta adalah satu-satunya seam.
 
 ## Tata letak responsif & seam viewport
 
@@ -240,13 +243,16 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   (`normal`, `hover`, `area-aktif`): Area aktif menang atas hover saat Panel Daftar terbuka,
   sedangkan saat panel tertutup Area aktif memakai gaya normal tetapi hover tetap tampil. Hover
   dan Label Region dibersihkan saat kursor keluar Region/peta, peta digeser/di-zoom (`movestart`/
-  `zoomstart`), Panel Daftar dibuka/ditutup, atau lapisan kabupaten dimuat ulang.
+  `zoomstart`), Panel Daftar dibuka/ditutup, atau lapisan kabupaten dimuat ulang. Label Region
+  menampilkan nama Region dan jumlah Artikel di Region itu sesuai filter kategori + pencarian aktif
+  (`jumlahArtikelPerRegion[hover.kode] ?? 0`, sehingga Region kosong tampil `0 Artikel`); Area aktif
+  tidak memfilter angka preview, dan angka yang sedang tampil ikut berubah saat filter berubah.
 - `src/components/LabelRegion.tsx` — komponen React presentasional reusable untuk **Label Region**
-  (props `nama`, `kecamatan`, `kabupaten`, `posisi`): menampilkan nama Region sebagai baris utama
-  serta "kecamatan, kabupaten" sebagai baris sekunder, diposisikan absolut dari koordinat kursor
-  relatif wadah peta (`role="tooltip"`, `pointer-events-none`) di dalam `PetaBali` — bukan
-  `bindTooltip`/`L.tooltip` dan bukan string HTML. Hanya satu Label Region tampil untuk Region
-  yang sedang di-hover, termasuk saat meng-hover Area aktif.
+  (props `nama`, `jumlahArtikel`, `posisi`): menampilkan nama Region sebagai baris utama serta
+  `N Artikel` sebagai baris sekunder, diposisikan absolut dari koordinat kursor relatif wadah peta
+  (`role="tooltip"`, `pointer-events-none`) di dalam `PetaBali` — bukan `bindTooltip`/`L.tooltip`
+  dan bukan string HTML. Hanya satu Label Region tampil untuk Region yang sedang di-hover, termasuk
+  saat meng-hover Area aktif.
 - `src/lib/gaya-region.ts` — fungsi murni `gayaRegion({ kode, kodeHover, area, panelTerbuka })`
   penentu gaya Region (`normal`, `hover`, `area-aktif`) beserta konstanta warnanya; diuji tanpa
   Leaflet di `src/lib/gaya-region.test.ts`.
@@ -287,13 +293,15 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - `src/components/AreaPeta.tsx` — area peta (lihat "Peta & batas wilayah").
 - `src/lib/artikel.ts` — logika murni: format tanggal `id-ID`, lokasi tampil, urutan terbaru,
   nada warna kategori.
-- `src/lib/katalog.ts` — logika murni: daftar kategori, filter kategori+pencarian, sort.
+- `src/lib/katalog.ts` — logika murni: daftar kategori, filter kategori+pencarian, sort, dan
+  `hitungArtikelPerRegion` (jumlah Artikel per kode Region sesuai filter kategori + pencarian,
+  mengabaikan Area aktif dan Artikel tanpa Region).
 - `src/lib/area.ts` — logika murni Area: validasi kode Kemendagri, kode kabupaten dari 4 digit
   awal, resolve nama Region dari data batas (`muatNamaRegion`).
 - `src/lib/adapter-peta.ts` — kontrak adapter peta (`AdapterPeta`, `PropsPetaAdapter`,
   `RegionDipilih` yang merupakan alias `Region` dari `src/types.ts`). `PropsPetaAdapter` memuat
-  `panelTerbuka`, `jumlahArtikelArea`, dan `onBukaPanel` di samping `area`, `namaArea`,
-  `onPilihRegion`, `onHapusArea`.
+  `panelTerbuka`, `jumlahArtikelArea`, `jumlahArtikelPerRegion`, dan `onBukaPanel` di samping `area`,
+  `namaArea`, `onPilihRegion`, `onHapusArea`.
 - `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
 - `src/lib/gaya-region.ts` — logika murni gaya Region (normal/hover/Area aktif, prioritas hover
   dan status panel) + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti

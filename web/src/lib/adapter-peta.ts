@@ -27,6 +27,12 @@ export interface PropsPetaAdapter {
    * Tanpa Area nilainya 0 dan badge tidak ditampilkan.
    */
   jumlahArtikelArea: number
+  /**
+   * Jumlah Artikel yang cocok dengan filter kategori + pencarian aktif per
+   * `region.kode` (tanpa memfilter Area), untuk Label Region saat hover.
+   * Region tanpa Artikel cocok tidak ada di map (dibaca sebagai 0).
+   */
+  jumlahArtikelPerRegion: Record<string, number>
   onPilihRegion: (region: RegionDipilih) => void
   onHapusArea: () => void
   /** Dipanggil saat Badge Area atau bilah "Buka Panel Daftar" diklik. */

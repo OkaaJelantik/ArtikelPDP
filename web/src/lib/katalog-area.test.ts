@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filterArtikel } from '@/lib/katalog'
+import { filterArtikel, hitungArtikelPerRegion } from '@/lib/katalog'
 import {
   kabupatenUntukArea,
   kodeKabupatenDariArea,
@@ -9,7 +9,11 @@ import {
 import type { Artikel } from '@/types'
 import type { IndexBatas, KoleksiBatas } from '@/lib/batas-wilayah'
 
-const artikel = (id: number, kodeArea: string | null): Artikel => ({
+const artikel = (
+  id: number,
+  kodeArea: string | null,
+  ubah: Partial<Artikel> = {},
+): Artikel => ({
   id,
   kategori: 'Pura',
   judul: `Artikel ${id}`,
@@ -20,6 +24,7 @@ const artikel = (id: number, kodeArea: string | null): Artikel => ({
   url: `https://budayabali.com/id/${id}`,
   titikLokasi: null,
   region: kodeArea ? { kode: kodeArea, nama: 'Desa' } : null,
+  ...ubah,
 })
 
 const bedulu = '51.04.02.2007'
@@ -40,6 +45,35 @@ describe('filter Artikel per Area', () => {
       1, 2,
     ])
     expect(filterArtikel(semua, { kategori: [], q: '' }).map((a) => a.id)).toEqual([1, 2])
+  })
+})
+
+describe('hitungArtikelPerRegion', () => {
+  const daftar = [
+    artikel(1, bedulu, { kategori: 'Pura', judul: 'Pura Bedulu' }),
+    artikel(2, bedulu, { kategori: 'Tradisi', judul: 'Tradisi Bedulu' }),
+    artikel(3, ubud, { kategori: 'Pura', judul: 'Pura Mas' }),
+    artikel(4, null, { kategori: 'Pura', judul: 'Pura Umum' }),
+  ]
+
+  it('menghitung Artikel per Region sesuai filter kategori dan pencarian tanpa memfilter Area aktif', () => {
+    expect(
+      hitungArtikelPerRegion(daftar, { kategori: [], q: '', area: bedulu }),
+    ).toEqual({ [bedulu]: 2, [ubud]: 1 })
+    expect(
+      hitungArtikelPerRegion(daftar, { kategori: ['Pura'], q: '', area: bedulu }),
+    ).toEqual({ [bedulu]: 1, [ubud]: 1 })
+    expect(
+      hitungArtikelPerRegion(daftar, { kategori: ['Pura'], q: 'mas', area: null }),
+    ).toEqual({ [ubud]: 1 })
+  })
+
+  it('melewati Artikel tanpa Region dan tidak memasukkan Region tanpa Artikel yang cocok', () => {
+    const hasil = hitungArtikelPerRegion(daftar, { kategori: [], q: '' })
+    expect(hasil).not.toHaveProperty('null')
+    expect(Object.keys(hasil)).toEqual([bedulu, ubud])
+    expect(hitungArtikelPerRegion(daftar, { kategori: [], q: 'tidak-ada' })).toEqual({})
+    expect(hitungArtikelPerRegion([], { kategori: [], q: '' })).toEqual({})
   })
 })
 

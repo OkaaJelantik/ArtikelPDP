@@ -20,6 +20,7 @@ export function AreaPeta({
   tampilan = 'lebar',
   panelTerbuka,
   jumlahArtikelArea,
+  jumlahArtikelPerRegion,
   onPilihRegion,
   onHapusArea,
   onBukaPanel,
@@ -53,6 +54,7 @@ export function AreaPeta({
         sempit={sempit}
         panelTerbuka={panelTerbuka}
         jumlahArtikelArea={jumlahArtikelArea}
+        jumlahArtikelPerRegion={jumlahArtikelPerRegion}
         onBukaPanel={onBukaPanel}
         onPilihRegion={onPilihRegion}
       />
