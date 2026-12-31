@@ -171,6 +171,16 @@
     min-width: 0 !important;
 }
 
+/* Panel Info tetap dapat digulir tanpa menampilkan scrollbar, baik di desktop
+   (varian mengambang) maupun bottom sheet ponsel (varian lembar). */
+.tanpa-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.tanpa-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 /* Saat Panel Info mengambang di kanan peta desktop terbuka, sisihkan atribusi
    kanan Leaflet dan catatan atribusi kiri agar tidak tertutup panel (lebar
    panel + jarak tepi 0.75rem + celah 0.5rem). Hanya desktop (>= 64rem): di

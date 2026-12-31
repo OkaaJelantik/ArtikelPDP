@@ -560,10 +560,10 @@ export function PetaBali({
         />
       ) : null}
 
-      {/* Mulai di bawah tombol toggle Panel Info (top-3 right-3) agar tidak menabrak. */}
+      {/* Satu baris dengan chip dan toggle Panel Info: tepat di kiri toggle (top-3 right-3). */}
       <div
         data-slot="kontrol-peta"
-        className="pointer-events-none absolute top-14 right-3 z-[500] flex items-center"
+        className="pointer-events-none absolute top-3 right-14 z-[500] flex items-center"
       >
         <div
           data-slot="kontrol-zoom"

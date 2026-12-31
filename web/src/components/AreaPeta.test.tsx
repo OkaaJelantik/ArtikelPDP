@@ -73,8 +73,8 @@ describe('AreaPeta: wadah segmented control Level Area', () => {
 
     // Baris chip menyisihkan ruang kanan untuk toggle + kontrol zoom horizontal.
     const barisChip = document.querySelector('[data-slot="baris-chip"]')
-    expect(barisChip).toHaveClass('right-28')
-    expect(barisChip).not.toHaveClass('right-16')
+    expect(barisChip).toHaveClass('top-3', 'right-32')
+    expect(barisChip).not.toHaveClass('right-28')
   })
 
   it('tidak menyerap chip Area aktif/Hapus Area dan tetap bisa berganti level', async () => {

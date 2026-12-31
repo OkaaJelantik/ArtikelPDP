@@ -135,6 +135,12 @@ describe('Panel Info: toggle, default viewport, dan collapse', () => {
     expect(statistik).toBeVisible()
     expect(recent.parentElement).toBe(statistik.parentElement)
     expect(recent.parentElement).toHaveClass('gap-3')
+    const wadahGulir = panel.querySelector(':scope > .tanpa-scrollbar')
+    expect(wadahGulir).not.toBeNull()
+    expect(wadahGulir).toHaveClass(
+      'overflow-y-auto',
+      'tanpa-scrollbar',
+    )
     expect(within(panel).queryByRole('tablist')).not.toBeInTheDocument()
     expect(within(panel).queryByRole('tab')).not.toBeInTheDocument()
     const collapse = within(dialog!).getByRole('button', { name: 'Tutup Panel Info' })
@@ -385,13 +391,15 @@ describe('Panel Info: toggle di AreaPeta', () => {
     expect(toggle).toHaveAttribute('data-slot', 'toggle-panel-info')
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
     expect(toggle).toHaveClass('absolute', 'top-3', 'right-3')
+    expect(toggle.querySelector('.lucide-chart-column')).not.toBeNull()
+    expect(toggle.querySelector('.lucide-panel-right')).toBeNull()
 
     const zoomIn = screen.getByRole('button', { name: 'Perbesar peta' })
     const zoomOut = screen.getByRole('button', { name: 'Perkecil peta' })
     const wadahZoom = zoomIn.closest('.absolute')
     expect(wadahZoom).not.toBeNull()
     expect(wadahZoom).toHaveAttribute('data-slot', 'kontrol-peta')
-    expect(wadahZoom).toHaveClass('top-14', 'right-3')
+    expect(wadahZoom).toHaveClass('top-3', 'right-14')
     const barisZoom = zoomIn.closest('[data-slot="kontrol-zoom"]')
     expect(barisZoom).not.toBeNull()
     expect(barisZoom).toBe(zoomOut.closest('[data-slot="kontrol-zoom"]'))
@@ -401,8 +409,8 @@ describe('Panel Info: toggle di AreaPeta', () => {
     expect(screen.queryByRole('button', { name: /Semua Bali/ })).not.toBeInTheDocument()
     expect(zoomIn.querySelector('.lucide-maximize-2')).toBeNull()
     const barisChip = document.querySelector('[data-slot="baris-chip"]')
-    expect(barisChip).toHaveClass('right-28')
-    expect(barisChip).not.toHaveClass('right-16')
+    expect(barisChip).toHaveClass('top-3', 'right-32')
+    expect(barisChip).not.toHaveClass('right-28')
     expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
     expect(screen.getByRole('group', { name: 'Level Area' })).toBeVisible()
   })
@@ -421,8 +429,8 @@ describe('Panel Info: toggle di AreaPeta', () => {
         height: tinggi,
         toJSON: () => ({}),
       }) as DOMRect
-    const kotakChip = buatKotak(12, 12, 452, 90)
-    const kotakKontrol = buatKotak(468, 56, 66, 34)
+    const kotakChip = buatKotak(12, 12, 380, 28)
+    const kotakKontrol = buatKotak(400, 12, 66, 34)
     const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
       function (this: Element) {
         if (this.matches('[data-slot="baris-chip"]')) {

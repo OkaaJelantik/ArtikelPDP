@@ -5,17 +5,18 @@
  */
 export const LEBAR_PANEL_INFO = 320
 export const JARAK_PANEL_INFO_KE_TEPI = 12
-export const TOP_MIN_PANEL_INFO = 176
+/** Tinggi baris atas satu garis (top-3 + kontrol 32px) + celah 12px. */
+export const TOP_MIN_PANEL_INFO = 56
 export const CELAH_PANEL_INFO = 12
-/** Ruang kanan baris chip (kelas `right-28` = 112px) untuk kontrol peta. */
-export const RESERVASI_KANAN_BARIS_CHIP = 112
+/** Ruang kanan baris chip (kelas `right-32` = 128px) untuk toggle + zoom. */
+export const RESERVASI_KANAN_BARIS_CHIP = 128
 /** Ruang kanan yang disisihkan untuk atribusi saat Panel Info terbuka. */
 export const RESERVASI_KANAN_PANEL_INFO =
   LEBAR_PANEL_INFO + JARAK_PANEL_INFO_KE_TEPI + 8
 
 /**
  * Top minimum Panel Info (px dari atas wadah peta) agar berada di bawah baris
- * chip dan kontrol zoom horizontal yang bisa membungkus.
+ * atas peta (chip, kontrol zoom, toggle) yang bisa membungkus.
  */
 export function topPanelInfoDesktop(bawahKontrol: number): number {
   const bawah = Number.isFinite(bawahKontrol) ? Math.max(0, bawahKontrol) : 0

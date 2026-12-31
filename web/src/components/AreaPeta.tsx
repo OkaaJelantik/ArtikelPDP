@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PanelLeftOpen, PanelRight, X } from 'lucide-react'
+import { ChartColumn, PanelLeftOpen, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PetaBali } from '@/components/peta/PetaBali'
@@ -105,15 +105,16 @@ export function AreaPeta({
         onClick={() => onPanelInfoToggle?.()}
         className="pointer-events-auto absolute top-3 right-3 z-[600] bg-white shadow-md ring-1 ring-basalt/10 hover:bg-parchment"
       >
-        <PanelRight aria-hidden="true" />
+        <ChartColumn aria-hidden="true" />
       </Button>
 
       <div
         data-slot="baris-chip"
-        // right-28 (112px) menyisakan ruang untuk toggle Panel Info dan kontrol
-        // zoom horizontal (dua tombol, lebar ~66px) agar baris chip yang
-        // membungkus tidak menimpanya di desktop sempit.
-        className="pointer-events-none absolute top-3 right-28 left-3 z-[500] flex flex-wrap items-center gap-1.5"
+        // right-32 (128px) menyisakan ruang untuk toggle Panel Info di right-3
+        // (32px + 12px) dan kontrol zoom horizontal di right-14 (lebar 66px,
+        // tepi kiri 122px dari kanan) agar baris chip yang membungkus tidak
+        // menimpanya, termasuk di desktop sempit dan ponsel.
+        className="pointer-events-none absolute top-3 right-32 left-3 z-[500] flex flex-wrap items-center gap-1.5"
       >
         <div
           role="group"

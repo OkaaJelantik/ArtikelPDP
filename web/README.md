@@ -334,20 +334,26 @@ adapter peta adalah satu-satunya seam.
 - Di desktop, **Panel Info** adalah tumpukan dua kartu mengambang terpisah di kanan peta (`PanelInfo`
   varian `mengambang`, lebar 320px), masing-masing ber-rounded, shadow, ring, dan header sendiri,
   dengan jarak (`gap-3`, 12px) di antara kartu **Recent** dan **Statistik**. Posisi atas tumpukan
-  dihitung dinamis agar selalu dimulai di bawah baris chip peta dan kontrol zoom peta
-  (`data-slot="baris-chip"` dan `data-slot="kontrol-peta"`), minimal 176px dari atas wadah peta
-  dengan celah 12px (`topPanelInfoDesktop` di `src/lib/panel-info.ts`); jarak kanan/bawah 12px.
-  Tumpukan dibatasi tinggi viewport dan dapat digulir bila kedua kartu tidak muat. Latar kartu
-  ivory semi-opak (`bg-ivory/95`) dengan `backdrop-blur-sm`.
+  dihitung dinamis agar selalu dimulai di bawah baris atas peta (`data-slot="baris-chip"` dan
+  `data-slot="kontrol-peta"`), minimal 56px dari atas wadah peta dengan celah 12px
+  (`topPanelInfoDesktop` di `src/lib/panel-info.ts`); jarak kanan/bawah 12px. Karena baris atas
+  kini satu garis, panel mulai dekat atas peta (sekitar 56–58px) di bawah chip, kontrol zoom, dan
+  toggle. Tumpukan dibatasi tinggi viewport dan tetap dapat digulir bila kedua kartu tidak muat,
+  tetapi scrollbar-nya disembunyikan lewat kelas `.tanpa-scrollbar` di `src/index.css`
+  (`scrollbar-width: none` dan `::-webkit-scrollbar { display: none }`) agar tampilan bersih. Latar
+  kartu ivory semi-opak (`bg-ivory/95`) dengan `backdrop-blur-sm`.
 - Hanya di desktop saat Panel Info mengambang terbuka (`data-panel-info-terbuka="true"`),
   atribusi kanan Leaflet dan catatan atribusi footer kiri disisihkan selebar panel lewat CSS
   `@media (min-width: 64rem)` yang memakai `--lebar-panel-info` (total 340px). Di ponsel Panel
   Info berupa bottom sheet dan area peta tidak menyisihkan margin kanan atribusi sehingga
-  atribusi Leaflet tetap terlihat di layar. Toggle ikon `PanelRight`
+  atribusi Leaflet tetap terlihat di layar. Toggle ikon analitik `ChartColumn`
   (`data-slot="toggle-panel-info"`, `aria-label` "Tampilkan/Sembunyikan Panel Info",
   `aria-pressed`) duduk di pojok kanan atas peta (`top-3 right-3`) dan membuka/menutup kedua kartu
   sekaligus. Kontrol zoom peta berupa dua tombol (`Plus`/`Minus`) yang disejajarkan horizontal
-  dalam satu baris (`data-slot="kontrol-zoom"`, `flex-row`) di `top-14 right-3`; tombol "Semua
+  dalam satu baris (`data-slot="kontrol-zoom"`, `flex-row`) di `top-3 right-14`, tepat di kiri
+  toggle sehingga chip, zoom, dan toggle berada pada satu garis atas. Baris chip
+  (`data-slot="baris-chip"`) memakai `top-3 left-3 right-32` (reservasi 128px) agar tidak menimpa
+  zoom/toggle di desktop sempit maupun ponsel; tombol "Semua
   Bali" sudah dihapus, sedangkan reset peta lewat `Escape`/sinyal tetap memanggil
   `tampilkanSeluruhBali`.
 - Kartu **Recent** punya header "Recent" dengan tombol collapse berupa ikon chevron
@@ -356,7 +362,8 @@ adapter peta adalah satu-satunya seam.
 - Di ponsel (sempit), Panel Info default **tertutup** dan toggle yang sama membukanya sebagai
   bottom sheet non-modal (`Sheet` `side="bottom"`, `showOverlay={false}`, tinggi
   `--tinggi-sheet-ponsel`) dengan `PanelInfo` varian `lembar`. Sheet menampilkan dua kartu terpisah
-  yang sama dengan gap dan dapat digulir di dalam sheet. Membuka Panel Info menutup bottom sheet
+  yang sama dengan gap dan dapat digulir di dalam sheet tanpa scrollbar terlihat (kelas
+  `.tanpa-scrollbar` yang sama). Membuka Panel Info menutup bottom sheet
   Panel Daftar dan sebaliknya (saling eksklusif); saat salah satu sheet terbuka, peta menyisihkan
   ruang `--tinggi-sheet-ponsel` dan bilah "Buka Panel Daftar" disembunyikan. Saat viewport
   berpindah antara desktop dan ponsel, status buka/tutup Panel Info kembali ke default tampilan
@@ -510,11 +517,12 @@ adapter peta adalah satu-satunya seam.
   `LABEL_TANPA_REGION`; diuji di `src/lib/statistik.test.ts`.
 - `src/lib/panel-info.ts` — logika tata letak Panel Info mengambang desktop
   (`LEBAR_PANEL_INFO`, `TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas tumpukan kartu
-  selalu di bawah baris chip dan kontrol zoom horizontal; `--lebar-panel-info` di `src/index.css`
+  selalu di bawah baris atas satu garis (chip, kontrol zoom horizontal, toggle), dengan top minimum
+  56px; `--lebar-panel-info` di `src/index.css`
   dipakai bersama lebar panel dan reservasi atribusi.
 - `src/lib/panel-info.test.ts` — memastikan posisi Panel Info tidak menimpa baris chip, kontrol
-  peta, maupun atribusi, serta reservasi kanan CSS hanya berlaku di desktop dan sejalan dengan
-  lebar panel.
+  peta, maupun atribusi, aturan `.tanpa-scrollbar`, serta reservasi kanan CSS hanya berlaku di
+  desktop dan sejalan dengan lebar panel.
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik (`area`, `kategori`,
   `mode`, `q`, `sort`, `parameterLain`).

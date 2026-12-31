@@ -32,9 +32,9 @@ describe('tata letak Panel Info desktop', () => {
         kiri: 12,
         atas: 12,
         kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
-        bawah: 12 + 56,
+        bawah: 12 + 62,
       },
-      kontrol: { kiri: 1024 - 56 - 440 - 78, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 90 },
+      kontrol: { kiri: 1024 - 56 - 440 - 122, atas: 12, kanan: 1024 - 56 - 440 - 56, bawah: 46 },
     },
     {
       nama: '1024px (chip 3 baris karena Area aktif)',
@@ -43,12 +43,12 @@ describe('tata letak Panel Info desktop', () => {
         kiri: 12,
         atas: 12,
         kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
-        bawah: 12 + 90,
+        bawah: 12 + 96,
       },
-      kontrol: { kiri: 1024 - 56 - 440 - 78, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 90 },
+      kontrol: { kiri: 1024 - 56 - 440 - 122, atas: 12, kanan: 1024 - 56 - 440 - 56, bawah: 46 },
     },
     {
-      nama: '1280px',
+      nama: '1280px (chip 1 baris)',
       lebarPeta: 1280 - 56 - 440,
       chip: {
         kiri: 12,
@@ -56,7 +56,7 @@ describe('tata letak Panel Info desktop', () => {
         kanan: 1280 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
         bawah: 12 + 28,
       },
-      kontrol: { kiri: 1280 - 56 - 440 - 78, atas: 56, kanan: 1280 - 56 - 440 - 12, bawah: 90 },
+      kontrol: { kiri: 1280 - 56 - 440 - 122, atas: 12, kanan: 1280 - 56 - 440 - 56, bawah: 46 },
     },
   ] as const
 
@@ -112,5 +112,19 @@ describe('tata letak Panel Info desktop', () => {
 
     // Reservasi 340px = 320px + 0.75rem (12px) + 0.5rem (8px).
     expect(RESERVASI_KANAN_PANEL_INFO).toBe(340)
+  })
+
+  it('baris atas satu garis: reservasi chip 128px dan top minimum 56px', () => {
+    expect(TOP_MIN_PANEL_INFO).toBe(56)
+    expect(RESERVASI_KANAN_BARIS_CHIP).toBe(128)
+    // Pada baris atas satu garis, panel mulai dekat atas (bawah kontrol + celah).
+    expect(topPanelInfoDesktop(46)).toBe(58)
+  })
+
+  it('menyembunyikan scrollbar Panel Info lewat CSS tanpa menghilangkan overflow', () => {
+    const css = readFileSync('src/index.css', 'utf8')
+    const aturan = css.match(/\.tanpa-scrollbar\s*\{([^}]*)\}/)?.[1]
+    expect(aturan).toContain('scrollbar-width: none')
+    expect(css).toMatch(/\.tanpa-scrollbar::-webkit-scrollbar\s*\{[^}]*display:\s*none/)
   })
 })
