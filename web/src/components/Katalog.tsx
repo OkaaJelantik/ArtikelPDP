@@ -158,7 +158,7 @@ export function Katalog({
         data-tampilan="sempit"
         className="flex h-dvh flex-col overflow-hidden bg-ivory text-basalt"
       >
-        <PanelNavigasi sempit />
+        <PanelNavigasi sempit diperbarui={data.diperbarui} dibuat={data.dibuat} />
         <main
           className={cn(
             'relative flex min-h-0 min-w-0 flex-1 flex-col',
@@ -237,7 +237,7 @@ export function Katalog({
       data-tampilan="lebar"
       className="flex h-dvh overflow-hidden bg-ivory text-basalt"
     >
-      <PanelNavigasi />
+      <PanelNavigasi diperbarui={data.diperbarui} dibuat={data.dibuat} />
       <main className="flex min-w-0 flex-1">
         {panelTerbuka ? panelDaftar('samping') : null}
         {elemenPeta}

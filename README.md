@@ -42,8 +42,13 @@ npm test                # node:test root (Seam 1: ekspor) + test web
 
 Data web (`web/src/data/artikel.json`) berisi field Artikel `id, kategori, judul, ringkasan,
 penulis, tanggal, lokasi, url` ditambah field nullable `titikLokasi` dan `region`, plus
-`dibuat`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. Ringkasan lengkap ada di
-[`web/README.md`](web/README.md).
+`dibuat`, `diperbarui`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. `diperbarui`
+adalah waktu database Artikel terakhir diperbarui (ISO 8601 UTC) dari timestamp
+`artikel.diperbarui` terbaru, dengan fallback ke `dibuat` bila tidak ada yang valid. Label
+**Last Updated** di **Panel Navigasi** menampilkan `diperbarui` (fallback `dibuat`) sebagai
+`<time dateTime>` terformat `id-ID` di zona `Asia/Makassar`; di desktop tampil di bawah panel
+kiri (berdampingan dengan `v1`), di ponsel ringkas di top bar, dan disembunyikan bila keduanya
+tidak valid. Ringkasan lengkap ada di [`web/README.md`](web/README.md).
 
 ## Publikasi ke Vercel
 

@@ -78,6 +78,51 @@ test('export-web menulis Artikel dan ringkasan ke JSON statis', (t) => {
   }]);
 });
 
+test('export-web menulis diperbarui dari timestamp artikel.diperbarui terbaru di database', (t) => {
+  const { dir, db } = buatDb([
+    artikel({ id: 1, judul: 'Artikel Lama', diperbarui: '2026-10-14 00:00:00' }),
+    artikel({ id: 2, judul: 'Artikel Baru', diperbarui: '2026-12-08 05:19:58' }),
+    artikel({ id: 3, judul: 'Artikel Tengah', diperbarui: '2026-11-23 06:28:48' }),
+  ]);
+  t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
+
+  const outFile = join(dir, 'artikel.json');
+  exportWeb(db, { outFile, geocoding: {}, wilayah: KOSONG });
+  const json = JSON.parse(readFileSync(outFile, 'utf8'));
+
+  assert.equal(json.diperbarui, '2026-12-08T05:19:58.000Z');
+  // Kontrak Artikel tidak berubah: field diperbarui tidak ditambahkan ke tiap Artikel.
+  for (const a of json.artikel) {
+    assert.equal(a.diperbarui, undefined);
+  }
+});
+
+test('export-web jatuh ke dibuat bila tidak ada timestamp artikel.diperbarui yang valid', (t) => {
+  const { dir, db } = buatDb([
+    artikel({ id: 1, judul: 'Artikel Tanpa Waktu', diperbarui: 'bukan-timestamp' }),
+    artikel({ id: 2, judul: 'Artikel Kosong', diperbarui: '' }),
+  ]);
+  t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
+
+  const outFile = join(dir, 'artikel.json');
+  exportWeb(db, { outFile, geocoding: {}, wilayah: KOSONG });
+  const json = JSON.parse(readFileSync(outFile, 'utf8'));
+
+  assert.equal(json.diperbarui, json.dibuat);
+  assert.ok(!Number.isNaN(Date.parse(json.diperbarui)));
+});
+
+test('export-web jatuh ke dibuat bila tabel artikel kosong', (t) => {
+  const { dir, db } = buatDb([]);
+  t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
+
+  const outFile = join(dir, 'artikel.json');
+  exportWeb(db, { outFile, geocoding: {}, wilayah: KOSONG });
+  const json = JSON.parse(readFileSync(outFile, 'utf8'));
+
+  assert.equal(json.diperbarui, json.dibuat);
+});
+
 test('export-web hanya mengekspor Artikel publish, urut tanggal terbaru, dan menghitung ringkasan', (t) => {
   const { dir, db } = buatDb([
     artikel({ id: 1, judul: 'Artikel Januari', tanggal: '2026-01-01' }),

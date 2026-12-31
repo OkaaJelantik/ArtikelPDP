@@ -26,6 +26,8 @@ export interface Artikel {
 
 export interface DataWeb {
   dibuat: string
+  /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC); opsional. */
+  diperbarui?: string
   totalArtikel: number
   denganTitikLokasi: number
   tanpaTitikLokasi: number

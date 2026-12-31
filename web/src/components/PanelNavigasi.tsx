@@ -1,14 +1,21 @@
 import { BookOpen, Flower2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
+import { pilihWaktuLastUpdated } from '@/lib/last-updated'
 
 export interface PanelNavigasiProps {
   /** true di layar sempit (< breakpoint `lg`): tampil sebagai top bar ringkas. */
   sempit?: boolean
+  /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC), dari DataWeb. */
+  diperbarui?: string | null
+  /** Waktu ekspor (ISO 8601 UTC); fallback bila `diperbarui` tidak valid. */
+  dibuat?: string | null
 }
 
 /** Panel Navigasi: panel kiri di desktop, top bar ringkas di layar sempit (v1). */
-export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
+export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavigasiProps) {
+  const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
+
   if (sempit) {
     return (
       <nav
@@ -33,6 +40,18 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
               Katalog Budaya Bali
             </span>
           </a>
+
+          {waktu ? (
+            <div
+              data-label="last-updated"
+              className="flex shrink-0 flex-col items-end leading-tight text-sidebar-muted-foreground"
+            >
+              <span className="text-[9px] font-medium">Last Updated</span>
+              <time dateTime={waktu.iso} className="text-[10px] whitespace-nowrap tabular-nums">
+                {waktu.teks}
+              </time>
+            </div>
+          ) : null}
 
           <Button
             asChild
@@ -84,7 +103,17 @@ export function PanelNavigasi({ sempit = false }: PanelNavigasiProps) {
         </a>
       </Button>
 
-      <span className="mt-auto text-[11px] font-medium text-sidebar-muted-foreground">v1</span>
+      <div className="mt-auto flex w-full flex-col items-center gap-1.5 text-center text-sidebar-muted-foreground">
+        {waktu ? (
+          <div data-label="last-updated" className="flex flex-col items-center gap-0.5">
+            <span className="text-[10px] leading-tight font-medium">Last Updated</span>
+            <time dateTime={waktu.iso} className="text-[10px] leading-tight tabular-nums break-words">
+              {waktu.teks}
+            </time>
+          </div>
+        ) : null}
+        <span className="text-[11px] font-medium">v1</span>
+      </div>
     </nav>
   )
 }

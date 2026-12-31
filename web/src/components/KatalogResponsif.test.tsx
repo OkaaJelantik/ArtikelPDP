@@ -35,11 +35,14 @@ const judulKartu = () =>
     .map((li) => within(li).getByText(/^Artikel /).textContent)
 
 /** Render Katalog dengan viewport sempit (ponsel) dan adapter peta palsu. */
-function renderPonsel(url: ReturnType<typeof buatAdapterUrl> = buatAdapterUrl()) {
+function renderPonsel(
+  url: ReturnType<typeof buatAdapterUrl> = buatAdapterUrl(),
+  data: typeof dataArea = dataArea,
+) {
   const viewport = buatAdapterViewport(true)
   render(
     <Katalog
-      data={dataArea}
+      data={data}
       adapterPeta={PetaPalsu}
       adapterUrl={url.adapter}
       adapterViewport={viewport.adapter}
@@ -75,6 +78,29 @@ describe('Katalog: tata letak ponsel dan bottom sheet Panel Daftar', () => {
     expect(within(nav).getByText('Katalog Budaya Bali')).toBeVisible()
     expect(within(nav).getByRole('link', { name: 'Artikel' })).toHaveAttribute('aria-current', 'page')
     expect(url.search()).toBe('')
+  })
+
+  it('menampilkan Last Updated ringkas di top bar ponsel tanpa membuka Panel Daftar', async () => {
+    const user = userEvent.setup()
+    renderPonsel(buatAdapterUrl(), {
+      ...dataArea,
+      diperbarui: '2026-12-08T05:19:58.000Z',
+    })
+
+    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
+    expect(nav).toHaveAttribute('data-tampilan', 'sempit')
+    expect(within(nav).getByText('Last Updated')).toBeVisible()
+    const waktu = nav.querySelector('time')
+    expect(waktu).toHaveAttribute('dateTime', '2026-12-08T05:19:58.000Z')
+    expect(waktu?.textContent).toBe('8 Des 2026, 13.19')
+    // Top bar tetap setinggi 48px (h-12).
+    expect(nav.querySelector(':scope > div')).toHaveClass('h-12')
+
+    // Menutup Panel Daftar tidak menyembunyikan label.
+    await user.click(screen.getByRole('button', { name: 'Tutup Panel Daftar' }))
+    expect(sheetPonsel()).not.toBeInTheDocument()
+    expect(within(nav).getByText('Last Updated')).toBeVisible()
+    expect(within(nav).getByText('8 Des 2026, 13.19')).toBeVisible()
   })
 
   it('AreaPeta tetap dirender di layar sempit (tidak lagi hidden lg:block)', () => {
