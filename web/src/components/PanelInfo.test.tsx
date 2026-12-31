@@ -1,0 +1,326 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Katalog } from '@/components/Katalog'
+import { AreaPeta } from '@/components/AreaPeta'
+import type { Artikel } from '@/types'
+import { pasangFetchBatas } from '@/test/fetch-batas'
+import { buatAdapterUrl } from '@/test/adapter-url-palsu'
+import { buatAdapterViewport } from '@/test/adapter-viewport-palsu'
+import { buatPetaPalsu } from '@/test/peta-palsu'
+import {
+  artikelBeduluPura,
+  artikelBeduluTradisi,
+  artikelLuarBaliPura,
+  artikelMasPura,
+  artikelUmumPura,
+  buatDataWeb,
+} from '@/test/fixtures'
+
+const dataArea = buatDataWeb([
+  artikelUmumPura,
+  artikelLuarBaliPura,
+  artikelBeduluPura,
+  artikelBeduluTradisi,
+  artikelMasPura,
+])
+
+const PetaPalsu = buatPetaPalsu()
+
+const panelInfo = () => screen.queryByRole('region', { name: 'Panel Info' })
+const toggleInfo = () =>
+  screen.getByRole('button', { name: /(Tampilkan|Sembunyikan) Panel Info/ })
+const dialogInfo = () => screen.queryByRole('dialog', { name: 'Panel Info' })
+
+function renderDesktop(
+  url = buatAdapterUrl(),
+  data: typeof dataArea = dataArea,
+) {
+  const viewport = buatAdapterViewport(false)
+  render(
+    <Katalog
+      data={data}
+      adapterPeta={PetaPalsu}
+      adapterUrl={url.adapter}
+      adapterViewport={viewport.adapter}
+    />,
+  )
+  return { url, viewport }
+}
+
+function renderPonsel(url = buatAdapterUrl()) {
+  const viewport = buatAdapterViewport(true)
+  render(
+    <Katalog
+      data={dataArea}
+      adapterPeta={PetaPalsu}
+      adapterUrl={url.adapter}
+      adapterViewport={viewport.adapter}
+    />,
+  )
+  return { url, viewport }
+}
+
+describe('Panel Info: toggle, default viewport, dan collapse', () => {
+  beforeEach(() => {
+    pasangFetchBatas()
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('desktop default terbuka; toggle menutup/membuka dengan aria-pressed dan label dinamis tanpa mengubah URL', async () => {
+    const user = userEvent.setup()
+    const { url } = renderDesktop()
+
+    expect(panelInfo()).toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'true')
+    expect(toggleInfo()).toHaveAccessibleName('Sembunyikan Panel Info')
+    expect(url.search()).toBe('')
+
+    await user.click(toggleInfo())
+    expect(panelInfo()).not.toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+    expect(toggleInfo()).toHaveAccessibleName('Tampilkan Panel Info')
+    expect(url.search()).toBe('')
+
+    await user.click(toggleInfo())
+    expect(panelInfo()).toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'true')
+    expect(url.search()).toBe('')
+  })
+
+  it('tombol collapse memakai ikon chevron, bukan X, dan menutup panel', async () => {
+    const user = userEvent.setup()
+    renderDesktop()
+
+    const panel = panelInfo()!
+    expect(panel.querySelector('.lucide-x')).toBeNull()
+
+    const collapse = within(panel).getByRole('button', { name: 'Tutup Panel Info' })
+    expect(collapse.querySelector('.lucide-chevron-right')).not.toBeNull()
+    expect(collapse.querySelector('.lucide-x')).toBeNull()
+
+    await user.click(collapse)
+    expect(panelInfo()).not.toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('ponsel default tertutup; dibuka sebagai bottom sheet dan collapse tetap chevron', async () => {
+    const user = userEvent.setup()
+    const { url } = renderPonsel()
+
+    expect(panelInfo()).not.toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+    expect(toggleInfo()).toHaveAccessibleName('Tampilkan Panel Info')
+
+    await user.click(toggleInfo())
+
+    const dialog = dialogInfo()
+    expect(dialog).toBeInTheDocument()
+    expect(dialog).toHaveAttribute('data-side', 'bottom')
+    expect(within(dialog!).getByRole('region', { name: 'Panel Info' })).toBeVisible()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'true')
+    expect(url.search()).toBe('')
+
+    const panel = within(dialog!).getByRole('region', { name: 'Panel Info' })
+    expect(panel.querySelector('.lucide-x')).toBeNull()
+    const collapse = within(dialog!).getByRole('button', { name: 'Tutup Panel Info' })
+    expect(collapse.querySelector('.lucide-chevron-right')).not.toBeNull()
+
+    await user.click(collapse)
+    expect(dialogInfo()).not.toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('mengubah viewport ke sempit menutup Panel Info dan kembali terbuka saat kembali desktop', async () => {
+    const { viewport, url } = renderDesktop()
+    expect(panelInfo()).toBeInTheDocument()
+
+    act(() => viewport.aturSempit(true))
+    await waitFor(() => expect(dialogInfo()).not.toBeInTheDocument())
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+
+    act(() => viewport.aturSempit(false))
+    await waitFor(() => expect(panelInfo()).toBeInTheDocument())
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'true')
+    expect(url.search()).toBe('')
+  })
+
+  it('Escape di ponsel menutup bottom sheet Panel Info terlebih dahulu', async () => {
+    const user = userEvent.setup()
+    const { url } = renderPonsel()
+
+    await user.click(toggleInfo())
+    expect(dialogInfo()).toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+    expect(dialogInfo()).not.toBeInTheDocument()
+    expect(url.search()).toBe('')
+
+    await user.click(toggleInfo())
+    await user.keyboard('{Escape}')
+    expect(dialogInfo()).not.toBeInTheDocument()
+  })
+})
+
+describe('Panel Info: tab Recent dan Statistik', () => {
+  beforeEach(() => {
+    pasangFetchBatas()
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('tab Recent default, role tab/tabpanel benar, maksimal 8 Artikel dan tautan tab baru', async () => {
+    const user = userEvent.setup()
+    const banyak: Artikel[] = Array.from({ length: 10 }, (_, i) => ({
+      ...artikelBeduluPura,
+      id: 100 + i,
+      judul: `Artikel Banyak ${i + 1}`,
+      tanggal: `2026-${String(i + 1).padStart(2, '0')}-01`,
+      region: null,
+    }))
+    const url = buatAdapterUrl()
+    renderDesktop(url, buatDataWeb(banyak))
+
+    const panel = panelInfo()!
+    const tablist = within(panel).getByRole('tablist', { name: 'Tab Panel Info' })
+    const tabRecent = within(tablist).getByRole('tab', { name: 'Recent' })
+    const tabStatistik = within(tablist).getByRole('tab', { name: 'Statistik' })
+    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
+    expect(tabStatistik).toHaveAttribute('aria-selected', 'false')
+
+    const panelRecent = within(panel).getByRole('tabpanel')
+    expect(panelRecent).toHaveAttribute('aria-labelledby', tabRecent.id)
+    const items = within(panelRecent).getAllByRole('listitem')
+    expect(items).toHaveLength(8)
+    expect(items[0]).toHaveTextContent('Artikel Banyak 10')
+    expect(items[7]).toHaveTextContent('Artikel Banyak 3')
+
+    const link = within(items[0]).getByRole('link', { name: /Artikel Banyak 10/ })
+    expect(link).toHaveAttribute('href', 'https://budayabali.com/id/artikel-bedulu-pura')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(within(items[0]).getByText('Bedulu, Gianyar')).toBeVisible()
+    expect(items[0].querySelector('time')).toHaveAttribute('dateTime', '2026-10-01')
+
+    await user.click(tabStatistik)
+    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
+    expect(tabRecent).toHaveAttribute('aria-selected', 'false')
+    expect(within(panel).getByRole('tabpanel')).toHaveAttribute('aria-labelledby', tabStatistik.id)
+    expect(url.search()).toBe('')
+  })
+
+  it('Recent dan Statistik mengikuti filter kategori, pencarian, dan Area aktif', async () => {
+    const user = userEvent.setup()
+    const url = buatAdapterUrl('?area=51.04.02.2007')
+    renderDesktop(url)
+
+    let panel = panelInfo()!
+    // Area Bedulu: hanya dua Artikel Bedulu.
+    expect(
+      within(panel)
+        .getAllByRole('listitem')
+        .map((li) => within(li).queryByRole('link')?.textContent),
+    ).toEqual([
+      expect.stringContaining('Artikel Bedulu Pura'),
+      expect.stringContaining('Artikel Bedulu Tradisi'),
+    ])
+
+    // Filter kategori Pura mempersempit Recent dan Statistik.
+    await user.click(screen.getByRole('button', { name: 'Filter kategori' }))
+    await user.click(screen.getByRole('menuitemcheckbox', { name: 'Pura' }))
+    await user.keyboard('{Escape}')
+
+    panel = panelInfo()!
+    expect(within(panel).getAllByRole('listitem')).toHaveLength(1)
+    expect(within(panel).getByRole('link', { name: /Artikel Bedulu Pura/ })).toBeVisible()
+
+    await user.click(within(panel).getByRole('tab', { name: 'Statistik' }))
+    const panelStatistik = within(panel).getByRole('tabpanel')
+    expect(within(panelStatistik).getByText('Total Artikel')).toBeVisible()
+    const kategori = within(panelStatistik).getByRole('region', {
+      name: 'Statistik per kategori',
+    })
+    expect(within(kategori).getByText('Pura')).toBeVisible()
+    expect(within(kategori).queryByText('Tradisi')).not.toBeInTheDocument()
+    // Nama kabupaten di-resolve dari index batas wilayah.
+    expect(await within(panelStatistik).findByText('Kabupaten Gianyar')).toBeVisible()
+    const kabupaten = within(panelStatistik).getByRole('region', {
+      name: 'Statistik per kabupaten',
+    })
+    expect(within(kabupaten).queryByText('Tanpa Region')).not.toBeInTheDocument()
+    expect(within(kabupaten).getByText('Kabupaten Gianyar').parentElement).toHaveTextContent('1')
+
+    // Hapus Area: semua Artikel Pura masuk, termasuk tanpa Region.
+    await user.click(screen.getByRole('button', { name: 'Hapus Area' }))
+    panel = panelInfo()!
+    const statistikBaru = within(panel).getByRole('tabpanel')
+    await waitFor(() =>
+      expect(within(statistikBaru).getByText('Tanpa Region')).toBeVisible(),
+    )
+    expect(
+      within(statistikBaru).getByText('Total Artikel').parentElement,
+    ).toHaveTextContent('4')
+  })
+
+  it('menampilkan empty state saat tidak ada Artikel cocok', async () => {
+    const user = userEvent.setup()
+    renderDesktop(buatAdapterUrl('?q=tidak-ada'))
+
+    const panel = panelInfo()!
+    expect(
+      within(panel).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
+    ).toBeVisible()
+
+    await user.click(within(panel).getByRole('tab', { name: 'Statistik' }))
+    const panelStatistik = within(panel).getByRole('tabpanel')
+    expect(
+      within(panelStatistik).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
+    ).toBeVisible()
+    expect(within(panelStatistik).getByText('Total Artikel')).toBeVisible()
+    expect(
+      within(panelStatistik)
+        .getAllByText('0')
+        .length,
+    ).toBeGreaterThan(0)
+  })
+})
+
+describe('Panel Info: toggle di AreaPeta', () => {
+  beforeEach(() => {
+    pasangFetchBatas()
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('menaruh toggle di pojok kanan atas tanpa menabrak kontrol peta lain', () => {
+    render(
+      <AreaPeta
+        area={null}
+        namaArea={null}
+        panelTerbuka
+        jumlahArtikelArea={0}
+        jumlahArtikelPerRegion={{}}
+        sinyalTampilkanSemuaBali={0}
+        onPilihRegion={() => {}}
+        onHapusArea={() => {}}
+        onBukaPanel={() => {}}
+      />,
+    )
+
+    const toggle = screen.getByRole('button', { name: 'Tampilkan Panel Info' })
+    expect(toggle).toHaveAttribute('data-slot', 'toggle-panel-info')
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    expect(toggle).toHaveClass('absolute', 'top-3', 'right-3')
+
+    const zoom = screen.getByRole('button', { name: 'Perbesar peta' })
+    const wadahZoom = zoom.closest('.absolute')
+    expect(wadahZoom).not.toBeNull()
+    expect(wadahZoom).toHaveClass('top-14', 'right-3')
+    expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
+    expect(screen.getByRole('group', { name: 'Level Area' })).toBeVisible()
+  })
+})

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { PanelLeftOpen, X } from 'lucide-react'
+import { PanelLeftOpen, PanelRight, X } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { PetaBali } from '@/components/peta/PetaBali'
@@ -33,6 +33,8 @@ export function AreaPeta({
   onLevelChange,
   modeSebaran = false,
   onModeSebaranChange,
+  panelInfoTerbuka = false,
+  onPanelInfoToggle,
   diperbarui,
   dibuat,
   jumlahArtikelArea,
@@ -84,6 +86,24 @@ export function AreaPeta({
         onBukaPanel={onBukaPanel}
         onPilihRegion={onPilihRegion}
       />
+
+      <Button
+        type="button"
+        variant="secondary"
+        size="icon"
+        data-slot="toggle-panel-info"
+        aria-label={
+          panelInfoTerbuka ? 'Sembunyikan Panel Info' : 'Tampilkan Panel Info'
+        }
+        aria-pressed={panelInfoTerbuka}
+        title={
+          panelInfoTerbuka ? 'Sembunyikan Panel Info' : 'Tampilkan Panel Info'
+        }
+        onClick={() => onPanelInfoToggle?.()}
+        className="pointer-events-auto absolute top-3 right-3 z-[600] bg-white shadow-md ring-1 ring-basalt/10 hover:bg-parchment"
+      >
+        <PanelRight aria-hidden="true" />
+      </Button>
 
       <div
         data-slot="baris-chip"

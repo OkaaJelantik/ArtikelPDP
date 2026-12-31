@@ -31,6 +31,10 @@ export interface PropsPetaAdapter {
   modeSebaran?: boolean
   /** Mengubah Mode Sebaran lewat chip "Mode Sebaran". */
   onModeSebaranChange?: (aktif: boolean) => void
+  /** Apakah Panel Info sedang terbuka (state lokal Katalog, bukan URL). */
+  panelInfoTerbuka?: boolean
+  /** Toggle buka/tutup Panel Info lewat ikon di pojok kanan atas peta. */
+  onPanelInfoToggle?: () => void
   /** Waktu database Artikel terakhir diperbarui (ISO 8601 UTC), dari DataWeb. */
   diperbarui?: string | null
   /** Waktu ekspor (ISO 8601 UTC); fallback bila `diperbarui` tidak valid. */

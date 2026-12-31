@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronUp, List } from 'lucide-react'
 import type { DataWeb } from '@/types'
 import {
@@ -25,6 +25,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/
 import { PanelNavigasi } from '@/components/PanelNavigasi'
 import { PanelDaftar } from '@/components/PanelDaftar'
 import { AreaPeta } from '@/components/AreaPeta'
+import { PanelInfo, type TabInfo } from '@/components/PanelInfo'
 
 export interface KatalogProps {
   /** Data dari `web/src/data/artikel.json`; test menginjeksi fixture lewat props ini. */
@@ -80,12 +81,25 @@ export function Katalog({
   const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
   // Buka/tutup Panel Daftar adalah state lokal, bukan bagian URL; default terbuka.
   const [panelTerbuka, setPanelTerbuka] = useState(true)
+  // Buka/tutup Panel Info dan tab aktif juga state lokal, bukan URL.
+  // Default: terbuka di desktop (`tampilan === 'lebar'`), tertutup di layar sempit.
+  const [panelInfoTerbuka, setPanelInfoTerbuka] = useState(() => !sempit)
+  const [tabInfo, setTabInfo] = useState<TabInfo>('recent')
+  const sempitSebelumnyaRef = useRef(sempit)
   // Level Area Pilihan lokal; bila Area aktif, levelnya mengikuti panjang kode Area di URL.
   const [levelPilihan, setLevelPilihan] = useState<LevelArea>('desa')
   // Sinyal reset tampilan peta ke seluruh Bali; dinaikkan saat Escape.
   const [sinyalTampilkanSemuaBali, setSinyalTampilkanSemuaBali] = useState(0)
   const namaArea = state.area ? (namaPerArea[state.area] ?? null) : null
   const levelArea = levelDariKodeArea(state.area) ?? levelPilihan
+
+  // Saat viewport berganti antara desktop dan ponsel, Panel Info kembali ke
+  // default tampilan baru (desktop terbuka, ponsel tertutup).
+  useEffect(() => {
+    if (sempitSebelumnyaRef.current === sempit) return
+    sempitSebelumnyaRef.current = sempit
+    setPanelInfoTerbuka(!sempit)
+  }, [sempit])
 
   useEffect(() => {
     const search = adapter.baca()
@@ -180,6 +194,10 @@ export function Katalog({
     function tanganiTombol(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
       if (diKontrolTeks(event.target)) return
+      if (sempit && panelInfoTerbuka) {
+        setPanelInfoTerbuka(false)
+        return
+      }
       if (sempit && panelTerbuka) {
         setPanelTerbuka(false)
         return
@@ -189,7 +207,7 @@ export function Katalog({
     }
     document.addEventListener('keydown', tanganiTombol)
     return () => document.removeEventListener('keydown', tanganiTombol)
-  }, [sempit, panelTerbuka, state, adapter])
+  }, [sempit, panelTerbuka, panelInfoTerbuka, state, adapter])
 
   const PetaInteraktif: AdapterPeta = adapterPeta ?? AreaPeta
   const elemenPeta = (
@@ -202,6 +220,8 @@ export function Katalog({
       onLevelChange={ubahLevelArea}
       modeSebaran={state.mode === 'sebaran'}
       onModeSebaranChange={(aktif) => perbarui({ mode: aktif ? 'sebaran' : null })}
+      panelInfoTerbuka={panelInfoTerbuka}
+      onPanelInfoToggle={() => setPanelInfoTerbuka((buka) => !buka)}
       diperbarui={data.diperbarui}
       dibuat={data.dibuat}
       jumlahArtikelArea={jumlahArtikelArea}
@@ -229,6 +249,18 @@ export function Katalog({
         onReset={() => perbarui(aksiAturUlangFilter(state))}
         onHapusAreaLihatSemua={() => perbarui(aksiHapusAreaLihatSemua(state))}
         onTutup={() => setPanelTerbuka(false)}
+        varian={varian}
+      />
+    )
+  }
+
+  function panelInfo(varian: 'mengambang' | 'lembar') {
+    return (
+      <PanelInfo
+        artikel={artikel}
+        tabAktif={tabInfo}
+        onTabChange={setTabInfo}
+        onTutup={() => setPanelInfoTerbuka(false)}
         varian={varian}
       />
     )
@@ -309,6 +341,27 @@ export function Katalog({
               {panelTerbuka ? panelDaftar('lembar') : null}
             </SheetContent>
           </Sheet>
+
+          <Sheet
+            open={panelInfoTerbuka}
+            onOpenChange={(buka) => setPanelInfoTerbuka(buka)}
+            modal={false}
+          >
+            <SheetContent
+              side="bottom"
+              showCloseButton={false}
+              showOverlay={false}
+              onOpenAutoFocus={(event) => event.preventDefault()}
+              onInteractOutside={(event) => event.preventDefault()}
+              className="gap-0 overflow-hidden rounded-t-2xl bg-ivory p-0 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(28,25,23,0.16)] data-[side=bottom]:h-[var(--tinggi-sheet-ponsel)] data-[side=bottom]:max-h-[calc(100dvh-3rem)]"
+            >
+              <SheetTitle className="sr-only">Panel Info</SheetTitle>
+              <SheetDescription className="sr-only">
+                Artikel terbaru dan statistik Artikel budaya Bali sesuai filter aktif.
+              </SheetDescription>
+              {panelInfoTerbuka ? panelInfo('lembar') : null}
+            </SheetContent>
+          </Sheet>
         </main>
       </div>
     )
@@ -322,7 +375,19 @@ export function Katalog({
       <PanelNavigasi />
       <main className="flex min-w-0 flex-1">
         {panelTerbuka ? panelDaftar('samping') : null}
-        {elemenPeta}
+        <div className="relative flex min-h-0 min-w-0 flex-1">
+          {elemenPeta}
+          {panelInfoTerbuka ? (
+            <div
+              data-slot="panel-info-mengambang"
+              className="pointer-events-none absolute top-14 right-3 bottom-3 z-[550] flex max-w-[calc(100%-1.5rem)] items-start justify-end"
+            >
+              <div className="pointer-events-auto flex max-h-full min-h-0">
+                {panelInfo('mengambang')}
+              </div>
+            </div>
+          ) : null}
+        </div>
       </main>
     </div>
   )

@@ -42,6 +42,8 @@ export function buatPetaPalsu(
     onLevelChange,
     modeSebaran = false,
     onModeSebaranChange,
+    panelInfoTerbuka = false,
+    onPanelInfoToggle,
     jumlahArtikelArea,
     jumlahArtikelPerRegion,
     sinyalTampilkanSemuaBali,
@@ -77,6 +79,17 @@ export function buatPetaPalsu(
           onClick={() => onModeSebaranChange?.(!modeSebaran)}
         >
           Mode Sebaran
+        </button>
+        <button
+          type="button"
+          data-slot="toggle-panel-info"
+          aria-pressed={panelInfoTerbuka}
+          aria-label={
+            panelInfoTerbuka ? 'Sembunyikan Panel Info' : 'Tampilkan Panel Info'
+          }
+          onClick={() => onPanelInfoToggle?.()}
+        >
+          {panelInfoTerbuka ? 'Sembunyikan Panel Info' : 'Tampilkan Panel Info'}
         </button>
         {region.map((r) => (
           <button
