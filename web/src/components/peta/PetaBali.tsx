@@ -18,6 +18,7 @@ import {
 import { kodeKabupatenDariArea } from '@/lib/area'
 import { centroidRegionDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
+import { pusatUntukCentroid, tinggiTertutupBawahPeta } from '@/lib/pusat-peta'
 import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
 
@@ -190,6 +191,62 @@ export function PetaBali({
     else if (hoverRef.current === properti.kode) bersihkanHover()
   }
 
+  /**
+   * Geser peta dengan animasi pan ke centroid luas Region (bukan tengah bbox),
+   * tanpa mengubah zoom. Di ponsel saat bottom sheet Panel Daftar terbuka,
+   * bagian peta yang tertutup sheet dikurangkan agar centroid tampil di tengah
+   * area peta yang terlihat di atas sheet.
+   */
+  function pusatkanKeRegion(koleksi: KoleksiBatas, kode: string) {
+    const peta = petaRef.current
+    const wadah = wadahRef.current
+    if (!peta || !wadah) return
+    const centroid = centroidRegionDariKoleksi(koleksi, kode)
+    if (!centroid) return
+    const ukuranPeta = peta.getSize()
+    if (ukuranPeta.x <= 0 || ukuranPeta.y <= 0) return
+
+    const kotakPeta = wadah.getBoundingClientRect()
+    const sheet = document.querySelector<HTMLElement>(
+      '[data-slot="sheet-content"][data-side="bottom"]',
+    )
+    const kotakSheet = sheet?.getBoundingClientRect() ?? null
+    const tinggiTertutupBawah = tinggiTertutupBawahPeta(
+      {
+        kiri: kotakPeta.left,
+        kanan: kotakPeta.right,
+        atas: kotakPeta.top,
+        bawah: kotakPeta.bottom,
+      },
+      kotakSheet
+        ? {
+            kiri: kotakSheet.left,
+            kanan: kotakSheet.right,
+            atas: kotakSheet.top,
+            bawah: kotakSheet.bottom,
+          }
+        : null,
+    )
+
+    const zoom = peta.getZoom()
+    const pusat = pusatUntukCentroid({
+      centroid,
+      ukuran: { lebar: ukuranPeta.x, tinggi: ukuranPeta.y },
+      tinggiTertutupBawah,
+      proyeksi: {
+        project: (titik) => {
+          const piksel = peta.project([titik.lat, titik.lng], zoom)
+          return { x: piksel.x, y: piksel.y }
+        },
+        unproject: (titik) => {
+          const latLng = peta.unproject(L.point(titik.x, titik.y), zoom)
+          return { lat: latLng.lat, lng: latLng.lng }
+        },
+      },
+    })
+    peta.panTo([pusat.lat, pusat.lng], { animate: true })
+  }
+
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
   // Di jsdom/lingkungan tanpa layout, peta tidak pernah dibuat.
   useEffect(() => {
@@ -300,6 +357,9 @@ export function PetaBali({
             layer.on('click', () => {
               const { kode, nama } = properti
               if (!kode) return
+              // Klik/tap Region selalu memusatkan peta, termasuk saat Region
+              // yang sama diklik untuk men-deselect Area.
+              pusatkanKeRegion(koleksi, kode)
               pilihRef.current?.({ kode, nama })
             })
             layer.on('mouseover', (event) => {

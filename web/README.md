@@ -162,6 +162,11 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   (`fill` + `stroke`) dan Panel Daftar langsung terfilter ke Artikel dengan
   `region.kode === area`. Hanya satu Area aktif; klik Region lain menggantikan, klik Region yang
   sama atau tombol "Hapus Area" menghapus Area (parameter `area` hilang dari URL).
+- Setiap klik/tap Region (termasuk klik Region aktif untuk men-deselect Area) memusatkan peta ke
+  centroid luas Region itu dengan animasi pan tanpa mengubah level zoom. Centroid dihitung dari
+  geometri batas kabupaten yang sudah dimuat, bukan tengah bbox; di ponsel saat bottom sheet Panel
+  Daftar terbuka, pusat mengacu pada area peta yang terlihat di atas sheet. Pemilihan/penggantian/
+  penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tidak berubah.
 - Area digabung dengan filter kategori, pencarian, dan sort (#4). Artikel tanpa `region` (termasuk
   "Bali (Umum)", `null`, atau luar Bali) hanya muncul saat tidak ada Area aktif. Saat Area aktif
   dan hasil kosong, empty state menjelaskan Area sebagai penyebab dan kontrol Area tetap tampil.
@@ -222,7 +227,10 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   ulang saat `area`/status panel berubah, saat Area dipulihkan dari URL (kabupaten Area ikut
   dimuat walau belum masuk viewport), dan saat file kabupaten baru selesai dimuat belakangan.
   Saat panel tertutup, PetaBali menampilkan Badge Area di centroid Region (overlay Leaflet) dan
-  memanggil `onBukaPanel` saat diklik.
+  memanggil `onBukaPanel` saat diklik. Handler `click` tiap polygon Region memanggil
+  `pusatkanKeRegion`: menghitung centroid luas Region lewat `centroidRegionDariKoleksi`, memperhitungkan
+  bagian peta yang tertutup bottom sheet ponsel, lalu `panTo` beranimasi ke target pada zoom yang
+  sama (klik Region aktif/deselect juga memusatkan peta).
 - **Hover Region & Label Region**: `PetaBali` memasang `mouseover`/`mousemove`/`mouseout` pada
   tiap polygon Region untuk memperbarui Region hover + koordinat kursor relatif wadah peta.
   Hanya pointer mouse yang memicu hover: pointer sentuh/pen dan mouse event kompatibilitas
@@ -241,6 +249,10 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - `src/lib/gaya-region.ts` — fungsi murni `gayaRegion({ kode, kodeHover, area, panelTerbuka })`
   penentu gaya Region (`normal`, `hover`, `area-aktif`) beserta konstanta warnanya; diuji tanpa
   Leaflet di `src/lib/gaya-region.test.ts`.
+- `src/lib/pusat-peta.ts` — logika murni pemusatan peta saat Region diklik:
+  `titikPusatTerlihat`, `pusatUntukCentroid` (target `panTo` agar centroid tampil di tengah area
+  terlihat tanpa mengubah zoom), dan `tinggiTertutupBawahPeta` (tinggi peta yang tertutup bottom
+  sheet); diuji tanpa Leaflet di `src/lib/pusat-peta.test.ts`.
 - `src/lib/batas-wilayah.ts` — tipe `index.json`, URL file batas, bbox, konstanta atribusi
   (`ATRIBUSI_BATAS`/`ATRIBUSI_OSM`) + helper HTML tautan untuk kontrol atribusi Leaflet.
 - `src/components/AtribusiPeta.tsx` — catatan atribusi footer panel peta (OCHA/BPS CC BY 3.0 IGO
@@ -289,6 +301,8 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
 - `src/lib/gaya-region.ts` — logika murni gaya Region (normal/hover/Area aktif, prioritas hover
   dan status panel) + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti
   kursor di peta.
+- `src/lib/pusat-peta.ts` — logika murni target pan beranimasi ke centroid Region (termasuk offset
+  area peta terlihat di atas bottom sheet ponsel).
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
 - `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
