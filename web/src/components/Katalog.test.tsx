@@ -254,6 +254,41 @@ describe('Katalog', () => {
   })
 })
 
+describe('Katalog: label Last Updated di Panel Navigasi', () => {
+  it('menampilkan Last Updated dari data.diperbarui sebagai <time dateTime> terformat WITA', () => {
+    renderKatalog({
+      data: { ...data, diperbarui: '2026-12-08T05:19:58.000Z' },
+    })
+
+    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
+    expect(within(nav).getByText('Last Updated')).toBeVisible()
+    const waktu = nav.querySelector('time')
+    expect(waktu).not.toBeNull()
+    expect(waktu).toHaveAttribute('dateTime', '2026-12-08T05:19:58.000Z')
+    expect(waktu?.textContent).toBe('8 Des 2026, 13.19')
+  })
+
+  it('jatuh ke data.dibuat bila data.diperbarui tidak ada', () => {
+    renderKatalog()
+
+    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
+    expect(within(nav).getByText('Last Updated')).toBeVisible()
+    const waktu = nav.querySelector('time')
+    expect(waktu).toHaveAttribute('dateTime', '2026-12-26T00:00:00.000Z')
+    expect(waktu?.textContent).toBe('26 Des 2026, 08.00')
+  })
+
+  it('menyembunyikan label bila diperbarui dan dibuat tidak valid', () => {
+    renderKatalog({
+      data: { ...data, diperbarui: 'bukan-tanggal', dibuat: 'juga-bukan-tanggal' },
+    })
+
+    const nav = screen.getByRole('navigation', { name: 'Panel Navigasi' })
+    expect(within(nav).queryByText('Last Updated')).not.toBeInTheDocument()
+    expect(nav.querySelector('time')).toBeNull()
+  })
+})
+
 afterEach(() => {
   window.history.replaceState({}, '', '/')
 })

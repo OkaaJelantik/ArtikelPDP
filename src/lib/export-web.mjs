@@ -6,6 +6,35 @@ import { bacaGeocoding, muatWilayah, regionUntukTitik } from './wilayah.mjs';
 
 export const DEFAULT_WEB_DATA_FILE = 'web/src/data/artikel.json';
 
+const POLA_SQLITE_UTC = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?$/;
+const POLA_ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+// Timestamp SQLite (UTC, mis. "2026-12-08 05:19:58") atau ISO 8601 → ISO UTC
+// ("2026-12-08T05:19:58.000Z"); null bila nilainya bukan timestamp valid.
+export function keIsoUtc(nilai) {
+  if (typeof nilai !== 'string') return null;
+  const teks = nilai.trim();
+  const sqlite = teks.match(POLA_SQLITE_UTC);
+  if (sqlite) {
+    const [, th, bl, hr, jm, mn, dt, pecahan = '0'] = sqlite;
+    const waktu = new Date(`${th}-${bl}-${hr}T${jm}:${mn}:${dt}.${pecahan.padEnd(3, '0')}Z`);
+    if (Number.isNaN(waktu.getTime())) return null;
+    if (
+      waktu.getUTCFullYear() !== Number(th) ||
+      waktu.getUTCMonth() + 1 !== Number(bl) ||
+      waktu.getUTCDate() !== Number(hr) ||
+      waktu.getUTCHours() !== Number(jm) ||
+      waktu.getUTCMinutes() !== Number(mn) ||
+      waktu.getUTCSeconds() !== Number(dt)
+    ) return null;
+    return waktu.toISOString();
+  }
+  if (!POLA_ISO_UTC.test(teks)) return null;
+  const waktu = new Date(teks);
+  if (Number.isNaN(waktu.getTime())) return null;
+  return waktu.toISOString();
+}
+
 // Status cache geocoding yang menghasilkan Titik Lokasi. `ambigu` dan `gagal`
 // sengaja tidak dipakai: nilai ambigu menunggu review manual.
 const STATUS_BERI_TITIK = new Set(['ok']);
@@ -56,8 +85,13 @@ export function exportWeb(
     };
   });
   const denganTitikLokasi = artikel.filter((a) => a.titikLokasi !== null).length;
+  const dibuat = new Date().toISOString();
+  // Waktu database Artikel terakhir diperbarui; fallback ke waktu ekspor.
+  const terbaru = db.prepare('SELECT MAX(diperbarui) AS terbaru FROM artikel').get();
+  const diperbarui = keIsoUtc(terbaru?.terbaru) ?? dibuat;
   const data = {
-    dibuat: new Date().toISOString(),
+    dibuat,
+    diperbarui,
     totalArtikel: artikel.length,
     denganTitikLokasi,
     tanpaTitikLokasi: artikel.length - denganTitikLokasi,

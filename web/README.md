@@ -43,6 +43,7 @@ di [`../README.md`](../README.md) bagian "Publikasi ke Vercel".
 ```jsonc
 {
   "dibuat": "2026-12-26T13:27:00.000Z",
+  "diperbarui": "2026-12-08T05:19:58.000Z",
   "totalArtikel": 1080,
   "denganTitikLokasi": 525,
   "tanpaTitikLokasi": 555,
@@ -72,6 +73,11 @@ di [`../README.md`](../README.md) bagian "Publikasi ke Vercel".
   cache berstatus `ok`. Tanpa `titikLokasi` selalu `region: null`.
 - Hanya Artikel `status = 'publish'` yang diekspor, urut tanggal terbaru lalu `id` terbesar.
 - `denganTitikLokasi`/`tanpaTitikLokasi` dihitung dari field `titikLokasi`.
+- `diperbarui` (opsional, ISO 8601 UTC) adalah waktu database Artikel terakhir diperbarui:
+  `export-web` mengambil timestamp `artikel.diperbarui` terbaru di tabel `artikel` (string UTC
+  SQLite seperti `2026-12-08 05:19:58` dikonversi menjadi `2026-12-08T05:19:58.000Z`), dan jatuh
+  ke nilai `dibuat` bila tidak ada timestamp yang valid. `dibuat` tetap waktu ekspor JSON
+  dijalankan. Tidak ada field `diperbarui` per Artikel dan kontrak Artikel lain tidak berubah.
 
 ## State & URL Katalog
 
@@ -164,6 +170,21 @@ adapter peta adalah satu-satunya seam.
   memakai `ink-muted`, dan cincin fokus memakai `terra`. Semua warna berasal dari token
   `sidebar-*` di `src/index.css` sehingga Panel Daftar, peta, dan komponen lain tidak berubah;
   kontrasnya diuji di `src/lib/tema-navigasi.test.ts`.
+
+## Last Updated di Panel Navigasi
+
+- **Panel Navigasi** menampilkan label teks `Last Updated` beserta elemen `<time dateTime>` berisi
+  timestamp `DataWeb.diperbarui`; bila `diperbarui` absen/tidak valid, UI jatuh ke `dibuat`, dan
+  bila keduanya tidak valid label tidak dirender sama sekali.
+- Timestamp diformat murni di klien dengan `Intl.DateTimeFormat('id-ID', …)` (tanggal + jam) di
+  zona waktu Bali `Asia/Makassar` (WITA), mis. `2026-12-08T05:19:58.000Z` menjadi
+  `8 Des 2026, 13.19`. Tidak ada panggilan jaringan atau database saat runtime; nilainya berasal
+  dari data statis yang di-commit. Logika murninya ada di `src/lib/last-updated.ts`
+  (`pilihWaktuLastUpdated`, `formatWaktuLastUpdated`) dan diuji di `src/lib/last-updated.test.ts`.
+- Di desktop label tampil di bagian bawah panel kiri (berdampingan dengan `v1`) dengan teks
+  terlihat; di ponsel tampil ringkas di top bar setinggi 48px (`h-12`) tanpa membuka Panel Daftar,
+  dan tetap terlihat saat Panel Daftar ditutup. Teks label selalu terlihat, bukan hanya `title`.
+  `Katalog` meneruskan `diperbarui`/`dibuat` dari `data` ke `PanelNavigasi` desktop dan ponsel.
 
 ## Area dan Region
 
@@ -299,7 +320,10 @@ adapter peta adalah satu-satunya seam.
   saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri desktop (logo "Budaya" + item "Artikel" aktif)
   atau top bar ringkas ponsel (judul "Katalog Budaya Bali" + item "Artikel" aktif); memakai token
-  `sidebar-*` berlatar `ivory` senada Panel Daftar.
+  `sidebar-*` berlatar `ivory` senada Panel Daftar dan menampilkan label `Last Updated` (lihat
+  bagian "Last Updated di Panel Navigasi").
+- `src/lib/last-updated.ts` — logika murni label Last Updated: memilih `diperbarui` lalu fallback
+  `dibuat`, memformat `id-ID` di `Asia/Makassar` ke `{ iso, teks }`, null bila tidak valid.
 - `src/lib/tema-navigasi.test.ts` — pemeriksaan rasio kontras WCAG AA token `sidebar-*` terhadap
   latar `ivory` (teks, item aktif, emblem, separator, cincin fokus) dan palet Panel Daftar.
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
