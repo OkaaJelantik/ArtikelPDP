@@ -18,6 +18,7 @@ import {
 import { kodeKabupatenDariArea } from '@/lib/area'
 import { centroidRegionDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
+import { targetZoomKlikRegion } from '@/lib/zoom-region'
 import {
   LabelRegion,
   type LabelRegionProps,
@@ -188,19 +189,29 @@ export function PetaBali({
   }
 
   /**
-   * Geser peta dengan animasi pan ke centroid luas Region (bukan tengah bbox),
-   * tanpa mengubah zoom. Di ponsel, wadah peta sudah disisihkan dari ruang
-   * bottom sheet Panel Daftar oleh padding `main` di Katalog, sehingga pusat
-   * wadah peta sama dengan pusat area peta yang terlihat di atas sheet.
+   * Geser peta dengan animasi ke centroid luas Region (bukan tengah bbox).
+   * Saat Region dipilih/diganti menjadi Area (`naikkanZoom`), peta sekaligus
+   * zoom in ringan lewat `targetZoomKlikRegion` dalam satu animasi `flyTo`;
+   * klik Region aktif untuk melepas Area hanya pan pada zoom yang sama.
+   * Di ponsel, wadah peta sudah disisihkan dari ruang bottom sheet Panel
+   * Daftar oleh padding `main` di Katalog, sehingga pusat wadah peta sama
+   * dengan pusat area peta yang terlihat di atas sheet.
    */
-  function pusatkanKeRegion(koleksi: KoleksiBatas, kode: string) {
+  function pusatkanKeRegion(koleksi: KoleksiBatas, kode: string, naikkanZoom: boolean) {
     const peta = petaRef.current
     if (!peta) return
     const centroid = centroidRegionDariKoleksi(koleksi, kode)
     if (!centroid) return
     const ukuranPeta = peta.getSize()
     if (ukuranPeta.x <= 0 || ukuranPeta.y <= 0) return
-    peta.panTo([centroid.lat, centroid.lng], { animate: true })
+    const tujuan: [number, number] = [centroid.lat, centroid.lng]
+    const zoomSaatIni = peta.getZoom()
+    const zoomTujuan = naikkanZoom ? targetZoomKlikRegion(zoomSaatIni) : zoomSaatIni
+    if (zoomTujuan === zoomSaatIni) {
+      peta.panTo(tujuan, { animate: true })
+    } else {
+      peta.flyTo(tujuan, zoomTujuan, { animate: true })
+    }
   }
 
   // Inisialisasi Leaflet ditunda sampai wadah punya ukuran (panel tampil).
@@ -313,9 +324,10 @@ export function PetaBali({
             layer.on('click', () => {
               const { kode, nama } = properti
               if (!kode) return
-              // Klik/tap Region selalu memusatkan peta, termasuk saat Region
-              // yang sama diklik untuk men-deselect Area.
-              pusatkanKeRegion(koleksi, kode)
+              // Klik/tap Region aktif (untuk men-deselect Area) tetap
+              // memusatkan peta tanpa mengubah zoom; memilih/mengganti Area
+              // memusatkan sekaligus zoom in ringan.
+              pusatkanKeRegion(koleksi, kode, areaRef.current !== kode)
               pilihRef.current?.({ kode, nama })
             })
             const perbaruiHover = (event: L.LeafletMouseEvent) => {

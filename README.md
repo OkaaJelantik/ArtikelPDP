@@ -152,13 +152,17 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   dibuka/ditutup, atau lapisan kabupaten dimuat ulang. Logika gaya ada di fungsi murni
   `web/src/lib/gaya-region.ts`; Label Region adalah komponen React presentasional
   `web/src/components/LabelRegion.tsx`, bukan tooltip bawaan Leaflet.
-- **Klik/tap Region & pemusatan peta**: setiap klik/tap polygon Region (termasuk Region yang sedang
-  aktif untuk men-deselect Area) menggerakkan peta dengan animasi pan sehingga centroid luas
-  Region (bukan tengah bbox) berada di tengah area peta yang terlihat, tanpa mengubah level zoom.
-  Pemilihan/penggantian/penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tetap
+- **Klik/tap Region & pemusatan peta**: setiap klik/tap polygon Region menggerakkan peta dengan
+  animasi sehingga centroid luas Region (bukan tengah bbox) berada di tengah area peta yang
+  terlihat. Memilih Region sebagai Area baru (atau menggantikan Area lain) sekaligus menaikkan zoom
+  secara ringan: naik maksimal 2 level dari zoom saat ini, dibatasi ceiling zoom 12, tidak pernah
+  zoom out, dan tidak berubah bila zoom saat ini sudah di atas ceiling — pan dan zoom terjadi dalam
+  satu animasi. Klik/tap Region aktif untuk melepas Area tetap memusatkan peta pada level zoom yang
+  sama. Pemilihan/penggantian/penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tetap
   berjalan seperti biasa. Di ponsel saat bottom sheet Panel Daftar terbuka, pusat mengacu pada area
   peta yang terlihat di atas sheet (wadah peta di ponsel sudah disisihkan di atas sheet oleh
-  padding `main` di `Katalog`). Centroid dihitung lewat `web/src/lib/centroid.ts`.
+  padding `main` di `Katalog`). Centroid dihitung lewat `web/src/lib/centroid.ts`; target zoom saat
+  klik lewat fungsi murni `targetZoomKlikRegion` di `web/src/lib/zoom-region.ts`.
 
 ## Aturan yang dipakai
 
