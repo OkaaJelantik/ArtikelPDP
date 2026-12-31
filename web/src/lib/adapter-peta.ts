@@ -27,7 +27,7 @@ export interface PropsPetaAdapter {
   levelArea?: LevelArea
   /** Mengubah level Area (desa/kecamatan/kabupaten) lewat chip level. */
   onLevelChange?: (level: LevelArea) => void
-  /** Apakah Mode Sebaran aktif (choropleth distribusi Artikel per wilayah). */
+  /** Apakah Mode Sebaran aktif (distribusi Artikel per wilayah). */
   modeSebaran?: boolean
   /** Mengubah Mode Sebaran lewat chip "Mode Sebaran". */
   onModeSebaranChange?: (aktif: boolean) => void

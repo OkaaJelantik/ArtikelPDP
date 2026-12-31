@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronRight, MapPin } from 'lucide-react'
 import type { Artikel } from '@/types'
 import { Badge } from '@/components/ui/badge'
@@ -8,7 +8,7 @@ import { formatTanggal, lokasiTampil, nadaKategori, type NadaKategori } from '@/
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 import {
   LABEL_TANPA_REGION,
-  ringkasanStatistik,
+  statistikKatalog,
 } from '@/lib/statistik'
 import { cn } from 'cn'
 
@@ -44,6 +44,8 @@ const ID_PANEL: Record<TabInfo, string> = {
   statistik: 'panel-info-statistik',
 }
 
+const URUTAN_TAB: readonly TabInfo[] = ['recent', 'statistik']
+
 /** Panel Info mengambang di kanan peta: tab Recent dan Statistik. */
 export function PanelInfo({
   artikel,
@@ -54,8 +56,9 @@ export function PanelInfo({
 }: PanelInfoProps) {
   const dalamLembar = varian === 'lembar'
   // Nama kabupaten di-resolve dari index batas wilayah saat tab Statistik dibuka.
-  // Bila index gagal dimuat, ringkasan memakai fallback "Kabupaten <kode>".
+  // Bila index gagal dimuat, Statistik memakai fallback "Kabupaten <kode>".
   const [index, setIndex] = useState<IndexBatas | null>(null)
+  const tabRef = useRef<Partial<Record<TabInfo, HTMLButtonElement | null>>>({})
 
   useEffect(() => {
     if (tabAktif !== 'statistik' || index) return
@@ -73,11 +76,32 @@ export function PanelInfo({
   }, [tabAktif, index])
 
   const statistik = useMemo(
-    () => ringkasanStatistik(artikel, index),
+    () => statistikKatalog(artikel, index),
     [artikel, index],
   )
 
   const kosong = artikel.length === 0
+
+  function tanganiNavigasiTab(
+    event: KeyboardEvent<HTMLButtonElement>,
+    tab: TabInfo,
+  ) {
+    const posisi = URUTAN_TAB.indexOf(tab)
+    let tujuan: TabInfo | null = null
+    if (event.key === 'ArrowRight') {
+      tujuan = URUTAN_TAB[(posisi + 1) % URUTAN_TAB.length]
+    } else if (event.key === 'ArrowLeft') {
+      tujuan = URUTAN_TAB[(posisi - 1 + URUTAN_TAB.length) % URUTAN_TAB.length]
+    } else if (event.key === 'Home') {
+      tujuan = URUTAN_TAB[0]
+    } else if (event.key === 'End') {
+      tujuan = URUTAN_TAB[URUTAN_TAB.length - 1]
+    }
+    if (!tujuan) return
+    event.preventDefault()
+    onTabChange(tujuan)
+    tabRef.current[tujuan]?.focus()
+  }
 
   return (
     <section
@@ -125,7 +149,7 @@ export function PanelInfo({
         aria-label="Tab Panel Info"
         className="mx-4 mt-3 flex shrink-0 items-center gap-0.5 rounded-lg bg-parchment p-0.5"
       >
-        {(['recent', 'statistik'] as const).map((tab) => {
+        {URUTAN_TAB.map((tab) => {
           const aktif = tabAktif === tab
           const label = tab === 'recent' ? 'Recent' : 'Statistik'
           return (
@@ -133,11 +157,15 @@ export function PanelInfo({
               key={tab}
               type="button"
               role="tab"
+              ref={(el) => {
+                tabRef.current[tab] = el
+              }}
               id={ID_TAB[tab]}
               aria-selected={aktif}
               aria-controls={ID_PANEL[tab]}
               tabIndex={aktif ? 0 : -1}
               onClick={() => onTabChange(tab)}
+              onKeyDown={(event) => tanganiNavigasiTab(event, tab)}
               className={cn(
                 'flex-1 rounded-md px-2 py-1.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-terra/50',
                 aktif

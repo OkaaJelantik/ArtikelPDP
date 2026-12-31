@@ -87,23 +87,27 @@ State Katalog disimpan di query string agar tautan bisa dibagikan dan refresh/ba
 | --- | --- | --- |
 | `area` | kode Kemendagri, mis. `51.04.02.2007` (desa), `51.04.02` (kecamatan), `51.04` (kabupaten) | Kode wilayah yang dipilih sebagai Area aktif pada Level Area tertentu. Hanya satu Area; tanpa `area` berarti tidak ada Area. |
 | `kategori` | `Pura,Tradisi` | Chip kategori terpilih (multi-pilih, OR antar chip). Kategori yang tampil hanya yang ada di data, urut jumlah lalu nama A–Z. |
+| `mode` | `sebaran` | Mode Sebaran aktif: peta mewarnai setiap Region menurut jumlah Artikel yang cocok dengan filter kategori + pencarian (agregasi sesuai Level Area aktif). Tanpa `mode` (default), peta tampil biasa. |
 | `q` | teks bebas | Pencarian tidak peka huruf besar-kecil pada judul dan ringkasan Artikel. |
 | `sort` | `terbaru` \| `terlama` \| `judul` | Urutan daftar; `judul` memakai locale `id-ID`. Default `terbaru`. |
 
-Bentuk kanonik: `?area=51.04.02.2007&kategori=Pura,Tradisi&q=...&sort=judul` (`area` lebih dulu,
-lalu `kategori`, `q`, `sort`). Nilai default tidak ditulis ke URL (`area` kosong, `sort=terbaru`,
-`q` kosong, tanpa kategori) dan `sort` tak dikenal diabaikan. Saat halaman dibuka dengan URL
-non-kanonik, Katalog menulis ulang dengan `replaceState`. Perubahan Area, chip kategori, dan sort
-memakai `pushState`, sedangkan mengetik/menghapus pencarian memakai `replaceState` agar riwayat
-tidak dipenuhi tiap ketikan; `popstate` memulihkan state. Kategori diurutkan A–Z di URL.
+Bentuk kanonik: `?area=51.04.02.2007&kategori=Pura,Tradisi&mode=sebaran&q=...&sort=judul` (`area`
+lebih dulu, lalu `kategori`, `mode`, `q`, `sort`). Nilai default tidak ditulis ke URL (`area`
+kosong, tanpa kategori, `mode` bukan `sebaran`, `q` kosong, `sort=terbaru`); `sort` dan `mode` tak
+dikenal diabaikan. Saat halaman dibuka dengan URL non-kanonik, Katalog menulis ulang dengan
+`replaceState`. Perubahan Area, chip kategori, toggle Mode Sebaran, dan sort memakai `pushState`,
+sedangkan mengetik/menghapus pencarian memakai `replaceState` agar riwayat tidak dipenuhi tiap
+ketikan; `popstate` memulihkan state. Kategori diurutkan A–Z di URL.
 Kode `area` yang bentuknya bukan kode Kemendagri valid (mis. `?area=abc`) diabaikan dan dibuang dari
 URL kanonik. Kode berformat valid yang tidak dikenal datanya (mis. `?area=51.99.99.9999`) tetap
 dianggap Area aktif: daftar kosong dengan empty state, nama Region jatuh ke kode, dan Area dapat
 dihapus — tidak pernah membuat aplikasi gagal. Parameter URL lain dipertahankan apa adanya setelah
-keempat parameter kanonik.
+kelima parameter kanonik.
 
 Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal `Katalog`
 (default terbuka) sehingga refresh selalu mengembalikan panel terbuka, sedangkan `area` tetap di URL.
+Status buka/tutup Panel Info dan tab aktifnya (Recent/Statistik) juga state lokal `Katalog`, bukan
+URL; defaultnya terbuka di desktop dan tertutup di ponsel.
 
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
@@ -134,9 +138,12 @@ adapter peta adalah satu-satunya seam.
   shadcn `Sheet` (`side="bottom"`, `modal={false}`, `showOverlay={false}`), default terbuka.
   Sheet bukan modal: peta di atasnya tetap terlihat dan bisa di-tap/di-zoom saat sheet terbuka;
   interaksi di luar sheet tidak menutupnya (tutup lewat tombol `aria-label` "Tutup Panel Daftar"
-  di header Panel Daftar, atau Escape). Saat sheet terbuka, `Escape` hanya menutup sheet dan
-  **Area** tetap aktif; saat sheet sudah tertutup, `Escape` melepas **Area** dan mengembalikan
-  peta ke seluruh Bali seperti di desktop. Tinggi sheet dan ruang yang disisihkan peta sama-sama
+  di header Panel Daftar, atau Escape). Di ponsel, bottom sheet Panel Daftar dan Panel Info saling
+  eksklusif: membuka salah satunya menutup yang lain, dan bilah "Buka Panel Daftar" hanya tampil
+  saat keduanya tertutup. Saat sheet Panel Daftar terbuka, `Escape` hanya menutup sheet itu dan
+  **Area** tetap aktif; bila Panel Info terbuka, `Escape` menutup Panel Info; saat semua sheet
+  tertutup, `Escape` melepas **Area** dan mengembalikan peta ke seluruh Bali seperti di desktop.
+  Tinggi sheet dan ruang yang disisihkan peta sama-sama
   memakai variabel CSS `--tinggi-sheet-ponsel` (62dvh, maks 560px) sehingga atlas Bali dan atribusi
   Leaflet tetap di area peta yang terlihat; saat panel tertutup peta menyisihkan ruang untuk bilah
   bawah (`--tinggi-bilah-buka`).
@@ -166,18 +173,24 @@ adapter peta adalah satu-satunya seam.
   tata letak tanpa kehilangan state Area/filter/panel.
 - **Warna Panel Navigasi**: panel kiri desktop dan top bar ponsel memakai latar `ivory`
   (`#FAF8F4`) senada Panel Daftar, bukan hijau laut `segara`. Teks memakai `basalt` (`#1C1917`)
-  dan teks sekunder `ink-muted` (`#5E574F`). Emblem dan ikon "Artikel" aktif memakai aksen terakota
-  `terra` (`#B44B2A`) dengan ikon putih `#FFFFFF`; item "Artikel" aktif berlatar `parchment`
-  (`#F2EDE4`) dengan ikon `terra` dan ring `#8A8178`; nama emblem/item tersedia lewat `title`
-  dan `aria-label`, dan cincin fokus memakai `terra`. Semua warna berasal dari token
-  `sidebar-*` di `src/index.css` sehingga Panel Daftar, peta, dan komponen lain tidak berubah;
-  kontrasnya diuji di `src/lib/tema-navigasi.test.ts`.
+  dan teks sekunder `ink-muted` (`#5E574F`). Item "Artikel" aktif berlatar `parchment`
+  (`#F2EDE4`) dengan ikon terakota `terra` dan ring `#8A8178`; nama item tersedia lewat `title`
+  dan `aria-label`, dan cincin fokus item memakai `terra`. **Brand** (emblem `Flower2` di panel
+  kiri dan di top bar ponsel, beserta teks "Katalog Budaya Bali" di top bar ponsel) memakai palet
+  coklat: latar coklat muda, ikon/teks coklat tua, dan ring coklat muda yang kontrasnya memenuhi
+  WCAG AA non-teks. Brand bersifat **non-interaktif**: bukan tautan/tombol, tidak bisa difokus atau
+  diklik, tanpa `hover:`/`cursor-pointer`; hanya item "Artikel" yang menjadi link navigasi. Semua
+  warna Panel Navigasi berasal dari token `sidebar-*` di `src/index.css`; brand memakai token
+  `sidebar-brand` (latar), `sidebar-brand-foreground` (ikon/teks), dan `sidebar-brand-border`
+  (ring), sehingga Panel Daftar, peta, dan komponen lain tidak berubah. Kontrasnya diuji di
+  `src/lib/tema-navigasi.test.ts` dan perilaku brand di `src/components/PanelNavigasi.test.tsx`.
 
 ## Last Updated di Baris Chip Peta
 
 - `Last Updated` tampil sebagai chip tersendiri (`LastUpdatedChip`, pill putih ber-ring, satu
-  baris horizontal) di dalam baris chip overlay peta (`data-slot="baris-chip"`) bersama chip
-  level Area, chip Area aktif, tombol Hapus Area, dan chip jumlah desa/kelurahan. Semua chip
+  baris horizontal) di dalam baris chip overlay peta (`data-slot="baris-chip"`) bersama wadah
+  segmented Level Area, chip Mode Sebaran, chip Area aktif, tombol Hapus Area, dan chip jumlah
+  desa/kelurahan. Semua chip
   memakai tinggi, padding, radius pill, dan tipografi `11px` yang sama serta disusun
   horizontal dengan `flex-wrap` di kiri atas peta (tidak bertumpuk vertikal).
   Chip berisi label teks `Last Updated` beserta elemen `<time dateTime>` timestamp
@@ -213,12 +226,14 @@ adapter peta adalah satu-satunya seam.
 - Area tetap tersimpan saat Panel Daftar dibuka-tutup, berganti lewat klik Region lain, atau
   dihapus lewat tombol hapus / aksi empty state; `?area` tidak ikut berubah hanya karena panel
   ditutup atau dibuka.
-- Menekan `Escape` (di desktop, atau di ponsel saat sheet Panel Daftar tertutup) melepas Area
+- Menekan `Escape` (di desktop, atau di ponsel saat kedua bottom sheet tertutup) melepas Area
   aktif lewat jalur yang sama dengan "Hapus Area": hanya parameter `area` yang hilang dari URL
   (kategori/pencarian/sort/parameter lain dipertahankan), highlight Area dan Badge Area hilang,
   dan peta diminta kembali ke tampilan seluruh Bali lewat sinyal `sinyalTampilkanSemuaBali` (sama
   seperti tombol "Semua Bali", juga saat tidak ada Area). Shortcut diabaikan saat fokus berada di
-  input/pencarian/textarea/select/contenteditable.
+  input/pencarian/textarea/select/contenteditable. Di ponsel, bila Panel Info terbuka, `Escape`
+  menutup Panel Info; bila sheet Panel Daftar terbuka, `Escape` menutup sheet itu dan Area tetap
+  aktif (kedua bottom sheet saling eksklusif).
 - Nama Region untuk tampilan di-resolve dari data batas, bukan dari daftar Artikel: 4 digit awal
   kode desa menentukan file kabupaten (`51.04.02.2007` → `5104.geojson`), lalu nama diambil dari
   fitur `kode` tersebut. Resolusi ini berjalan di `Katalog` terpisah dari kesiapan Leaflet,
@@ -259,9 +274,13 @@ adapter peta adalah satu-satunya seam.
 
 ## Level Area (desa/kecamatan/kabupaten)
 
-- Chip level (`role="group"` "Level Area": **Desa**, **Kecamatan**, **Kabupaten**) tampil di overlay
-  kiri atas peta (`AreaPeta`/`PetaBali`) dan meneruskan `levelArea`/`onLevelChange` lewat
-  `PropsPetaAdapter`. Saat Area aktif, level diturunkan dari panjang kode `area` di URL.
+- Ketiga chip level (**Desa**, **Kecamatan**, **Kabupaten**) dibungkus satu wadah segmented control
+  (`role="group"` "Level Area", `data-slot="segmented-level"`, latar putih, ring, bayangan, dan
+  padding `p-0.5`) di overlay kiri atas peta (`AreaPeta`), bukan tiga chip terpisah. Tiap tombol
+  level memakai `aria-pressed` dan `title` "Pilih Area level <Level>"; chip Mode Sebaran tetap
+  berada di luar wadah segmented, begitu pula chip Area aktif/Hapus Area. Wadah meneruskan
+  `levelArea`/`onLevelChange` lewat `PropsPetaAdapter`. Saat Area aktif, level diturunkan dari
+  panjang kode `area` di URL.
 - Mengklik polygon Region pada level Desa memilih Region itu; pada level Kecamatan memilih
   kecamatan pemilik polygon (`51.04.02`); pada level Kabupaten memilih kabupaten/kota (`51.04`).
   `filterArtikel` meloloskan semua Artikel yang `region.kode`-nya sama dengan Area atau berawalan
@@ -276,6 +295,75 @@ adapter peta adalah satu-satunya seam.
 - Nama Area level kecamatan diambil dari properti `kecamatan` fitur batas, level kabupaten dari
   `kabupaten`/index; logika murninya ada di `src/lib/area.ts` (`LevelArea`, `levelDariKodeArea`,
   `kodeAreaPadaLevel`, `areaMencakupKode`, `pilihWilayahDariProperti`).
+
+## Mode Sebaran
+
+- Chip **Mode Sebaran** (`data-slot="toggle-sebaran"`, `aria-pressed`) tampil di baris chip peta
+  di luar wadah segmented Level Area. Menyalakannya menulis `?mode=sebaran` ke URL kanonik dan
+  mematikannya menghapus parameter `mode`; perubahan memakai `pushState`, dan back/forward
+  memulihkan state dari URL. Default mati tidak menulis `mode` ke URL.
+- Saat aktif, peta menjadi choropleth: fill setiap polygon Region diwarnai menurut jumlah Artikel
+  yang cocok dengan filter kategori + pencarian aktif (`hitungArtikelPerRegion`, tanpa memfilter
+  Area aktif), diagregasi sesuai Level Area aktif (`agregasiSebaran`: level Desa memakai jumlah per
+  Region; level Kecamatan/Kabupaten menjumlahkan Region di bawahnya). Sebaran selalu mencakup
+  seluruh Bali; Area aktif tidak membatasi warna/fill. Area aktif dan hover hanya menegaskan
+  stroke (Area aktif tetap stroke terakota; hover stroke gelap).
+- Region tanpa Artikel cocok memakai fill netral (`WARNA_SEBARAN_NETRAL`, sama dengan fill normal
+  peta `GAYA_REGION_NORMAL.fillColor`); wilayah berartikel
+  memakai gradasi coklat terang ke coklat tua (`WARNA_SEBARAN_TERANG` → `WARNA_SEBARAN_GELAP`) yang
+  dinormalisasi terhadap jumlah maksimum wilayah, dengan fill lebih pekat daripada wilayah netral.
+  Nilai di atas maksimum di-clamp ke ujung gelap.
+- Legenda (`data-slot="legenda-sebaran"`, `aria-label="Legenda Mode Sebaran"`) tampil di kiri bawah
+  peta hanya saat Mode Sebaran aktif dan `pointer-events-none`: judul `Sebaran Artikel · <Level
+  Area>`, kotak netral untuk 0 Artikel lalu gradasi terang → gelap untuk wilayah berartikel, label
+  `0 Artikel` sampai `<maksimum> Artikel`, atau `0 Artikel` saat tidak ada Artikel cocok. Di desktop
+  legenda berada di atas catatan atribusi (`bottom-20`), di ponsel diangkat ke `bottom-12` agar
+  tidak menimpa atribusi Leaflet kanan bawah.
+- Logika murni ada di `src/lib/sebaran.ts` (`agregasiSebaran`, `jumlahWilayahSebaran`,
+  `warnaSebaran`, konstanta `WARNA_SEBARAN_*`); prioritas gaya Region di
+  `src/lib/gaya-region.ts` (`sebaran` pada `gayaRegion`). Diuji di `src/lib/sebaran.test.ts` dan
+  `src/components/ModeSebaran.test.tsx`.
+
+## Panel Info (Recent & Statistik)
+
+- Di desktop, **Panel Info** adalah panel mengambang di kanan peta (`PanelInfo` varian
+  `mengambang`, lebar 320px, latar `ivory`) dan default **terbuka**. Posisi atasnya dihitung
+  dinamis agar selalu dimulai di bawah baris chip peta dan tumpukan kontrol peta
+  (`data-slot="baris-chip"` dan `data-slot="kontrol-peta"`), minimal 176px dari atas wadah peta
+  dengan celah 12px (`topPanelInfoDesktop` di `src/lib/panel-info.ts`); jarak kanan/bawah 12px.
+  Saat Panel Info terbuka, atribusi kanan Leaflet dan catatan atribusi footer kiri disisihkan
+  selebar panel lewat CSS `data-panel-info-terbuka`. Toggle ikon `PanelRight`
+  (`data-slot="toggle-panel-info"`, `aria-label` "Tampilkan/Sembunyikan Panel Info",
+  `aria-pressed`) duduk di pojok kanan atas peta (`top-3 right-3`); kontrol zoom peta turun ke
+  `top-14 right-3` agar tidak bertabrakan.
+- Panel punya tombol collapse berupa ikon chevron (`ChevronRight`, `aria-label`/`title` "Tutup
+  Panel Info"), bukan ikon `X`; menekannya menutup panel dan mengubah toggle menjadi "Tampilkan
+  Panel Info".
+- Di ponsel (sempit), Panel Info default **tertutup** dan toggle yang sama membukanya sebagai
+  bottom sheet non-modal (`Sheet` `side="bottom"`, `showOverlay={false}`, tinggi
+  `--tinggi-sheet-ponsel`) dengan `PanelInfo` varian `lembar`. Membuka Panel Info menutup bottom
+  sheet Panel Daftar dan sebaliknya (saling eksklusif); saat salah satu sheet terbuka, peta
+  menyisihkan ruang `--tinggi-sheet-ponsel` dan bilah "Buka Panel Daftar" disembunyikan. Saat
+  viewport berpindah antara desktop dan ponsel, status buka/tutup Panel Info kembali ke default
+  tampilan baru, sedangkan `area` dan filter di URL tidak berubah.
+- Panel berisi dua tab: **Recent** (default) dan **Statistik** (`role="tablist"` "Tab Panel Info",
+  `role="tab"`/`tabpanel`, navigasi keyboard ArrowLeft/ArrowRight/Home/End). Isinya mengikuti
+  kumpulan Artikel yang sudah tersaring kategori + pencarian + Area aktif (sama dengan daftar
+  Panel Daftar; sort tidak mengubah angka statistik, Recent mengurutkan sendiri dari tanggal
+  terbaru lalu `id` terbesar). Saat tidak ada Artikel cocok, kedua tab menampilkan pesan kosong;
+  tab Statistik tetap menampilkan Total Artikel 0.
+- Tab Recent menampilkan maksimal 8 Artikel terbaru (`MAKS_RECENT`), berupa daftar kartu/tautan
+  ke budayabali.com (tab baru) berisi judul, chip kategori, tanggal, dan Lokasi.
+- Tab Statistik menampilkan Total Artikel, Per Kategori (bar per kategori, urut jumlah lalu nama),
+  dan Per Kabupaten/Kota (dari prefix 4 digit kode Region; nama diambil dari `index.json` batas
+  wilayah, fallback `Kabupaten <kode>`), lalu baris **Tanpa Region** (`LABEL_TANPA_REGION`) untuk
+  Artikel tanpa Region atau dengan kode Region yang tidak bisa dipetakan. Tanpa Region dihitung
+  terpisah dan hanya tampil bila jumlahnya > 0. Index batas wilayah dimuat saat tab Statistik
+  dibuka.
+- Buka/tutup Panel Info dan tab aktif adalah state lokal `Katalog`, bukan URL. Logika murninya ada
+  di `src/lib/statistik.ts` (`statistikKatalog`, `MAKS_RECENT`, `LABEL_TANPA_REGION`), tata letak
+  panel di `src/lib/panel-info.ts`, dan komponennya di `src/components/PanelInfo.tsx`; diuji di
+  `src/lib/statistik.test.ts`, `src/lib/panel-info.test.ts`, dan `src/components/PanelInfo.test.tsx`.
 
 ## Peta & batas wilayah
 
@@ -344,17 +432,31 @@ adapter peta adalah satu-satunya seam.
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
   `data`, `adapterPeta`, `adapterUrl`, dan `adapterViewport` lewat props, serta
-  menyimpan state lokal buka/tutup panel. Di sempit merender top bar, peta, bilah "Buka Panel
-  Daftar", dan Sheet non-modal; di desktop merender panel samping. Panel Daftar hanya dirender
-  saat terbuka.
+  menyimpan state lokal buka/tutup Panel Daftar, buka/tutup Panel Info, tab aktif Panel Info, dan
+  pilihan Level Area. Di sempit merender top bar, peta, bilah "Buka Panel Daftar", dan Sheet
+  non-modal untuk Panel Daftar serta Panel Info; di desktop merender panel samping, peta, dan
+  Panel Info mengambang. Panel Daftar/Panel Info hanya dirender saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri desktop collapsed ikon-saja selebar 56px (logo
-  dan item "Artikel" aktif tanpa teks terlihat; nama lewat `aria-label`/`title`) atau top bar
-  ringkas ponsel (judul "Katalog Budaya Bali" + item "Artikel" aktif); memakai token
-  `sidebar-*` berlatar `ivory` senada Panel Daftar.
+  brand coklat non-interaktif dan item "Artikel" aktif tanpa teks terlihat; nama lewat
+  `aria-label`/`title`) atau top bar ringkas ponsel (emblem + judul "Katalog Budaya Bali" sebagai
+  teks non-klik, plus item "Artikel" aktif); memakai token `sidebar-*` berlatar `ivory` senada
+  Panel Daftar dan token brand coklat untuk emblem/teks brand.
+- `src/components/PanelNavigasi.test.tsx` — memastikan brand coklat non-interaktif (bukan
+  link/tombol, tanpa `hover:`/`cursor-pointer`) dan hanya item "Artikel" yang menjadi link.
+- `src/components/PanelInfo.tsx` — panel kanan mengambang / isi bottom sheet ponsel dengan tab
+  Recent dan Statistik, tombol collapse chevron, dan daftar/ringkasan dari `src/lib/statistik.ts`.
+- `src/components/PanelInfo.test.tsx` — menguji default buka/tutup per viewport, toggle pojok kanan
+  atas, collapse chevron, isi tab Recent/Statistik, Tanpa Region, navigasi keyboard tab, sheet
+  ponsel yang saling eksklusif, dan urutan `Escape` di ponsel.
+- `src/components/ModeSebaran.test.tsx` — menguji state `mode=sebaran` di URL kanonik, back/forward,
+  toggle chip, legenda, dan perubahan agregasi saat Level Area berganti.
+- `src/components/AreaPeta.test.tsx` — menguji wadah segmented Level Area (tiga chip dalam satu
+  grup, `aria-pressed`, dan Mode Sebaran tetap di luar wadah).
 - `src/lib/last-updated.ts` — logika murni label Last Updated: memilih `diperbarui` lalu fallback
   `dibuat`, memformat `id-ID` di `Asia/Makassar` ke `{ iso, teks }`, null bila tidak valid.
 - `src/lib/tema-navigasi.test.ts` — pemeriksaan rasio kontras WCAG AA token `sidebar-*` terhadap
-  latar `ivory` (teks, item aktif, emblem, separator, cincin fokus) dan palet Panel Daftar.
+  latar `ivory` (teks, item aktif, emblem/brand coklat, separator, cincin fokus) dan palet Panel
+  Daftar.
 - `src/components/PanelDaftar.tsx` — daftar kartu Artikel yang bisa digulir + empty state + tombol
   tutup panel; varian `samping` (desktop) atau `lembar` (isi bottom sheet ponsel).
 - `src/components/FilterKatalog.tsx` — dropdown kategori multi-pilih dengan checkbox
@@ -383,10 +485,22 @@ adapter peta adalah satu-satunya seam.
   ceiling `CEILING_ZOOM_KLIK_REGION = 12`): naik maksimal 2 level, dibatasi ceiling, tidak pernah
   zoom out.
 - `src/lib/gaya-region.ts` — logika murni gaya Region (normal/hover/Area aktif, prioritas hover
-  dan status panel) + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti
-  kursor di peta.
+  dan status panel, serta fill Mode Sebaran dengan Area aktif/hover yang hanya menegaskan stroke)
+  + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti kursor di peta.
+- `src/lib/sebaran.ts` — logika murni Mode Sebaran: `agregasiSebaran` per Level Area,
+  `jumlahWilayahSebaran` untuk polygon Region, `warnaSebaran` (gradasi coklat dengan clamp), dan
+  konstanta `WARNA_SEBARAN_NETRAL/TERANG/GELAP`; diuji di `src/lib/sebaran.test.ts`.
+- `src/lib/statistik.ts` — logika murni Panel Info: `statistikKatalog` (total, per kategori,
+  per kabupaten/kota, `tanpaRegion`, maksimal `MAKS_RECENT` Artikel Recent) dan
+  `LABEL_TANPA_REGION`; diuji di `src/lib/statistik.test.ts`.
+- `src/lib/panel-info.ts` — logika tata letak Panel Info mengambang desktop
+  (`TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas panel selalu di bawah baris chip
+  dan kontrol peta.
+- `src/lib/panel-info.test.ts` — memastikan posisi Panel Info tidak menimpa baris chip, kontrol
+  peta, maupun atribusi, dan reservasi kanan CSS sejalan dengan lebar panel.
 - `src/lib/panel-daftar.ts` — logika murni aksi empty state dan hitungan Badge Area.
-- `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik.
+- `src/lib/state-url.ts` — logika murni parse/serialisasi state URL kanonik (`area`, `kategori`,
+  `mode`, `q`, `sort`, `parameterLain`).
 - `src/lib/adapter-url.ts` — adapter URL/history browser (`baca`/`tulis`/`langgan`).
 - `src/lib/adapter-viewport.ts` — seam viewport: `AdapterViewport`, `adapterViewportBrowser`
   (matchMedia), `useSempit`.
@@ -405,4 +519,4 @@ adapter peta adalah satu-satunya seam.
 Tema "Lontar & Peta" (lihat `prototypes/worker-1/DESIGN-NOTES.md`) diterapkan sebagai token
 Tailwind/shadcn di `src/index.css` (basalt, ivory, parchment, terra, terra-light, segara,
 segara-dark, map-*); Panel Navigasi memetakan token `sidebar-*` ke palet senada Panel Daftar
-(latar `ivory`).
+(latar `ivory`) plus token brand coklat untuk emblem/teks brand.

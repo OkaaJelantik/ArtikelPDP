@@ -561,7 +561,10 @@ export function PetaBali({
       ) : null}
 
       {/* Mulai di bawah tombol toggle Panel Info (top-3 right-3) agar tidak menabrak. */}
-      <div className="pointer-events-none absolute top-14 right-3 z-[500] flex flex-col items-end gap-1.5">
+      <div
+        data-slot="kontrol-peta"
+        className="pointer-events-none absolute top-14 right-3 z-[500] flex flex-col items-end gap-1.5"
+      >
         <div className="pointer-events-auto flex flex-col overflow-hidden rounded-lg border border-basalt/10 bg-white shadow-md">
           <Button
             type="button"

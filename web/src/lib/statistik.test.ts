@@ -4,7 +4,7 @@ import type { IndexBatas } from '@/lib/batas-wilayah'
 import {
   LABEL_TANPA_REGION,
   MAKS_RECENT,
-  ringkasanStatistik,
+  statistikKatalog,
 } from '@/lib/statistik'
 import {
   artikelBeduluPura,
@@ -54,7 +54,7 @@ function artikelUji(id: number, tanggal: string | null, ekstra: Partial<Artikel>
   }
 }
 
-describe('ringkasanStatistik', () => {
+describe('statistikKatalog', () => {
   it('menghitung total, per kategori, dan per kabupaten dari prefix kode Region', () => {
     const data = [
       artikelUmumPura,
@@ -63,7 +63,7 @@ describe('ringkasanStatistik', () => {
       artikelBeduluTradisi,
       artikelMasPura,
     ]
-    const hasil = ringkasanStatistik(data, indexContoh)
+    const hasil = statistikKatalog(data, indexContoh)
 
     expect(hasil.total).toBe(5)
     expect(hasil.perKategori).toEqual([
@@ -90,7 +90,7 @@ describe('ringkasanStatistik', () => {
       }),
       artikelUji(4, '2026-01-04', { region: null }),
     ]
-    const hasil = ringkasanStatistik(data, indexContoh)
+    const hasil = statistikKatalog(data, indexContoh)
 
     expect(hasil.perKabupaten).toEqual([
       { kode: '5104', nama: 'Kabupaten Gianyar', jumlah: 2 },
@@ -101,7 +101,7 @@ describe('ringkasanStatistik', () => {
 
   it('memakai fallback nama Kabupaten <kode> saat index tidak tersedia', () => {
     const data = [artikelBeduluPura, artikelBeduluTradisi]
-    const hasil = ringkasanStatistik(data)
+    const hasil = statistikKatalog(data)
     expect(hasil.perKabupaten).toEqual([
       { kode: '5104', nama: 'Kabupaten 5104', jumlah: 2 },
     ])
@@ -111,7 +111,7 @@ describe('ringkasanStatistik', () => {
     const data = [
       artikelUji(1, '2026-01-01', { region: { kode: 'bukan-kode', nama: 'X' } }),
     ]
-    const hasil = ringkasanStatistik(data, indexContoh)
+    const hasil = statistikKatalog(data, indexContoh)
     expect(hasil.perKabupaten).toEqual([])
     expect(hasil.tanpaRegion).toBe(1)
   })
@@ -129,7 +129,7 @@ describe('ringkasanStatistik', () => {
       artikelUji(9, '2026-06-01'),
       artikelUji(10, '2025-12-01'),
     ]
-    const hasil = ringkasanStatistik(data)
+    const hasil = statistikKatalog(data)
 
     expect(hasil.recent).toHaveLength(MAKS_RECENT)
     expect(hasil.recent.map((a) => a.id)).toEqual([7, 9, 4, 8, 5, 2, 3, 6])
@@ -137,8 +137,8 @@ describe('ringkasanStatistik', () => {
     expect(hasil.recent[4].id).toBe(5)
   })
 
-  it('mengembalikan ringkasan kosong untuk kumpulan Artikel kosong', () => {
-    const hasil = ringkasanStatistik([])
+  it('mengembalikan Statistik Katalog kosong untuk kumpulan Artikel kosong', () => {
+    const hasil = statistikKatalog([])
     expect(hasil).toEqual({
       total: 0,
       perKategori: [],

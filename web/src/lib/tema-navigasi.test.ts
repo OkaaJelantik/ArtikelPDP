@@ -76,6 +76,18 @@ describe('token tema Panel Navigasi', () => {
     expect(token['--sidebar-accent-foreground']).toBe(token['--terra-dark'])
   })
 
+  it('branding memakai token sidebar-brand coklat, bukan warna hex mentah di komponen', () => {
+    expect(token['--sidebar-brand']).toBe('#F2E4D4')
+    expect(token['--sidebar-brand-foreground']).toBe('#6B4423')
+    expect(token['--sidebar-brand-border']).toBe('#D8C0A8')
+    // Rona coklat: komponen merah (R) dan hijau (G) lebih besar dari biru (B).
+    for (const nama of ['--sidebar-brand', '--sidebar-brand-foreground', '--sidebar-brand-border']) {
+      const { r, g, b } = uraiWarna(token[nama])
+      expect(r).toBeGreaterThan(b)
+      expect(g).toBeGreaterThan(b)
+    }
+  })
+
   it('teks dan item "Artikel" aktif memenuhi kontras WCAG AA (≥ 4.5:1)', () => {
     expect(kontras('--sidebar-foreground', '--sidebar')).toBeGreaterThanOrEqual(4.5)
     expect(kontras('--sidebar-muted-foreground', '--sidebar')).toBeGreaterThanOrEqual(4.5)
@@ -90,5 +102,11 @@ describe('token tema Panel Navigasi', () => {
     expect(kontras('--sidebar-border', '--sidebar')).toBeGreaterThanOrEqual(3)
     expect(kontras('--sidebar-border', '--sidebar-accent')).toBeGreaterThanOrEqual(3)
     expect(kontras('--sidebar-ring', '--sidebar')).toBeGreaterThanOrEqual(3)
+  })
+
+  it('emblem branding coklat memenuhi kontras WCAG AA (≥ 4.5:1)', () => {
+    expect(kontras('--sidebar-brand-foreground', '--sidebar-brand')).toBeGreaterThanOrEqual(4.5)
+    // Cincin brand tetap terbaca terhadap latar sidebar ivory.
+    expect(kontras('--sidebar-brand-border', '--sidebar')).toBeGreaterThanOrEqual(1.2)
   })
 })

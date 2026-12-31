@@ -7,6 +7,7 @@ import {
   jumlahWilayahSebaran,
   warnaSebaran,
 } from '@/lib/sebaran'
+import { GAYA_REGION_NORMAL } from '@/lib/gaya-region'
 
 const jumlahPerRegion = {
   '51.04.02.2007': 5,
@@ -69,6 +70,10 @@ describe('jumlah wilayah sebaran untuk polygon Region', () => {
 })
 
 describe('warna gradasi sebaran', () => {
+  it('memakai ulang warna fill normal peta untuk netral', () => {
+    expect(WARNA_SEBARAN_NETRAL).toBe(GAYA_REGION_NORMAL.fillColor)
+  })
+
   it('memakai warna netral untuk 0 Artikel dan skala 0/0', () => {
     expect(warnaSebaran(0, 5)).toBe(WARNA_SEBARAN_NETRAL)
     expect(warnaSebaran(0, 0)).toBe(WARNA_SEBARAN_NETRAL)

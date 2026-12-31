@@ -67,6 +67,10 @@
     --sidebar-accent-foreground: var(--terra-dark);
     --sidebar-border: #8A8178;
     --sidebar-ring: var(--terra);
+    /* Branding non-interaktif di Panel Navigasi: coklat muda dengan ikon coklat tua. */
+    --sidebar-brand: #F2E4D4;
+    --sidebar-brand-foreground: #6B4423;
+    --sidebar-brand-border: #D8C0A8;
 }
 
 @theme inline {
@@ -99,6 +103,9 @@
     --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar: var(--sidebar);
+    --color-sidebar-brand: var(--sidebar-brand);
+    --color-sidebar-brand-foreground: var(--sidebar-brand-foreground);
+    --color-sidebar-brand-border: var(--sidebar-brand-border);
     --color-chart-5: var(--chart-5);
     --color-chart-4: var(--chart-4);
     --color-chart-3: var(--chart-3);
@@ -159,4 +166,14 @@
 [data-slot="scroll-area-viewport"] > div[role="presentation"] {
     display: block !important;
     min-width: 0 !important;
+}
+
+/* Saat Panel Info mengambang di kanan peta terbuka, sisihkan atribusi kanan
+   Leaflet dan catatan atribusi kiri agar tidak tertutup panel (lebar 320px +
+   jarak tepi 0.75rem + celah 0.5rem). */
+[data-slot="slot-peta"][data-panel-info-terbuka="true"] .leaflet-control-attribution {
+    margin-right: calc(320px + 0.75rem + 0.5rem);
+}
+[data-slot="slot-peta"][data-panel-info-terbuka="true"] [data-slot="atribusi-footer"] {
+    padding-right: calc(320px + 0.75rem + 0.5rem);
 }

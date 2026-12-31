@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  GAYA_REGION_HOVER,
   GAYA_SEBARAN_FILL_OPACITY,
   GAYA_SEBARAN_NETRAL_FILL_OPACITY,
   gayaRegion,
@@ -171,6 +172,7 @@ describe('gaya Region pada Mode Sebaran', () => {
     expect(hover.fillColor).toBe(sebaran.warna)
     expect(hover.fillOpacity).toBe(GAYA_SEBARAN_FILL_OPACITY)
     expect(hover.color).not.toBe(NORMAL.color)
+    expect(hover.color).toBe(GAYA_REGION_HOVER.color)
     expect(hover.weight).toBeGreaterThan(NORMAL.weight)
     expect(hover.color).not.toBe(AREA_AKTIF.color)
   })

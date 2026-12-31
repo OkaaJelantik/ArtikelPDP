@@ -19,9 +19,11 @@ describe.each([
     expect(nav).toHaveAttribute('data-tampilan', tampilan)
 
     const brand = emblem(nav)
-    // Warna coklat eksplisit pada latar dan ikon.
-    expect(brand.className).toMatch(/#F2E4D4/)
-    expect(brand.className).toMatch(/#6B4423/)
+    // Warna coklat memakai token tema sidebar-brand (bukan hex mentah).
+    expect(brand.className).toContain('bg-sidebar-brand')
+    expect(brand.className).toContain('text-sidebar-brand-foreground')
+    expect(brand.className).toContain('ring-sidebar-brand-border')
+    expect(brand.className).not.toMatch(/#[0-9a-f]{3,8}/i)
     expect(brand.className).not.toMatch(/sidebar-primary/)
 
     // Branding bukan link/tombol dan tidak bisa difokus atau diklik.

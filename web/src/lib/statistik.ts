@@ -17,7 +17,7 @@ export interface KabupatenCount {
   jumlah: number
 }
 
-export interface RingkasanStatistik {
+export interface StatistikKatalog {
   total: number
   perKategori: KategoriCount[]
   perKabupaten: KabupatenCount[]
@@ -36,7 +36,7 @@ function namaKabupaten(kode: string, index: IndexBatas | null | undefined): stri
 }
 
 /**
- * Ringkasan murni dari kumpulan Artikel tersaring:
+ * Statistik Katalog murni dari kumpulan Artikel tersaring:
  * - `total` jumlah seluruh Artikel;
  * - `perKategori` jumlah per kategori (kategori kosong dilewati, urut jumlah lalu nama);
  * - `perKabupaten` jumlah per kabupaten/kota dari prefix 4 digit kode Region,
@@ -44,10 +44,10 @@ function namaKabupaten(kode: string, index: IndexBatas | null | undefined): stri
  * - `tanpaRegion` Artikel tanpa Region dihitung terpisah;
  * - `recent` maksimal 8 Artikel, urut `tanggal` terbaru lalu `id` terbesar.
  */
-export function ringkasanStatistik(
+export function statistikKatalog(
   artikel: readonly Artikel[],
   index?: IndexBatas | null,
-): RingkasanStatistik {
+): StatistikKatalog {
   const hitungKabupaten = new Map<string, number>()
   let tanpaRegion = 0
 

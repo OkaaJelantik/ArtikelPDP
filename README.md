@@ -30,6 +30,9 @@ node src/cli.mjs cats
 Aplikasi web statis (Vite + React + TypeScript + Tailwind + shadcn/ui) ada di `web/` dan memuat
 `web/src/data/artikel.json` saat build (ADR-0002). Alurnya: crawl lokal → ekspor → commit → push
 `main` → Vercel redeploy. Tidak ada database atau panggilan jaringan saat build.
+Katalog mendukung Area pada tiga Level Area (desa/kecamatan/kabupaten), Mode Sebaran
+(`?mode=sebaran`, choropleth per Region), dan Panel Info dengan tab Recent/Statistik; detail
+perilaku dan kontrak URL ada di [`web/README.md`](web/README.md).
 
 ```bash
 npm run export:web      # node src/cli.mjs export-web → web/src/data/artikel.json
@@ -45,19 +48,23 @@ penulis, tanggal, lokasi, url` ditambah field nullable `titikLokasi` dan `region
 `dibuat`, `diperbarui`, `totalArtikel`, `denganTitikLokasi`, `tanpaTitikLokasi`. `diperbarui`
 adalah waktu database Artikel terakhir diperbarui (ISO 8601 UTC) dari timestamp
 `artikel.diperbarui` terbaru, dengan fallback ke `dibuat` bila tidak ada yang valid. Label
-**Last Updated** tampil sebagai chip di baris chip peta (bersama chip level Area dan chip
-informasi lain) yang menampilkan `diperbarui` (fallback `dibuat`) sebagai `<time dateTime>`
-terformat `id-ID` di zona `Asia/Makassar`, dan disembunyikan bila keduanya tidak valid.
+**Last Updated** tampil sebagai chip di baris chip peta (bersama kelompok chip Level Area, chip
+Mode Sebaran, dan informasi lain) yang menampilkan `diperbarui` (fallback `dibuat`) sebagai
+`<time dateTime>` terformat `id-ID` di zona `Asia/Makassar`, dan disembunyikan bila keduanya tidak
+valid.
 Ringkasan lengkap ada di [`web/README.md`](web/README.md).
 
 ### Aturan desain
 
 - Token tema "Lontar & Peta" ada di `web/src/index.css` (basalt, ivory, parchment, terra,
-  terra-dark, terra-light, segara, map-*).
+  terra-dark, terra-light, segara, map-*, serta token `sidebar-*` termasuk `sidebar-brand*` untuk
+  Panel Navigasi).
 - **Panel Navigasi** (panel kiri desktop yang collapsed ikon-saja selebar 56px dan top bar
   ponsel) memakai palet `sidebar-*` senada **Panel Daftar** (ivory): latar `ivory`, teks
-  `basalt`, teks sekunder `ink-muted`, aksen `terra`/`terra-dark`/`parchment`/putih, dengan
-  kontras WCAG AA (≥ 4.5:1 teks, ≥ 3:1 non-teks).
+  `basalt`, teks sekunder `ink-muted`, aksen `terra`/`terra-dark`/`parchment`/putih, dan brand
+  coklat (emblem serta teks "Katalog Budaya Bali") yang non-interaktif — bukan tautan/tombol dan
+  tidak bisa diklik; hanya item "Artikel" yang menjadi link navigasi. Kontras memenuhi WCAG AA
+  (≥ 4.5:1 teks, ≥ 3:1 non-teks).
 - **Panel Daftar**, peta, dan komponen lain tidak memakai palet `sidebar-*` dan tidak berubah
   warnanya. Kontras palet diuji di `web/src/lib/tema-navigasi.test.ts`; detail aturan ada di
   [`web/README.md`](web/README.md).
@@ -185,12 +192,14 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
   klik lewat fungsi murni `targetZoomKlikRegion` di `web/src/lib/zoom-region.ts`.
 - **Escape melepas Area & kembali ke seluruh Bali**: menekan `Escape` melepas Area aktif lewat
   jalur yang sama dengan tombol "Hapus Area" (parameter `area` hilang dari URL; kategori,
-  pencarian, sort, dan parameter lain dipertahankan) lalu mengembalikan peta ke tampilan seluruh
-  Bali dengan `fitBounds` yang sama seperti tombol "Semua Bali", juga saat tidak ada Area aktif.
-  Shortcut diabaikan saat fokus berada di input/pencarian/textarea/select/contenteditable. Di
-  ponsel saat bottom sheet Panel Daftar terbuka, `Escape` hanya menutup sheet dan Area tetap
-  aktif; saat sheet tertutup `Escape` melepas Area. Katalog meneruskan sinyal reset tampilan
-  lewat prop adapter `sinyalTampilkanSemuaBali` ke `AreaPeta`/`PetaBali`.
+  pencarian, mode, sort, dan parameter lain dipertahankan) lalu mengembalikan peta ke tampilan
+  seluruh Bali dengan `fitBounds` yang sama seperti tombol "Semua Bali", juga saat tidak ada Area
+  aktif. Shortcut diabaikan saat fokus berada di input/pencarian/textarea/select/contenteditable.
+  Di ponsel, bila bottom sheet Panel Info terbuka `Escape` menutupnya; bila bottom sheet Panel
+  Daftar terbuka `Escape` menutup sheet itu (Area tetap aktif). Kedua bottom sheet saling
+  eksklusif; saat semuanya tertutup `Escape` melepas Area.
+  Katalog meneruskan sinyal reset tampilan lewat prop adapter `sinyalTampilkanSemuaBali` ke
+  `AreaPeta`/`PetaBali`.
 
 ## Aturan yang dipakai
 

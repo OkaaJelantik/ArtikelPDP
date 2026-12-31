@@ -1,7 +1,8 @@
 import { kodeAreaPadaLevel, type LevelArea } from '@/lib/area'
+import { GAYA_REGION_NORMAL } from '@/lib/gaya-region'
 
 /** Warna netral Region tanpa Artikel pada Mode Sebaran (sama dengan fill normal peta). */
-export const WARNA_SEBARAN_NETRAL = '#F4F0E7'
+export const WARNA_SEBARAN_NETRAL: string = GAYA_REGION_NORMAL.fillColor
 /** Ujung terang gradasi sebaran (coklat muda). */
 export const WARNA_SEBARAN_TERANG = '#E2C7A4'
 /** Ujung gelap gradasi sebaran (coklat tua). */

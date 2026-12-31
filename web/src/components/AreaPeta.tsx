@@ -70,6 +70,7 @@ export function AreaPeta({
     <section
       aria-label="Area Peta"
       data-slot="slot-peta"
+      data-panel-info-terbuka={panelInfoTerbuka ? 'true' : 'false'}
       className="relative isolate min-h-0 min-w-0 flex-1 overflow-hidden bg-map-sea"
     >
       <PetaBali
@@ -225,8 +226,9 @@ export function AreaPeta({
           aria-label="Legenda Mode Sebaran"
           className={cn(
             'pointer-events-none absolute left-3 z-[500] max-w-[calc(100%-6rem)] rounded-lg border border-basalt/10 bg-white/90 px-2.5 py-2 text-[10px] leading-tight text-ink-secondary shadow-sm backdrop-blur-sm',
-            // Di desktop legenda berada di atas catatan atribusi kiri bawah peta.
-            sempit ? 'bottom-3' : 'bottom-20',
+            // Di ponsel legenda diangkat di atas atribusi kanan bawah Leaflet;
+            // di desktop berada di atas catatan atribusi kiri bawah peta.
+            sempit ? 'bottom-12' : 'bottom-20',
           )}
         >
           <p className="mb-1 font-semibold text-basalt">
@@ -234,13 +236,21 @@ export function AreaPeta({
           </p>
           {sebaran.maksimum > 0 ? (
             <>
-              <div
-                aria-hidden="true"
-                className="h-2 w-32 rounded-sm"
-                style={{
-                  background: `linear-gradient(to right, ${WARNA_SEBARAN_NETRAL} 0%, ${WARNA_SEBARAN_TERANG} 18%, ${WARNA_SEBARAN_GELAP} 100%)`,
-                }}
-              />
+              <div aria-hidden="true" className="flex h-2 w-32 overflow-hidden rounded-sm">
+                {/* 0 Artikel netral; jumlah > 0 linear terang → gelap sesuai jumlah/maksimum. */}
+                <span
+                  data-slot="legenda-netral"
+                  className="w-4 shrink-0"
+                  style={{ background: WARNA_SEBARAN_NETRAL }}
+                />
+                <span
+                  data-slot="legenda-gradasi"
+                  className="flex-1"
+                  style={{
+                    background: `linear-gradient(to right, ${WARNA_SEBARAN_TERANG}, ${WARNA_SEBARAN_GELAP})`,
+                  }}
+                />
+              </div>
               <div className="mt-0.5 flex justify-between gap-3 text-[10px] text-ink-muted">
                 <span>0 Artikel</span>
                 <span>{sebaran.maksimum} Artikel</span>
@@ -253,7 +263,10 @@ export function AreaPeta({
       ) : null}
 
       {sempit ? null : (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3">
+        <div
+          data-slot="atribusi-footer"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex p-3"
+        >
           <AtribusiPeta />
         </div>
       )}

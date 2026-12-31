@@ -108,7 +108,7 @@ export function gayaRegion({
   }
   if (dalamHover) {
     return {
-      color: '#1C1917',
+      color: GAYA_REGION_HOVER.color,
       weight: 1.8,
       opacity: 1,
       fillColor,

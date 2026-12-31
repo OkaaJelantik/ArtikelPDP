@@ -26,6 +26,7 @@ import { PanelNavigasi } from '@/components/PanelNavigasi'
 import { PanelDaftar } from '@/components/PanelDaftar'
 import { AreaPeta } from '@/components/AreaPeta'
 import { PanelInfo, type TabInfo } from '@/components/PanelInfo'
+import { TOP_MIN_PANEL_INFO, topPanelInfoDesktop } from '@/lib/panel-info'
 
 export interface KatalogProps {
   /** Data dari `web/src/data/artikel.json`; test menginjeksi fixture lewat props ini. */
@@ -85,6 +86,8 @@ export function Katalog({
   // Default: terbuka di desktop (`tampilan === 'lebar'`), tertutup di layar sempit.
   const [panelInfoTerbuka, setPanelInfoTerbuka] = useState(() => !sempit)
   const [tabInfo, setTabInfo] = useState<TabInfo>('recent')
+  const [topPanelInfo, setTopPanelInfo] = useState(TOP_MIN_PANEL_INFO)
+  const wadahPetaRef = useRef<HTMLDivElement>(null)
   const sempitSebelumnyaRef = useRef(sempit)
   // Level Area Pilihan lokal; bila Area aktif, levelnya mengikuti panjang kode Area di URL.
   const [levelPilihan, setLevelPilihan] = useState<LevelArea>('desa')
@@ -108,6 +111,42 @@ export function Katalog({
     if (search !== kanonik) adapter.tulis(kanonik, { replace: true })
     return adapter.langgan(() => setState(parseStateUrl(adapter.baca())))
   }, [adapter])
+
+  // Ukur bagian bawah baris chip dan tumpukan kontrol peta agar Panel Info
+  // mengambang selalu dimulai di bawahnya, termasuk saat chip membungkus.
+  useEffect(() => {
+    if (sempit || !panelInfoTerbuka) return
+    const wadah = wadahPetaRef.current
+    if (!wadah) return
+    const ukur = () => {
+      const batas = wadah.getBoundingClientRect()
+      let bawah = 0
+      const elemen = wadah.querySelectorAll<HTMLElement>(
+        '[data-slot="baris-chip"], [data-slot="kontrol-peta"]',
+      )
+      for (const el of elemen) {
+        const kotak = el.getBoundingClientRect()
+        if (kotak.width === 0 && kotak.height === 0) continue
+        bawah = Math.max(bawah, kotak.bottom - batas.top)
+      }
+      setTopPanelInfo(topPanelInfoDesktop(bawah))
+    }
+    ukur()
+    const amati = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(ukur) : null
+    if (amati) {
+      amati.observe(wadah)
+      for (const el of wadah.querySelectorAll(
+        '[data-slot="baris-chip"], [data-slot="kontrol-peta"]',
+      )) {
+        amati.observe(el)
+      }
+    }
+    window.addEventListener('resize', ukur)
+    return () => {
+      amati?.disconnect()
+      window.removeEventListener('resize', ukur)
+    }
+  }, [sempit, panelInfoTerbuka])
 
   // Nama Region untuk tampilan datang dari data batas, terpisah dari kesiapan peta.
   useEffect(() => {
@@ -170,6 +209,25 @@ export function Katalog({
     perbarui({ area: null })
   }
 
+  function aturPanelDaftar(buka: boolean) {
+    setPanelTerbuka(buka)
+    // Di layar sempit kedua bottom sheet saling eksklusif; di desktop bebas.
+    if (buka && sempit) setPanelInfoTerbuka(false)
+  }
+
+  function aturPanelInfo(buka: boolean) {
+    setPanelInfoTerbuka(buka)
+    if (buka && sempit) setPanelTerbuka(false)
+  }
+
+  function togglePanelInfo() {
+    aturPanelInfo(!panelInfoTerbuka)
+  }
+
+  function bukaPanelDaftar() {
+    aturPanelDaftar(true)
+  }
+
   /**
    * Ganti level Area lewat chip level. Bila ada Area aktif, memperluas ke level
    * yang lebih tinggi memotong kode Area ke leluhurnya (mis. desa -> kecamatan),
@@ -221,7 +279,7 @@ export function Katalog({
       modeSebaran={state.mode === 'sebaran'}
       onModeSebaranChange={(aktif) => perbarui({ mode: aktif ? 'sebaran' : null })}
       panelInfoTerbuka={panelInfoTerbuka}
-      onPanelInfoToggle={() => setPanelInfoTerbuka((buka) => !buka)}
+      onPanelInfoToggle={togglePanelInfo}
       diperbarui={data.diperbarui}
       dibuat={data.dibuat}
       jumlahArtikelArea={jumlahArtikelArea}
@@ -229,7 +287,7 @@ export function Katalog({
       sinyalTampilkanSemuaBali={sinyalTampilkanSemuaBali}
       onPilihRegion={pilihRegion}
       onHapusArea={hapusArea}
-      onBukaPanel={() => setPanelTerbuka(true)}
+      onBukaPanel={bukaPanelDaftar}
     />
   )
 
@@ -248,7 +306,7 @@ export function Katalog({
         namaArea={state.area ? (namaArea ?? state.area) : null}
         onReset={() => perbarui(aksiAturUlangFilter(state))}
         onHapusAreaLihatSemua={() => perbarui(aksiHapusAreaLihatSemua(state))}
-        onTutup={() => setPanelTerbuka(false)}
+        onTutup={() => aturPanelDaftar(false)}
         varian={varian}
       />
     )
@@ -260,7 +318,7 @@ export function Katalog({
         artikel={artikel}
         tabAktif={tabInfo}
         onTabChange={setTabInfo}
-        onTutup={() => setPanelInfoTerbuka(false)}
+        onTutup={() => aturPanelInfo(false)}
         varian={varian}
       />
     )
@@ -278,20 +336,20 @@ export function Katalog({
             'relative flex min-h-0 min-w-0 flex-1 flex-col',
             // Sisihkan ruang bottom sheet (atau bilah buka panel) agar peta
             // tidak tertutup dan atribusi Leaflet tetap terlihat.
-            panelTerbuka
+            panelTerbuka || panelInfoTerbuka
               ? 'pb-[var(--tinggi-sheet-ponsel)]'
               : 'pb-[var(--tinggi-bilah-buka)]',
           )}
         >
           {elemenPeta}
 
-          {!panelTerbuka ? (
+          {!panelTerbuka && !panelInfoTerbuka ? (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1100] flex p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               <Button
                 type="button"
                 variant="secondary"
                 aria-label="Buka Panel Daftar"
-                onClick={() => setPanelTerbuka(true)}
+                onClick={bukaPanelDaftar}
                 className="pointer-events-auto h-auto w-full items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-left whitespace-normal shadow-[0_6px_16px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10 hover:bg-white"
               >
                 <span className="flex min-w-0 items-center gap-3">
@@ -319,7 +377,7 @@ export function Katalog({
 
           <Sheet
             open={panelTerbuka}
-            onOpenChange={(buka) => setPanelTerbuka(buka)}
+            onOpenChange={(buka) => aturPanelDaftar(buka)}
             modal={false}
           >
             <SheetContent
@@ -344,7 +402,7 @@ export function Katalog({
 
           <Sheet
             open={panelInfoTerbuka}
-            onOpenChange={(buka) => setPanelInfoTerbuka(buka)}
+            onOpenChange={(buka) => aturPanelInfo(buka)}
             modal={false}
           >
             <SheetContent
@@ -375,12 +433,13 @@ export function Katalog({
       <PanelNavigasi />
       <main className="flex min-w-0 flex-1">
         {panelTerbuka ? panelDaftar('samping') : null}
-        <div className="relative flex min-h-0 min-w-0 flex-1">
+        <div ref={wadahPetaRef} className="relative flex min-h-0 min-w-0 flex-1">
           {elemenPeta}
           {panelInfoTerbuka ? (
             <div
               data-slot="panel-info-mengambang"
-              className="pointer-events-none absolute top-14 right-3 bottom-3 z-[550] flex max-w-[calc(100%-1.5rem)] items-start justify-end"
+              style={{ top: topPanelInfo }}
+              className="pointer-events-none absolute right-3 bottom-3 z-[550] flex max-w-[calc(100%-1.5rem)] items-start justify-end"
             >
               <div className="pointer-events-auto flex max-h-full min-h-0">
                 {panelInfo('mengambang')}

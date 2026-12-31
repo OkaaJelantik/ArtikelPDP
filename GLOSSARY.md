@@ -28,6 +28,10 @@ _Avoid_: Zoom, level peta
 Wilayah administratif Bali level desa/kelurahan yang batasnya digambar di peta dan bisa diklik untuk menjadi Area pada level Desa.
 _Avoid_: Daerah, kabupaten
 
+**Tanpa Region**:
+Artikel tersaring yang tidak memiliki Region, misalnya karena Lokasinya "Bali (Umum)", berada di luar Bali, atau tidak memiliki Titik Lokasi. Artikel Tanpa Region dihitung terpisah di tab Statistik.
+_Avoid_: Tanpa lokasi, tidak berlokasi, luar area
+
 **Katalog**:
 Tampilan daftar Artikel yang bisa difilter, diurutkan, dan dicari, berdampingan dengan peta.
 _Avoid_: Sidebar, katalog hotel
@@ -57,5 +61,5 @@ Tab di Panel Info yang menampilkan daftar Artikel terbaru berdasarkan tanggal te
 _Avoid_: Terbaru, latest
 
 **Statistik**:
-Tab di Panel Info yang merangkum jumlah Artikel tersaring: total, sebaran per kategori, dan sebaran per kabupaten.
+Tab di Panel Info yang merangkum jumlah Artikel tersaring: total, sebaran per kategori, sebaran per kabupaten, dan Artikel Tanpa Region yang dihitung terpisah.
 _Avoid_: Statistic, ringkasan

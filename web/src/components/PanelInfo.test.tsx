@@ -162,6 +162,63 @@ describe('Panel Info: toggle, default viewport, dan collapse', () => {
     await user.keyboard('{Escape}')
     expect(dialogInfo()).not.toBeInTheDocument()
   })
+
+  it('di ponsel Panel Info dan Panel Daftar saling eksklusif; badge Area tetap membuka Panel Daftar', async () => {
+    const user = userEvent.setup()
+    const url = buatAdapterUrl('?area=51.04.02.2007')
+    renderPonsel(url)
+    const sheetDaftar = () => screen.queryByRole('dialog', { name: 'Panel Daftar' })
+
+    expect(sheetDaftar()).toBeInTheDocument()
+    expect(dialogInfo()).not.toBeInTheDocument()
+
+    // Membuka Panel Info menutup bottom sheet Panel Daftar.
+    await user.click(toggleInfo())
+    expect(dialogInfo()).toBeInTheDocument()
+    expect(sheetDaftar()).not.toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveClass('pb-[var(--tinggi-sheet-ponsel)]')
+    expect(screen.queryByRole('button', { name: 'Buka Panel Daftar' })).not.toBeInTheDocument()
+    // Area tetap aktif dan badge Area tetap tersedia di peta.
+    expect(url.search()).toBe('?area=51.04.02.2007')
+    const badge = screen.getByRole('button', { name: 'Badge Area: 2 artikel' })
+    expect(badge).toBeVisible()
+
+    // Membuka Panel Daftar (lewat Badge Area) menutup Panel Info.
+    await user.click(badge)
+    expect(sheetDaftar()).toBeInTheDocument()
+    expect(dialogInfo()).not.toBeInTheDocument()
+    expect(toggleInfo()).toHaveAttribute('aria-pressed', 'false')
+    expect(url.search()).toBe('?area=51.04.02.2007')
+  })
+
+  it('Escape menutup bottom sheet yang sedang terbuka saat hanya Panel Info yang tampil', async () => {
+    const user = userEvent.setup()
+    renderPonsel()
+
+    await user.click(toggleInfo())
+    expect(dialogInfo()).toBeInTheDocument()
+    expect(screen.queryByRole('dialog', { name: 'Panel Daftar' })).not.toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+    expect(dialogInfo()).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Buka Panel Daftar' })).toBeVisible()
+  })
+
+  it('di desktop Panel Daftar dan Panel Info tetap independen', async () => {
+    const user = userEvent.setup()
+    renderDesktop()
+
+    expect(screen.getByRole('region', { name: 'Panel Daftar' })).toBeInTheDocument()
+    expect(panelInfo()).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Tutup Panel Daftar' }))
+    expect(screen.queryByRole('region', { name: 'Panel Daftar' })).not.toBeInTheDocument()
+    expect(panelInfo()).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Buka Panel Daftar' }))
+    expect(screen.getByRole('region', { name: 'Panel Daftar' })).toBeInTheDocument()
+    expect(panelInfo()).toBeInTheDocument()
+  })
 })
 
 describe('Panel Info: tab Recent dan Statistik', () => {
@@ -210,6 +267,41 @@ describe('Panel Info: tab Recent dan Statistik', () => {
     expect(tabRecent).toHaveAttribute('aria-selected', 'false')
     expect(within(panel).getByRole('tabpanel')).toHaveAttribute('aria-labelledby', tabStatistik.id)
     expect(url.search()).toBe('')
+  })
+
+  it('tablist mendukung ArrowLeft/ArrowRight/Home/End untuk memindahkan fokus dan mengaktifkan tab', async () => {
+    const user = userEvent.setup()
+    renderDesktop()
+
+    const panel = panelInfo()!
+    const tablist = within(panel).getByRole('tablist', { name: 'Tab Panel Info' })
+    const tabRecent = within(tablist).getByRole('tab', { name: 'Recent' })
+    const tabStatistik = within(tablist).getByRole('tab', { name: 'Statistik' })
+
+    tabRecent.focus()
+    await user.keyboard('{ArrowRight}')
+    expect(tabStatistik).toHaveFocus()
+    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
+    expect(within(panel).getByRole('tabpanel')).toHaveAttribute(
+      'aria-labelledby',
+      tabStatistik.id,
+    )
+
+    await user.keyboard('{ArrowRight}')
+    expect(tabRecent).toHaveFocus()
+    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
+
+    await user.keyboard('{ArrowLeft}')
+    expect(tabStatistik).toHaveFocus()
+    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
+
+    await user.keyboard('{Home}')
+    expect(tabRecent).toHaveFocus()
+    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
+
+    await user.keyboard('{End}')
+    expect(tabStatistik).toHaveFocus()
+    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
   })
 
   it('Recent dan Statistik mengikuti filter kategori, pencarian, dan Area aktif', async () => {
@@ -322,5 +414,58 @@ describe('Panel Info: toggle di AreaPeta', () => {
     expect(wadahZoom).toHaveClass('top-14', 'right-3')
     expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
     expect(screen.getByRole('group', { name: 'Level Area' })).toBeVisible()
+  })
+
+  it('Panel Info desktop dimulai di bawah baris chip dan kontrol peta serta menyisihkan atribusi', async () => {
+    const rectAsli = Element.prototype.getBoundingClientRect
+    const buatKotak = (x: number, y: number, lebar: number, tinggi: number): DOMRect =>
+      ({
+        x,
+        y,
+        left: x,
+        top: y,
+        right: x + lebar,
+        bottom: y + tinggi,
+        width: lebar,
+        height: tinggi,
+        toJSON: () => ({}),
+      }) as DOMRect
+    const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
+      function (this: Element) {
+        if (this.matches('[data-slot="baris-chip"]')) {
+          return buatKotak(12, 12, 452, 90)
+        }
+        if (this.matches('[data-slot="kontrol-peta"]')) {
+          return buatKotak(468, 56, 48, 110)
+        }
+        return rectAsli.call(this)
+      },
+    )
+
+    try {
+      render(
+        <Katalog
+          data={dataArea}
+          adapterPeta={AreaPeta}
+          adapterUrl={buatAdapterUrl().adapter}
+          adapterViewport={buatAdapterViewport(false).adapter}
+        />,
+      )
+
+      const wadahPanel = document.querySelector(
+        '[data-slot="panel-info-mengambang"]',
+      ) as HTMLElement
+      await waitFor(() => {
+        expect(parseFloat(wadahPanel.style.top)).toBeGreaterThanOrEqual(102)
+      })
+      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThan(90)
+      expect(parseFloat(wadahPanel.style.top)).toBeGreaterThan(166)
+
+      const areaPeta = screen.getByRole('region', { name: 'Area Peta' })
+      expect(areaPeta).toHaveAttribute('data-panel-info-terbuka', 'true')
+      expect(areaPeta.querySelector('[data-slot="atribusi-footer"]')).not.toBeNull()
+    } finally {
+      spy.mockRestore()
+    }
   })
 })

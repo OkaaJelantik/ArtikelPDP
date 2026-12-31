@@ -212,4 +212,37 @@ describe('AreaPeta: chip toggle dan legenda Mode Sebaran', () => {
     expect(within(legenda()!).getByText('0 Artikel')).toBeVisible()
     expect(within(legenda()!).queryByText(/^\d+ Artikel$/)).toHaveTextContent('0 Artikel')
   })
+
+  it('legenda memisahkan netral untuk 0 Artikel dan gradasi terang→gelap untuk jumlah > 0', async () => {
+    const user = userEvent.setup()
+    render(<HarnessAreaPeta jumlah={jumlahMultiLevel} />)
+
+    await user.click(screen.getByRole('button', { name: 'Mode Sebaran' }))
+    const netral = legenda()!.querySelector('[data-slot="legenda-netral"]') as HTMLElement
+    const gradasi = legenda()!.querySelector('[data-slot="legenda-gradasi"]') as HTMLElement
+    expect(netral).not.toBeNull()
+    expect(gradasi).not.toBeNull()
+    expect(gradasi.getAttribute('style')).toContain('linear-gradient')
+    expect(gradasi.getAttribute('style')).not.toContain('#F4F0E7')
+  })
+
+  it('legenda di layar sempit diangkat di atas atribusi kanan bawah Leaflet', async () => {
+    render(
+      <AreaPeta
+        area={null}
+        namaArea={null}
+        tampilan="sempit"
+        panelTerbuka
+        modeSebaran
+        jumlahArtikelArea={0}
+        jumlahArtikelPerRegion={jumlahMultiLevel}
+        sinyalTampilkanSemuaBali={0}
+        onPilihRegion={() => {}}
+        onHapusArea={() => {}}
+        onBukaPanel={() => {}}
+      />,
+    )
+    expect(legenda()).toHaveClass('bottom-12')
+    expect(legenda()).not.toHaveClass('bottom-3')
+  })
 })

@@ -7,10 +7,10 @@ export interface PanelNavigasiProps {
 }
 
 /**
- * Branding non-interaktif: latar coklat muda dengan ikon coklat tua agar
- * selaras palet ivory/terakota dan tetap kontras (WCAG AA non-teks).
+ * Branding non-interaktif memakai token tema `sidebar-brand*`: latar coklat
+ * muda dengan ikon coklat tua agar tetap kontras (WCAG AA).
  */
-const gayaBrand = 'bg-[#F2E4D4] text-[#6B4423] ring-1 ring-[#D8C0A8]'
+const gayaBrand = 'bg-sidebar-brand text-sidebar-brand-foreground ring-1 ring-sidebar-brand-border'
 
 /**
  * Panel Navigasi: panel kiri di desktop dalam keadaan collapsed tetap (56px,
