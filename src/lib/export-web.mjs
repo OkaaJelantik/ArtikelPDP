@@ -87,8 +87,16 @@ export function exportWeb(
   const denganTitikLokasi = artikel.filter((a) => a.titikLokasi !== null).length;
   const dibuat = new Date().toISOString();
   // Waktu database Artikel terakhir diperbarui; fallback ke waktu ekspor.
-  const terbaru = db.prepare('SELECT MAX(diperbarui) AS terbaru FROM artikel').get();
-  const diperbarui = keIsoUtc(terbaru?.terbaru) ?? dibuat;
+  // Ambil timestamp valid terbaru (bukan MAX string) agar baris tidak valid
+  // tidak menutupi timestamp valid lainnya.
+  let terbaruMs = -Infinity;
+  for (const baris of db.prepare('SELECT diperbarui FROM artikel').all()) {
+    const iso = keIsoUtc(baris.diperbarui);
+    if (!iso) continue;
+    const ms = Date.parse(iso);
+    if (ms > terbaruMs) terbaruMs = ms;
+  }
+  const diperbarui = terbaruMs === -Infinity ? dibuat : new Date(terbaruMs).toISOString();
   const data = {
     dibuat,
     diperbarui,

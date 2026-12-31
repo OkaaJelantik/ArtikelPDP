@@ -12,6 +12,39 @@ export interface PanelNavigasiProps {
   dibuat?: string | null
 }
 
+function LabelLastUpdated({
+  waktu,
+  ringkas,
+}: {
+  waktu: NonNullable<ReturnType<typeof pilihWaktuLastUpdated>>
+  ringkas: boolean
+}) {
+  return (
+    <div
+      data-label="last-updated"
+      className={
+        ringkas
+          ? 'flex shrink-0 flex-col items-end leading-tight text-sidebar-muted-foreground'
+          : 'flex flex-col items-center gap-0.5 text-sidebar-muted-foreground'
+      }
+    >
+      <span className={ringkas ? 'text-[9px] font-medium' : 'text-[10px] leading-tight font-medium'}>
+        Last Updated
+      </span>
+      <time
+        dateTime={waktu.iso}
+        className={
+          ringkas
+            ? 'text-[10px] whitespace-nowrap tabular-nums'
+            : 'text-[10px] leading-tight tabular-nums break-words'
+        }
+      >
+        {waktu.teks}
+      </time>
+    </div>
+  )
+}
+
 /** Panel Navigasi: panel kiri di desktop, top bar ringkas di layar sempit (v1). */
 export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavigasiProps) {
   const waktu = pilihWaktuLastUpdated({ diperbarui, dibuat })
@@ -41,17 +74,7 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
             </span>
           </a>
 
-          {waktu ? (
-            <div
-              data-label="last-updated"
-              className="flex shrink-0 flex-col items-end leading-tight text-sidebar-muted-foreground"
-            >
-              <span className="text-[9px] font-medium">Last Updated</span>
-              <time dateTime={waktu.iso} className="text-[10px] whitespace-nowrap tabular-nums">
-                {waktu.teks}
-              </time>
-            </div>
-          ) : null}
+          {waktu ? <LabelLastUpdated waktu={waktu} ringkas /> : null}
 
           <Button
             asChild
@@ -104,14 +127,7 @@ export function PanelNavigasi({ sempit = false, diperbarui, dibuat }: PanelNavig
       </Button>
 
       <div className="mt-auto flex w-full flex-col items-center gap-1.5 text-center text-sidebar-muted-foreground">
-        {waktu ? (
-          <div data-label="last-updated" className="flex flex-col items-center gap-0.5">
-            <span className="text-[10px] leading-tight font-medium">Last Updated</span>
-            <time dateTime={waktu.iso} className="text-[10px] leading-tight tabular-nums break-words">
-              {waktu.teks}
-            </time>
-          </div>
-        ) : null}
+        {waktu ? <LabelLastUpdated waktu={waktu} ringkas={false} /> : null}
         <span className="text-[11px] font-medium">v1</span>
       </div>
     </nav>

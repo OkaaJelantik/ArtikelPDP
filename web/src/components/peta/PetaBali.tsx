@@ -224,7 +224,7 @@ export function PetaBali({
     if (zoomTujuan === zoomSaatIni) {
       peta.panTo(tujuan, { animate: true })
     } else {
-      peta.flyTo(tujuan, zoomTujuan, { animate: true })
+      peta.flyTo(tujuan, zoomTujuan)
     }
   }
 

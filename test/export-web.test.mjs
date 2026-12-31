@@ -97,6 +97,20 @@ test('export-web menulis diperbarui dari timestamp artikel.diperbarui terbaru di
   }
 });
 
+test('export-web memilih timestamp valid terbaru walau ada baris tidak valid yang lebih besar secara leksikal', (t) => {
+  const { dir, db } = buatDb([
+    artikel({ id: 1, judul: 'Artikel Valid', diperbarui: '2026-12-08 05:19:58' }),
+    artikel({ id: 2, judul: 'Artikel Rusak', diperbarui: 'zzzz-bukan-tanggal' }),
+  ]);
+  t.after(() => { db.close(); rmSync(dir, { recursive: true, force: true }); });
+
+  const outFile = join(dir, 'artikel.json');
+  exportWeb(db, { outFile, geocoding: {}, wilayah: KOSONG });
+  const json = JSON.parse(readFileSync(outFile, 'utf8'));
+
+  assert.equal(json.diperbarui, '2026-12-08T05:19:58.000Z');
+});
+
 test('export-web jatuh ke dibuat bila tidak ada timestamp artikel.diperbarui yang valid', (t) => {
   const { dir, db } = buatDb([
     artikel({ id: 1, judul: 'Artikel Tanpa Waktu', diperbarui: 'bukan-timestamp' }),

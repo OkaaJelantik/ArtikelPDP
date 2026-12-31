@@ -142,12 +142,8 @@ export function Katalog({
     perbarui({ area: kode })
   }
 
-  function lepasArea() {
-    perbarui({ area: null })
-  }
-
   function hapusArea() {
-    lepasArea()
+    perbarui({ area: null })
   }
 
   // Escape: di ponsel saat bottom sheet Panel Daftar terbuka hanya menutup sheet
@@ -161,12 +157,12 @@ export function Katalog({
         setPanelTerbuka(false)
         return
       }
-      if (state.area) lepasArea()
+      if (state.area) hapusArea()
       setSinyalTampilkanSemuaBali((sinyal) => sinyal + 1)
     }
     document.addEventListener('keydown', tanganiTombol)
     return () => document.removeEventListener('keydown', tanganiTombol)
-  })
+  }, [sempit, panelTerbuka, state, adapter])
 
   const PetaInteraktif: AdapterPeta = adapterPeta ?? AreaPeta
   const elemenPeta = (
