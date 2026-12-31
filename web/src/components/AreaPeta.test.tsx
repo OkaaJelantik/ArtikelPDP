@@ -71,7 +71,7 @@ describe('AreaPeta: wadah segmented control Level Area', () => {
     expect(within(grup).queryByRole('button', { name: 'Mode Sebaran' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Mode Sebaran' })).toBeVisible()
 
-    // Baris chip menyisihkan ruang kanan untuk toggle + kontrol zoom/"Semua Bali".
+    // Baris chip menyisihkan ruang kanan untuk toggle + kontrol zoom horizontal.
     const barisChip = document.querySelector('[data-slot="baris-chip"]')
     expect(barisChip).toHaveClass('right-28')
     expect(barisChip).not.toHaveClass('right-16')

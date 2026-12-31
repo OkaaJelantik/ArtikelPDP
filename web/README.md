@@ -106,8 +106,8 @@ kelima parameter kanonik.
 
 Status buka/tutup Panel Daftar **tidak** masuk URL: disimpan sebagai state lokal `Katalog`
 (default terbuka) sehingga refresh selalu mengembalikan panel terbuka, sedangkan `area` tetap di URL.
-Status buka/tutup Panel Info dan tab aktifnya (Recent/Statistik) juga state lokal `Katalog`, bukan
-URL; defaultnya terbuka di desktop dan tertutup di ponsel.
+Status buka/tutup Panel Info juga state lokal `Katalog`, bukan URL; defaultnya terbuka di desktop
+dan tertutup di ponsel.
 
 `Katalog` menerima prop `adapterUrl` (`AdapterUrlState`: `baca()`, `tulis(search, { replace })`,
 `langgan(listener)`) agar test bisa menginjeksi history palsu dan memutar back/forward; tanpa prop
@@ -222,7 +222,8 @@ adapter peta adalah satu-satunya seam.
   geometri batas kabupaten yang sudah dimuat, bukan tengah bbox; di ponsel saat bottom sheet Panel
   Daftar terbuka, pusat mengacu pada area peta yang terlihat di atas sheet. Aturan target zoom ada
   di fungsi murni `src/lib/zoom-region.ts` (`targetZoomKlikRegion`). Pemilihan/penggantian/
-  penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tidak berubah.
+  penghapusan Area, Badge Area, dan state URL tidak berubah. Tombol "Semua Bali" sudah tidak ada;
+  peta kembali ke seluruh Bali lewat `Escape`/sinyal reset.
 - Area digabung dengan filter kategori, pencarian, dan sort (#4). Artikel tanpa `region` (termasuk
   "Bali (Umum)", `null`, atau luar Bali) hanya muncul saat tidak ada Area aktif. Saat Area aktif
   dan hasil kosong, empty state menjelaskan Area sebagai penyebab dan kontrol Area tetap tampil.
@@ -233,7 +234,7 @@ adapter peta adalah satu-satunya seam.
   aktif lewat jalur yang sama dengan "Hapus Area": hanya parameter `area` yang hilang dari URL
   (kategori/pencarian/sort/parameter lain dipertahankan), highlight Area dan Badge Area hilang,
   dan peta diminta kembali ke tampilan seluruh Bali lewat sinyal `sinyalTampilkanSemuaBali` (sama
-  seperti tombol "Semua Bali", juga saat tidak ada Area). Shortcut diabaikan saat fokus berada di
+  seluruh Bali, juga saat tidak ada Area). Shortcut diabaikan saat fokus berada di
   input/pencarian/textarea/select/contenteditable. Di ponsel, bila Panel Info terbuka, `Escape`
   menutup Panel Info; bila sheet Panel Daftar terbuka, `Escape` menutup sheet itu dan Area tetap
   aktif (kedua bottom sheet saling eksklusif).
@@ -330,45 +331,52 @@ adapter peta adalah satu-satunya seam.
 
 ## Panel Info (Recent & Statistik)
 
-- Di desktop, **Panel Info** adalah panel mengambang di kanan peta (`PanelInfo` varian
-  `mengambang`, lebar 320px, latar `ivory`) dan default **terbuka**. Posisi atasnya dihitung
-  dinamis agar selalu dimulai di bawah baris chip peta dan tumpukan kontrol peta
+- Di desktop, **Panel Info** adalah tumpukan dua kartu mengambang terpisah di kanan peta (`PanelInfo`
+  varian `mengambang`, lebar 320px), masing-masing ber-rounded, shadow, ring, dan header sendiri,
+  dengan jarak (`gap-3`, 12px) di antara kartu **Recent** dan **Statistik**. Posisi atas tumpukan
+  dihitung dinamis agar selalu dimulai di bawah baris chip peta dan kontrol zoom peta
   (`data-slot="baris-chip"` dan `data-slot="kontrol-peta"`), minimal 176px dari atas wadah peta
   dengan celah 12px (`topPanelInfoDesktop` di `src/lib/panel-info.ts`); jarak kanan/bawah 12px.
-  Hanya di desktop saat Panel Info mengambang terbuka (`data-panel-info-terbuka="true"`),
+  Tumpukan dibatasi tinggi viewport dan dapat digulir bila kedua kartu tidak muat. Latar kartu
+  ivory semi-opak (`bg-ivory/95`) dengan `backdrop-blur-sm`.
+- Hanya di desktop saat Panel Info mengambang terbuka (`data-panel-info-terbuka="true"`),
   atribusi kanan Leaflet dan catatan atribusi footer kiri disisihkan selebar panel lewat CSS
   `@media (min-width: 64rem)` yang memakai `--lebar-panel-info` (total 340px). Di ponsel Panel
   Info berupa bottom sheet dan area peta tidak menyisihkan margin kanan atribusi sehingga
   atribusi Leaflet tetap terlihat di layar. Toggle ikon `PanelRight`
   (`data-slot="toggle-panel-info"`, `aria-label` "Tampilkan/Sembunyikan Panel Info",
-  `aria-pressed`) duduk di pojok kanan atas peta (`top-3 right-3`); kontrol zoom peta turun ke
-  `top-14 right-3` agar tidak bertabrakan.
-- Panel punya tombol collapse berupa ikon chevron (`ChevronRight`, `aria-label`/`title` "Tutup
-  Panel Info"), bukan ikon `X`; menekannya menutup panel dan mengubah toggle menjadi "Tampilkan
-  Panel Info".
+  `aria-pressed`) duduk di pojok kanan atas peta (`top-3 right-3`) dan membuka/menutup kedua kartu
+  sekaligus. Kontrol zoom peta berupa dua tombol (`Plus`/`Minus`) yang disejajarkan horizontal
+  dalam satu baris (`data-slot="kontrol-zoom"`, `flex-row`) di `top-14 right-3`; tombol "Semua
+  Bali" sudah dihapus, sedangkan reset peta lewat `Escape`/sinyal tetap memanggil
+  `tampilkanSeluruhBali`.
+- Kartu **Recent** punya header "Recent" dengan tombol collapse berupa ikon chevron
+  (`ChevronRight`, `aria-label`/`title` "Tutup Panel Info"), bukan ikon `X`; menekannya menutup
+  seluruh Panel Info (kedua kartu) dan mengubah toggle menjadi "Tampilkan Panel Info".
 - Di ponsel (sempit), Panel Info default **tertutup** dan toggle yang sama membukanya sebagai
   bottom sheet non-modal (`Sheet` `side="bottom"`, `showOverlay={false}`, tinggi
-  `--tinggi-sheet-ponsel`) dengan `PanelInfo` varian `lembar`. Membuka Panel Info menutup bottom
-  sheet Panel Daftar dan sebaliknya (saling eksklusif); saat salah satu sheet terbuka, peta
-  menyisihkan ruang `--tinggi-sheet-ponsel` dan bilah "Buka Panel Daftar" disembunyikan. Saat
-  viewport berpindah antara desktop dan ponsel, status buka/tutup Panel Info kembali ke default
-  tampilan baru, sedangkan `area` dan filter di URL tidak berubah.
-- Panel berisi dua tab: **Recent** (default) dan **Statistik** (`role="tablist"` "Tab Panel Info",
-  `role="tab"`/`tabpanel`, navigasi keyboard ArrowLeft/ArrowRight/Home/End). Isinya mengikuti
-  kumpulan Artikel yang sudah tersaring kategori + pencarian + Area aktif (sama dengan daftar
-  Panel Daftar; sort tidak mengubah angka statistik, Recent mengurutkan sendiri dari tanggal
-  terbaru lalu `id` terbesar). Saat tidak ada Artikel cocok, kedua tab menampilkan pesan kosong;
-  tab Statistik tetap menampilkan Total Artikel 0.
-- Tab Recent menampilkan maksimal 8 Artikel terbaru (`MAKS_RECENT`), berupa daftar kartu/tautan
+  `--tinggi-sheet-ponsel`) dengan `PanelInfo` varian `lembar`. Sheet menampilkan dua kartu terpisah
+  yang sama dengan gap dan dapat digulir di dalam sheet. Membuka Panel Info menutup bottom sheet
+  Panel Daftar dan sebaliknya (saling eksklusif); saat salah satu sheet terbuka, peta menyisihkan
+  ruang `--tinggi-sheet-ponsel` dan bilah "Buka Panel Daftar" disembunyikan. Saat viewport
+  berpindah antara desktop dan ponsel, status buka/tutup Panel Info kembali ke default tampilan
+  baru, sedangkan `area` dan filter di URL tidak berubah.
+- Panel Info **bukan tab**: tidak ada `role="tablist"`/`tab`/`tabpanel`, state tab, atau navigasi
+  keyboard tab. Kedua kartu Recent dan Statistik tampil bersamaan; isinya mengikuti kumpulan
+  Artikel yang sudah tersaring kategori + pencarian + Area aktif (sama dengan daftar Panel Daftar;
+  sort tidak mengubah angka statistik, Recent mengurutkan sendiri dari tanggal terbaru lalu `id`
+  terbesar). Saat tidak ada Artikel cocok, kedua kartu menampilkan pesan kosong; kartu Statistik
+  tetap menampilkan Total Artikel 0.
+- Kartu Recent menampilkan maksimal 2 Artikel terbaru (`MAKS_RECENT`), berupa daftar kartu/tautan
   ke budayabali.com (tab baru) berisi judul, chip kategori, tanggal, dan Lokasi.
-- Tab Statistik menampilkan Total Artikel, Per Kategori (bar per kategori, urut jumlah lalu nama),
-  dan Per Kabupaten/Kota (dari prefix 4 digit kode Region; nama diambil dari `index.json` batas
-  wilayah, fallback `Kabupaten <kode>`), lalu baris **Tanpa Region** (`LABEL_TANPA_REGION`) untuk
-  Artikel tanpa Region atau dengan kode Region yang tidak bisa dipetakan. Tanpa Region dihitung
-  terpisah dan hanya tampil bila jumlahnya > 0. Index batas wilayah dimuat saat tab Statistik
-  dibuka.
-- Buka/tutup Panel Info dan tab aktif adalah state lokal `Katalog`, bukan URL. Logika murninya ada
-  di `src/lib/statistik.ts` (`statistikKatalog`, `MAKS_RECENT`, `LABEL_TANPA_REGION`), tata letak
+- Kartu Statistik menampilkan Total Artikel, Per Kategori (bar per kategori, urut jumlah lalu
+  nama), dan Per Kabupaten/Kota (dari prefix 4 digit kode Region; nama diambil dari `index.json`
+  batas wilayah, fallback `Kabupaten <kode>`), lalu baris **Tanpa Region** (`LABEL_TANPA_REGION`)
+  untuk Artikel tanpa Region atau dengan kode Region yang tidak bisa dipetakan. Tanpa Region
+  dihitung terpisah dan hanya tampil bila jumlahnya > 0. Index batas wilayah dimuat saat Panel
+  Info dipasang (bukan digantung pada tab).
+- Buka/tutup Panel Info adalah state lokal `Katalog`, bukan URL. Logika murninya ada di
+  `src/lib/statistik.ts` (`statistikKatalog`, `MAKS_RECENT`, `LABEL_TANPA_REGION`), tata letak
   panel di `src/lib/panel-info.ts`, dan komponennya di `src/components/PanelInfo.tsx`; diuji di
   `src/lib/statistik.test.ts`, `src/lib/panel-info.test.ts`, dan `src/components/PanelInfo.test.tsx`.
 
@@ -380,7 +388,7 @@ adapter peta adalah satu-satunya seam.
   Panel Daftar tertutup; di ponsel buka panel memakai bilah bawah milik `Katalog`. Catatan footer
   atribusi (`AtribusiPeta`) hanya tampil di desktop (ponsel memakai kontrol atribusi Leaflet).
   Tidak ada Titik Lokasi Artikel yang digambar dan tidak ada gambar kotak/polygon bebas.
-- `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom (tombol shadcn/ui),
+- `src/components/peta/PetaBali.tsx` — peta interaktif: `fitBounds` Bali, zoom in/out horizontal (dua tombol shadcn/ui dalam satu baris, tanpa tombol "Semua Bali"),
   memuat batas desa/kelurahan per kabupaten/kota berdasarkan bbox saat viewport berubah, serta
   membuat polygon Region dapat diklik/di-tap (kursor pointer, `interactive: true`, renderer kanvas
   dengan toleransi sentuh di layar sempit) dan memanggil
@@ -395,7 +403,7 @@ adapter peta adalah satu-satunya seam.
   melepas Area. Di ponsel, padding `main` di `Katalog` sudah menyisihkan ruang bottom sheet
   sehingga pusat wadah peta adalah pusat area peta yang terlihat di atas sheet. Perubahan prop
   `sinyalTampilkanSemuaBali` (dari `Katalog` saat `Escape`) memanggil `tampilkanSeluruhBali`
-  dengan `fitBounds` Bali yang sama seperti tombol "Semua Bali".
+  dengan `fitBounds` Bali.
 - **Hover Region & Label Region**: `PetaBali` memasang `mouseover`/`mousemove`/`mouseout` pada
   tiap polygon Region untuk memperbarui cakupan hover sesuai level Area aktif (desa/kecamatan/
   kabupaten) + koordinat kursor relatif wadah peta.
@@ -439,8 +447,7 @@ adapter peta adalah satu-satunya seam.
 
 - `src/components/Katalog.tsx` — kerangka: Panel Navigasi + Panel Daftar + area peta; menerima
   `data`, `adapterPeta`, `adapterUrl`, dan `adapterViewport` lewat props, serta
-  menyimpan state lokal buka/tutup Panel Daftar, buka/tutup Panel Info, tab aktif Panel Info, dan
-  pilihan Level Area. Di sempit merender top bar, peta, bilah "Buka Panel Daftar", dan Sheet
+  menyimpan state lokal buka/tutup Panel Daftar, buka/tutup Panel Info, dan pilihan Level Area. Di sempit merender top bar, peta, bilah "Buka Panel Daftar", dan Sheet
   non-modal untuk Panel Daftar serta Panel Info; di desktop merender panel samping, peta, dan
   Panel Info mengambang. Panel Daftar/Panel Info hanya dirender saat terbuka.
 - `src/components/PanelNavigasi.tsx` — nav kiri desktop collapsed ikon-saja selebar 56px (logo
@@ -450,12 +457,12 @@ adapter peta adalah satu-satunya seam.
   Panel Daftar dan token brand coklat untuk emblem brand (teks brand tetap `sidebar-foreground`).
 - `src/components/PanelNavigasi.test.tsx` — memastikan emblem brand coklat non-interaktif (bukan
   link/tombol, tanpa `hover:`/`cursor-pointer`) dan hanya item "Artikel" yang menjadi link.
-- `src/components/PanelInfo.tsx` — panel kanan mengambang / isi bottom sheet ponsel dengan tab
-  Recent dan Statistik, tombol collapse chevron, dan daftar Recent/statistik dari
-  `src/lib/statistik.ts`.
+- `src/components/PanelInfo.tsx` — panel kanan mengambang / isi bottom sheet ponsel berisi dua kartu
+  terpisah (Recent dengan tombol collapse chevron, dan Statistik) tanpa tab, dengan daftar/statistik
+  dari `src/lib/statistik.ts`.
 - `src/components/PanelInfo.test.tsx` — menguji default buka/tutup per viewport, toggle pojok kanan
-  atas, collapse chevron, isi tab Recent/Statistik, Tanpa Region, navigasi keyboard tab, sheet
-  ponsel yang saling eksklusif, dan urutan `Escape` di ponsel.
+  atas, collapse chevron, dua kartu terpisah tanpa tablist, Recent maks 2, isi Statistik, Tanpa
+  Region, sheet ponsel yang saling eksklusif, dan urutan `Escape` di ponsel.
 - `src/components/ModeSebaran.test.tsx` — menguji state `mode=sebaran` di URL kanonik, back/forward,
   toggle chip, legenda, dan perubahan agregasi saat Level Area berganti.
 - `src/components/AreaPeta.test.tsx` — menguji wadah segmented Level Area (tiga chip dalam satu
@@ -502,9 +509,9 @@ adapter peta adalah satu-satunya seam.
   per kabupaten/kota, `tanpaRegion`, maksimal `MAKS_RECENT` Artikel Recent) dan
   `LABEL_TANPA_REGION`; diuji di `src/lib/statistik.test.ts`.
 - `src/lib/panel-info.ts` — logika tata letak Panel Info mengambang desktop
-  (`LEBAR_PANEL_INFO`, `TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas panel selalu
-  di bawah baris chip dan kontrol peta; `--lebar-panel-info` di `src/index.css` dipakai bersama
-  lebar panel dan reservasi atribusi.
+  (`LEBAR_PANEL_INFO`, `TOP_MIN_PANEL_INFO`, `topPanelInfoDesktop`) agar posisi atas tumpukan kartu
+  selalu di bawah baris chip dan kontrol zoom horizontal; `--lebar-panel-info` di `src/index.css`
+  dipakai bersama lebar panel dan reservasi atribusi.
 - `src/lib/panel-info.test.ts` — memastikan posisi Panel Info tidak menimpa baris chip, kontrol
   peta, maupun atribusi, serta reservasi kanan CSS hanya berlaku di desktop dan sejalan dengan
   lebar panel.

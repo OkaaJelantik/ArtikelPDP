@@ -15,7 +15,7 @@ export const RESERVASI_KANAN_PANEL_INFO =
 
 /**
  * Top minimum Panel Info (px dari atas wadah peta) agar berada di bawah baris
- * chip dan tumpukan kontrol zoom/"Semua Bali" yang bisa membungkus.
+ * chip dan kontrol zoom horizontal yang bisa membungkus.
  */
 export function topPanelInfoDesktop(bawahKontrol: number): number {
   const bawah = Number.isFinite(bawahKontrol) ? Math.max(0, bawahKontrol) : 0

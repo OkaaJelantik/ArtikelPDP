@@ -110,9 +110,9 @@ export function AreaPeta({
 
       <div
         data-slot="baris-chip"
-        // right-28 (112px) menyisakan ruang untuk toggle Panel Info dan tumpukan
-        // kontrol zoom/"Semua Bali" lebar ~100px agar baris chip yang membungkus
-        // tidak menimpanya di desktop sempit.
+        // right-28 (112px) menyisakan ruang untuk toggle Panel Info dan kontrol
+        // zoom horizontal (dua tombol, lebar ~66px) agar baris chip yang
+        // membungkus tidak menimpanya di desktop sempit.
         className="pointer-events-none absolute top-3 right-28 left-3 z-[500] flex flex-wrap items-center gap-1.5"
       >
         <div

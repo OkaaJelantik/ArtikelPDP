@@ -25,7 +25,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/
 import { PanelNavigasi } from '@/components/PanelNavigasi'
 import { PanelDaftar } from '@/components/PanelDaftar'
 import { AreaPeta } from '@/components/AreaPeta'
-import { PanelInfo, type TabInfo } from '@/components/PanelInfo'
+import { PanelInfo } from '@/components/PanelInfo'
 import { TOP_MIN_PANEL_INFO, topPanelInfoDesktop } from '@/lib/panel-info'
 
 export interface KatalogProps {
@@ -82,10 +82,9 @@ export function Katalog({
   const [namaPerArea, setNamaPerArea] = useState<Record<string, string>>({})
   // Buka/tutup Panel Daftar adalah state lokal, bukan bagian URL; default terbuka.
   const [panelTerbuka, setPanelTerbuka] = useState(true)
-  // Buka/tutup Panel Info dan tab aktif juga state lokal, bukan URL.
+  // Buka/tutup Panel Info juga state lokal, bukan URL.
   // Default: terbuka di desktop (`tampilan === 'lebar'`), tertutup di layar sempit.
   const [panelInfoTerbuka, setPanelInfoTerbuka] = useState(() => !sempit)
-  const [tabInfo, setTabInfo] = useState<TabInfo>('recent')
   const [topPanelInfo, setTopPanelInfo] = useState(TOP_MIN_PANEL_INFO)
   const wadahPetaRef = useRef<HTMLDivElement>(null)
   const sempitSebelumnyaRef = useRef(sempit)
@@ -316,8 +315,6 @@ export function Katalog({
     return (
       <PanelInfo
         artikel={artikel}
-        tabAktif={tabInfo}
-        onTabChange={setTabInfo}
         onTutup={() => aturPanelInfo(false)}
         varian={varian}
       />

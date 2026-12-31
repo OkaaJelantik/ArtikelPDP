@@ -29,7 +29,7 @@ Wilayah administratif Bali level desa/kelurahan yang batasnya digambar di peta d
 _Avoid_: Daerah, kabupaten
 
 **Tanpa Region**:
-Artikel tersaring yang tidak memiliki Region, misalnya karena Lokasinya "Bali (Umum)", berada di luar Bali, atau tidak memiliki Titik Lokasi. Artikel Tanpa Region dihitung terpisah di tab Statistik.
+Artikel tersaring yang tidak memiliki Region, misalnya karena Lokasinya "Bali (Umum)", berada di luar Bali, atau tidak memiliki Titik Lokasi. Artikel Tanpa Region dihitung terpisah di kartu Statistik.
 _Avoid_: Tanpa lokasi, tidak berlokasi, luar area
 
 **Katalog**:
@@ -53,13 +53,13 @@ Mode tampilan peta yang mewarnai setiap Region menurut jumlah Artikel yang cocok
 _Avoid_: Heatmap, choropleth, peta panas
 
 **Panel Info**:
-Panel mengambang di kanan peta berisi dua tab, Recent dan Statistik, yang isinya mengikuti filter kategori + pencarian + Area aktif. Panel bisa dibuka/ditutup lewat ikon di pojok kanan atas peta dan diciutkan lewat tombol chevron di panel; di layar sempit panel tampil sebagai bottom sheet.
+Panel mengambang di kanan peta berisi dua kartu floating terpisah dengan jarak, Recent dan Statistik, yang isinya mengikuti filter kategori + pencarian + Area aktif. Panel bisa dibuka/ditutup lewat ikon di pojok kanan atas peta dan diciutkan lewat tombol chevron di kartu Recent; di layar sempit panel tampil sebagai bottom sheet berisi kedua kartu terpisah.
 _Avoid_: Sidebar, statistik panel
 
 **Recent**:
-Tab di Panel Info yang menampilkan daftar Artikel terbaru berdasarkan tanggal terbit dari kumpulan Artikel yang sedang tersaring.
+Kartu di Panel Info yang menampilkan maksimal dua Artikel terbaru berdasarkan tanggal terbit dari kumpulan Artikel yang sedang tersaring.
 _Avoid_: Terbaru, latest
 
 **Statistik**:
-Tab di Panel Info yang merangkum jumlah Artikel tersaring: total, sebaran per kategori, sebaran per kabupaten, dan Artikel Tanpa Region yang dihitung terpisah.
+Kartu di Panel Info yang menampilkan jumlah Artikel tersaring: total, sebaran per kategori, sebaran per kabupaten, dan Artikel Tanpa Region yang dihitung terpisah.
 _Avoid_: Statistic, ringkasan

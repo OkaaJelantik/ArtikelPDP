@@ -31,7 +31,7 @@ Aplikasi web statis (Vite + React + TypeScript + Tailwind + shadcn/ui) ada di `w
 `web/src/data/artikel.json` saat build (ADR-0002). Alurnya: crawl lokal → ekspor → commit → push
 `main` → Vercel redeploy. Tidak ada database atau panggilan jaringan saat build.
 Katalog mendukung Area pada tiga Level Area (desa/kecamatan/kabupaten), Mode Sebaran
-(`?mode=sebaran`, gradasi warna per Region), dan Panel Info dengan tab Recent/Statistik; detail
+(`?mode=sebaran`, gradasi warna per Region), dan Panel Info berisi kartu Recent dan Statistik terpisah; detail
 perilaku dan kontrak URL ada di [`web/README.md`](web/README.md).
 
 ```bash
@@ -190,15 +190,15 @@ layar.
   secara ringan: naik maksimal 2 level dari zoom saat ini, dibatasi ceiling zoom 12, tidak pernah
   zoom out, dan tidak berubah bila zoom saat ini sudah di atas ceiling — pan dan zoom terjadi dalam
   satu animasi. Klik/tap Region aktif untuk melepas Area tetap memusatkan peta pada level zoom yang
-  sama. Pemilihan/penggantian/penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tetap
-  berjalan seperti biasa. Di ponsel saat bottom sheet Panel Daftar terbuka, pusat mengacu pada area
+  sama. Pemilihan/penggantian/penghapusan Area, Badge Area, dan state URL tetap berjalan seperti
+  biasa. Di ponsel saat bottom sheet Panel Daftar terbuka, pusat mengacu pada area
   peta yang terlihat di atas sheet (wadah peta di ponsel sudah disisihkan di atas sheet oleh
   padding `main` di `Katalog`). Centroid dihitung lewat `web/src/lib/centroid.ts`; target zoom saat
   klik lewat fungsi murni `targetZoomKlikRegion` di `web/src/lib/zoom-region.ts`.
 - **Escape melepas Area & kembali ke seluruh Bali**: menekan `Escape` melepas Area aktif lewat
   jalur yang sama dengan tombol "Hapus Area" (parameter `area` hilang dari URL; kategori,
   pencarian, mode, sort, dan parameter lain dipertahankan) lalu mengembalikan peta ke tampilan
-  seluruh Bali dengan `fitBounds` yang sama seperti tombol "Semua Bali", juga saat tidak ada Area
+  seluruh Bali dengan `fitBounds` seluruh Bali, juga saat tidak ada Area
   aktif. Shortcut diabaikan saat fokus berada di input/pencarian/textarea/select/contenteditable.
   Di ponsel, bila bottom sheet Panel Info terbuka `Escape` menutupnya; bila bottom sheet Panel
   Daftar terbuka `Escape` menutup sheet itu (Area tetap aktif). Kedua bottom sheet saling

@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ChevronRight, MapPin } from 'lucide-react'
 import type { Artikel } from '@/types'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { formatTanggal, lokasiTampil, nadaKategori, type NadaKategori } from '@/lib/artikel'
 import { ambilIndexBatas, type IndexBatas } from '@/lib/batas-wilayah'
 import {
@@ -12,14 +11,10 @@ import {
 } from '@/lib/statistik'
 import { cn } from 'cn'
 
-export type TabInfo = 'recent' | 'statistik'
-
 export interface PanelInfoProps {
   /** Artikel yang sudah tersaring kategori + q + Area aktif. */
   artikel: readonly Artikel[]
-  tabAktif: TabInfo
-  onTabChange: (tab: TabInfo) => void
-  /** Menutup/ciutkan Panel Info (tombol chevron di kepala panel). */
+  /** Menutup/ciutkan seluruh Panel Info (tombol chevron di kepala kartu Recent). */
   onTutup: () => void
   /**
    * `mengambang` = panel kanan desktop; `lembar` = isi bottom sheet ponsel
@@ -34,34 +29,21 @@ const WARNA_KATEGORI: Record<NadaKategori, string> = {
   netral: 'bg-parchment text-ink-secondary',
 }
 
-const ID_TAB: Record<TabInfo, string> = {
-  recent: 'tab-panel-info-recent',
-  statistik: 'tab-panel-info-statistik',
-}
+const KELAS_KARTU =
+  'shrink-0 overflow-hidden rounded-2xl bg-ivory/95 shadow-[0_8px_24px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10 backdrop-blur-sm'
 
-const ID_PANEL: Record<TabInfo, string> = {
-  recent: 'panel-info-recent',
-  statistik: 'panel-info-statistik',
-}
-
-const URUTAN_TAB: readonly TabInfo[] = ['recent', 'statistik']
-
-/** Panel Info mengambang di kanan peta: tab Recent dan Statistik. */
+/** Panel Info mengambang di kanan peta: dua kartu terpisah, Recent dan Statistik. */
 export function PanelInfo({
   artikel,
-  tabAktif,
-  onTabChange,
   onTutup,
   varian = 'mengambang',
 }: PanelInfoProps) {
   const dalamLembar = varian === 'lembar'
-  // Nama kabupaten di-resolve dari index batas wilayah saat tab Statistik dibuka.
+  // Nama kabupaten di-resolve dari index batas wilayah saat Panel Info dipasang.
   // Bila index gagal dimuat, Statistik memakai fallback "Kabupaten <kode>".
   const [index, setIndex] = useState<IndexBatas | null>(null)
-  const tabRef = useRef<Partial<Record<TabInfo, HTMLButtonElement | null>>>({})
 
   useEffect(() => {
-    if (tabAktif !== 'statistik' || index) return
     let aktif = true
     ambilIndexBatas()
       .then((hasil) => {
@@ -73,7 +55,7 @@ export function PanelInfo({
     return () => {
       aktif = false
     }
-  }, [tabAktif, index])
+  }, [])
 
   const statistik = useMemo(
     () => statistikKatalog(artikel, index),
@@ -82,111 +64,49 @@ export function PanelInfo({
 
   const kosong = artikel.length === 0
 
-  function tanganiNavigasiTab(
-    event: KeyboardEvent<HTMLButtonElement>,
-    tab: TabInfo,
-  ) {
-    const posisi = URUTAN_TAB.indexOf(tab)
-    let tujuan: TabInfo | null = null
-    if (event.key === 'ArrowRight') {
-      tujuan = URUTAN_TAB[(posisi + 1) % URUTAN_TAB.length]
-    } else if (event.key === 'ArrowLeft') {
-      tujuan = URUTAN_TAB[(posisi - 1 + URUTAN_TAB.length) % URUTAN_TAB.length]
-    } else if (event.key === 'Home') {
-      tujuan = URUTAN_TAB[0]
-    } else if (event.key === 'End') {
-      tujuan = URUTAN_TAB[URUTAN_TAB.length - 1]
-    }
-    if (!tujuan) return
-    event.preventDefault()
-    onTabChange(tujuan)
-    tabRef.current[tujuan]?.focus()
-  }
-
   return (
     <section
       aria-label="Panel Info"
       data-varian={varian}
       data-slot="panel-info"
       className={cn(
-        'flex flex-col overflow-hidden bg-ivory text-basalt',
-        dalamLembar
-          ? 'h-full w-full'
-          : 'max-h-full w-[var(--lebar-panel-info)] rounded-2xl shadow-[0_8px_24px_rgba(28,25,23,0.16)] ring-1 ring-basalt/10',
+        'flex min-h-0 flex-col text-basalt',
+        dalamLembar ? 'h-full w-full' : 'max-h-full w-[var(--lebar-panel-info)]',
       )}
     >
       {dalamLembar ? (
         <div
           aria-hidden="true"
-          className="mx-auto mt-2 h-1.5 w-9 shrink-0 rounded-full bg-basalt/15"
+          className="mx-auto mt-2 mb-2 h-1.5 w-9 shrink-0 rounded-full bg-basalt/15"
         />
       ) : null}
 
-      <header
+      <div
+        data-slot="panel-info-kartu"
         className={cn(
-          'flex shrink-0 items-center justify-between gap-2 border-b border-basalt/10 px-4 pb-3',
-          dalamLembar ? 'pt-3' : 'pt-4',
+          'flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain',
+          dalamLembar ? 'flex-1 px-3 pb-3' : '',
         )}
       >
-        <h2 className="font-serif text-lg leading-tight font-semibold tracking-tight text-basalt">
-          Panel Info
-        </h2>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Tutup Panel Info"
-          title="Tutup Panel Info"
-          onClick={onTutup}
-          className="-mr-1.5 shrink-0 text-ink-muted"
-        >
-          <ChevronRight aria-hidden="true" />
-        </Button>
-      </header>
-
-      <div
-        role="tablist"
-        aria-label="Tab Panel Info"
-        className="mx-4 mt-3 flex shrink-0 items-center gap-0.5 rounded-lg bg-parchment p-0.5"
-      >
-        {URUTAN_TAB.map((tab) => {
-          const aktif = tabAktif === tab
-          const label = tab === 'recent' ? 'Recent' : 'Statistik'
-          return (
-            <button
-              key={tab}
+        <section aria-label="Recent" data-slot="panel-info-recent" className={KELAS_KARTU}>
+          <header className="flex items-center justify-between gap-2 border-b border-basalt/10 px-4 py-3">
+            <h2 className="font-serif text-lg leading-tight font-semibold tracking-tight text-basalt">
+              Recent
+            </h2>
+            <Button
               type="button"
-              role="tab"
-              ref={(el) => {
-                tabRef.current[tab] = el
-              }}
-              id={ID_TAB[tab]}
-              aria-selected={aktif}
-              aria-controls={ID_PANEL[tab]}
-              tabIndex={aktif ? 0 : -1}
-              onClick={() => onTabChange(tab)}
-              onKeyDown={(event) => tanganiNavigasiTab(event, tab)}
-              className={cn(
-                'flex-1 rounded-md px-2 py-1.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-terra/50',
-                aktif
-                  ? 'bg-white text-basalt shadow-sm'
-                  : 'text-ink-secondary hover:text-basalt',
-              )}
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Tutup Panel Info"
+              title="Tutup Panel Info"
+              onClick={onTutup}
+              className="-mr-1.5 shrink-0 text-ink-muted"
             >
-              {label}
-            </button>
-          )
-        })}
-      </div>
+              <ChevronRight aria-hidden="true" />
+            </Button>
+          </header>
 
-      <ScrollArea className="min-h-0 flex-1">
-        {tabAktif === 'recent' ? (
-          <div
-            role="tabpanel"
-            id={ID_PANEL.recent}
-            aria-labelledby={ID_TAB.recent}
-            className="px-3 pt-3 pb-4"
-          >
+          <div className="px-3 pt-3 pb-4">
             {kosong ? (
               <p className="rounded-lg bg-parchment px-3 py-6 text-center text-xs leading-relaxed text-ink-muted">
                 Tidak ada Artikel yang cocok dengan filter saat ini.
@@ -236,13 +156,20 @@ export function PanelInfo({
               </ul>
             )}
           </div>
-        ) : (
-          <div
-            role="tabpanel"
-            id={ID_PANEL.statistik}
-            aria-labelledby={ID_TAB.statistik}
-            className="flex flex-col gap-4 px-4 pt-3 pb-4"
-          >
+        </section>
+
+        <section
+          aria-label="Statistik"
+          data-slot="panel-info-statistik"
+          className={KELAS_KARTU}
+        >
+          <header className="flex items-center justify-between gap-2 border-b border-basalt/10 px-4 py-3">
+            <h2 className="font-serif text-lg leading-tight font-semibold tracking-tight text-basalt">
+              Statistik
+            </h2>
+          </header>
+
+          <div className="flex flex-col gap-4 px-4 pt-3 pb-4">
             {kosong ? (
               <p className="rounded-lg bg-parchment px-3 py-6 text-center text-xs leading-relaxed text-ink-muted">
                 Tidak ada Artikel yang cocok dengan filter saat ini.
@@ -323,8 +250,8 @@ export function PanelInfo({
               ) : null}
             </section>
           </div>
-        )}
-      </ScrollArea>
+        </section>
+      </div>
     </section>
   )
 }

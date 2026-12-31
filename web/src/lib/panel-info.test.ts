@@ -34,7 +34,7 @@ describe('tata letak Panel Info desktop', () => {
         kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
         bawah: 12 + 56,
       },
-      kontrol: { kiri: 1024 - 56 - 440 - 60, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 166 },
+      kontrol: { kiri: 1024 - 56 - 440 - 78, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 90 },
     },
     {
       nama: '1024px (chip 3 baris karena Area aktif)',
@@ -45,7 +45,7 @@ describe('tata letak Panel Info desktop', () => {
         kanan: 1024 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
         bawah: 12 + 90,
       },
-      kontrol: { kiri: 1024 - 56 - 440 - 60, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 166 },
+      kontrol: { kiri: 1024 - 56 - 440 - 78, atas: 56, kanan: 1024 - 56 - 440 - 12, bawah: 90 },
     },
     {
       nama: '1280px',
@@ -56,11 +56,11 @@ describe('tata letak Panel Info desktop', () => {
         kanan: 1280 - 56 - 440 - RESERVASI_KANAN_BARIS_CHIP,
         bawah: 12 + 28,
       },
-      kontrol: { kiri: 1280 - 56 - 440 - 60, atas: 56, kanan: 1280 - 56 - 440 - 12, bawah: 166 },
+      kontrol: { kiri: 1280 - 56 - 440 - 78, atas: 56, kanan: 1280 - 56 - 440 - 12, bawah: 90 },
     },
   ] as const
 
-  it.each(kasus)('tidak menimpa chip, kontrol zoom/Semua Bali, maupun atribusi di $nama', ({ lebarPeta, chip, kontrol }) => {
+  it.each(kasus)('tidak menimpa chip, kontrol zoom horizontal, maupun atribusi di $nama', ({ lebarPeta, chip, kontrol }) => {
     const top = topPanelInfoDesktop(Math.max(chip.bawah, kontrol.bawah))
     const panel: Kotak = {
       kiri: lebarPeta - JARAK_PANEL_INFO_KE_TEPI - LEBAR_PANEL_INFO,

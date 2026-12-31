@@ -129,6 +129,14 @@ describe('Panel Info: toggle, default viewport, dan collapse', () => {
 
     const panel = within(dialog!).getByRole('region', { name: 'Panel Info' })
     expect(panel.querySelector('.lucide-x')).toBeNull()
+    const recent = within(panel).getByRole('region', { name: 'Recent' })
+    const statistik = within(panel).getByRole('region', { name: 'Statistik' })
+    expect(recent).toBeVisible()
+    expect(statistik).toBeVisible()
+    expect(recent.parentElement).toBe(statistik.parentElement)
+    expect(recent.parentElement).toHaveClass('gap-3')
+    expect(within(panel).queryByRole('tablist')).not.toBeInTheDocument()
+    expect(within(panel).queryByRole('tab')).not.toBeInTheDocument()
     const collapse = within(dialog!).getByRole('button', { name: 'Tutup Panel Info' })
     expect(collapse.querySelector('.lucide-chevron-right')).not.toBeNull()
 
@@ -225,7 +233,7 @@ describe('Panel Info: toggle, default viewport, dan collapse', () => {
   })
 })
 
-describe('Panel Info: tab Recent dan Statistik', () => {
+describe('Panel Info: dua kartu terpisah Recent dan Statistik', () => {
   beforeEach(() => {
     pasangFetchBatas()
   })
@@ -233,8 +241,12 @@ describe('Panel Info: tab Recent dan Statistik', () => {
     vi.unstubAllGlobals()
   })
 
-  it('tab Recent default, role tab/tabpanel benar, maksimal 8 Artikel dan tautan tab baru', async () => {
-    const user = userEvent.setup()
+  const kartuRecent = () =>
+    within(panelInfo()!).getByRole('region', { name: 'Recent' })
+  const kartuStatistik = () =>
+    within(panelInfo()!).getByRole('region', { name: 'Statistik' })
+
+  it('menampilkan dua kartu terpisah tanpa tab; Recent maksimal 2 Artikel dan tautan tab baru', () => {
     const banyak: Artikel[] = Array.from({ length: 10 }, (_, i) => ({
       ...artikelBeduluPura,
       id: 100 + i,
@@ -242,22 +254,30 @@ describe('Panel Info: tab Recent dan Statistik', () => {
       tanggal: `2026-${String(i + 1).padStart(2, '0')}-01`,
       region: null,
     }))
-    const url = buatAdapterUrl()
-    renderDesktop(url, buatDataWeb(banyak))
+    renderDesktop(buatAdapterUrl(), buatDataWeb(banyak))
 
     const panel = panelInfo()!
-    const tablist = within(panel).getByRole('tablist', { name: 'Tab Panel Info' })
-    const tabRecent = within(tablist).getByRole('tab', { name: 'Recent' })
-    const tabStatistik = within(tablist).getByRole('tab', { name: 'Statistik' })
-    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
-    expect(tabStatistik).toHaveAttribute('aria-selected', 'false')
+    expect(within(panel).queryByRole('tablist')).not.toBeInTheDocument()
+    expect(within(panel).queryByRole('tab')).not.toBeInTheDocument()
+    expect(within(panel).queryByRole('tabpanel')).not.toBeInTheDocument()
 
-    const panelRecent = within(panel).getByRole('tabpanel')
-    expect(panelRecent).toHaveAttribute('aria-labelledby', tabRecent.id)
-    const items = within(panelRecent).getAllByRole('listitem')
-    expect(items).toHaveLength(8)
+    const recent = within(panel).getByRole('region', { name: 'Recent' })
+    const statistik = within(panel).getByRole('region', { name: 'Statistik' })
+    expect(recent).toBeVisible()
+    expect(statistik).toBeVisible()
+    expect(recent).toHaveAttribute('data-slot', 'panel-info-recent')
+    expect(statistik).toHaveAttribute('data-slot', 'panel-info-statistik')
+    // Dua kartu bertumpuk dalam satu wadah dengan gap.
+    const wadahKartu = recent.parentElement!
+    expect(wadahKartu).toBe(statistik.parentElement)
+    expect(wadahKartu).toHaveClass('gap-3')
+    expect(within(recent).getByRole('heading', { name: 'Recent' })).toBeVisible()
+    expect(within(statistik).getByRole('heading', { name: 'Statistik' })).toBeVisible()
+
+    const items = within(recent).getAllByRole('listitem')
+    expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('Artikel Banyak 10')
-    expect(items[7]).toHaveTextContent('Artikel Banyak 3')
+    expect(items[1]).toHaveTextContent('Artikel Banyak 9')
 
     const link = within(items[0]).getByRole('link', { name: /Artikel Banyak 10/ })
     expect(link).toHaveAttribute('href', 'https://budayabali.com/id/artikel-bedulu-pura')
@@ -266,46 +286,9 @@ describe('Panel Info: tab Recent dan Statistik', () => {
     expect(within(items[0]).getByText('Bedulu, Gianyar')).toBeVisible()
     expect(items[0].querySelector('time')).toHaveAttribute('dateTime', '2026-10-01')
 
-    await user.click(tabStatistik)
-    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
-    expect(tabRecent).toHaveAttribute('aria-selected', 'false')
-    expect(within(panel).getByRole('tabpanel')).toHaveAttribute('aria-labelledby', tabStatistik.id)
-    expect(url.search()).toBe('')
-  })
-
-  it('tablist mendukung ArrowLeft/ArrowRight/Home/End untuk memindahkan fokus dan mengaktifkan tab', async () => {
-    const user = userEvent.setup()
-    renderDesktop()
-
-    const panel = panelInfo()!
-    const tablist = within(panel).getByRole('tablist', { name: 'Tab Panel Info' })
-    const tabRecent = within(tablist).getByRole('tab', { name: 'Recent' })
-    const tabStatistik = within(tablist).getByRole('tab', { name: 'Statistik' })
-
-    tabRecent.focus()
-    await user.keyboard('{ArrowRight}')
-    expect(tabStatistik).toHaveFocus()
-    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
-    expect(within(panel).getByRole('tabpanel')).toHaveAttribute(
-      'aria-labelledby',
-      tabStatistik.id,
-    )
-
-    await user.keyboard('{ArrowRight}')
-    expect(tabRecent).toHaveFocus()
-    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
-
-    await user.keyboard('{ArrowLeft}')
-    expect(tabStatistik).toHaveFocus()
-    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
-
-    await user.keyboard('{Home}')
-    expect(tabRecent).toHaveFocus()
-    expect(tabRecent).toHaveAttribute('aria-selected', 'true')
-
-    await user.keyboard('{End}')
-    expect(tabStatistik).toHaveFocus()
-    expect(tabStatistik).toHaveAttribute('aria-selected', 'true')
+    // Kartu Statistik tetap tampil bersamaan tanpa perlu berpindah tab.
+    expect(within(statistik).getByText('Total Artikel')).toBeVisible()
+    expect(within(statistik).getByText('Total Artikel').parentElement).toHaveTextContent('10')
   })
 
   it('Recent dan Statistik mengikuti filter kategori, pencarian, dan Area aktif', async () => {
@@ -313,10 +296,9 @@ describe('Panel Info: tab Recent dan Statistik', () => {
     const url = buatAdapterUrl('?area=51.04.02.2007')
     renderDesktop(url)
 
-    let panel = panelInfo()!
     // Area Bedulu: hanya dua Artikel Bedulu.
     expect(
-      within(panel)
+      within(kartuRecent())
         .getAllByRole('listitem')
         .map((li) => within(li).queryByRole('link')?.textContent),
     ).toEqual([
@@ -329,21 +311,21 @@ describe('Panel Info: tab Recent dan Statistik', () => {
     await user.click(screen.getByRole('menuitemcheckbox', { name: 'Pura' }))
     await user.keyboard('{Escape}')
 
-    panel = panelInfo()!
-    expect(within(panel).getAllByRole('listitem')).toHaveLength(1)
-    expect(within(panel).getByRole('link', { name: /Artikel Bedulu Pura/ })).toBeVisible()
+    expect(within(kartuRecent()).getAllByRole('listitem')).toHaveLength(1)
+    expect(
+      within(kartuRecent()).getByRole('link', { name: /Artikel Bedulu Pura/ }),
+    ).toBeVisible()
 
-    await user.click(within(panel).getByRole('tab', { name: 'Statistik' }))
-    const panelStatistik = within(panel).getByRole('tabpanel')
-    expect(within(panelStatistik).getByText('Total Artikel')).toBeVisible()
-    const kategori = within(panelStatistik).getByRole('region', {
+    const statistik = kartuStatistik()
+    expect(within(statistik).getByText('Total Artikel')).toBeVisible()
+    const kategori = within(statistik).getByRole('region', {
       name: 'Statistik per kategori',
     })
     expect(within(kategori).getByText('Pura')).toBeVisible()
     expect(within(kategori).queryByText('Tradisi')).not.toBeInTheDocument()
     // Nama kabupaten di-resolve dari index batas wilayah.
-    expect(await within(panelStatistik).findByText('Kabupaten Gianyar')).toBeVisible()
-    const kabupaten = within(panelStatistik).getByRole('region', {
+    expect(await within(statistik).findByText('Kabupaten Gianyar')).toBeVisible()
+    const kabupaten = within(statistik).getByRole('region', {
       name: 'Statistik per kabupaten',
     })
     expect(within(kabupaten).queryByText('Tanpa Region')).not.toBeInTheDocument()
@@ -351,36 +333,28 @@ describe('Panel Info: tab Recent dan Statistik', () => {
 
     // Hapus Area: semua Artikel Pura masuk, termasuk tanpa Region.
     await user.click(screen.getByRole('button', { name: 'Hapus Area' }))
-    panel = panelInfo()!
-    const statistikBaru = within(panel).getByRole('tabpanel')
+    const statistikBaru = kartuStatistik()
     await waitFor(() =>
       expect(within(statistikBaru).getByText('Tanpa Region')).toBeVisible(),
     )
-    expect(
-      within(statistikBaru).getByText('Total Artikel').parentElement,
-    ).toHaveTextContent('4')
+    expect(within(statistikBaru).getByText('Total Artikel').parentElement).toHaveTextContent('4')
   })
 
-  it('menampilkan empty state saat tidak ada Artikel cocok', async () => {
-    const user = userEvent.setup()
+  it('menampilkan empty state saat tidak ada Artikel cocok', () => {
     renderDesktop(buatAdapterUrl('?q=tidak-ada'))
 
-    const panel = panelInfo()!
+    const recent = kartuRecent()
     expect(
-      within(panel).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
+      within(recent).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
     ).toBeVisible()
+    expect(within(recent).queryByRole('list')).not.toBeInTheDocument()
 
-    await user.click(within(panel).getByRole('tab', { name: 'Statistik' }))
-    const panelStatistik = within(panel).getByRole('tabpanel')
+    const statistik = kartuStatistik()
     expect(
-      within(panelStatistik).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
+      within(statistik).getByText('Tidak ada Artikel yang cocok dengan filter saat ini.'),
     ).toBeVisible()
-    expect(within(panelStatistik).getByText('Total Artikel')).toBeVisible()
-    expect(
-      within(panelStatistik)
-        .getAllByText('0')
-        .length,
-    ).toBeGreaterThan(0)
+    expect(within(statistik).getByText('Total Artikel')).toBeVisible()
+    expect(within(statistik).getByText('Total Artikel').parentElement).toHaveTextContent('0')
   })
 })
 
@@ -412,10 +386,20 @@ describe('Panel Info: toggle di AreaPeta', () => {
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
     expect(toggle).toHaveClass('absolute', 'top-3', 'right-3')
 
-    const zoom = screen.getByRole('button', { name: 'Perbesar peta' })
-    const wadahZoom = zoom.closest('.absolute')
+    const zoomIn = screen.getByRole('button', { name: 'Perbesar peta' })
+    const zoomOut = screen.getByRole('button', { name: 'Perkecil peta' })
+    const wadahZoom = zoomIn.closest('.absolute')
     expect(wadahZoom).not.toBeNull()
+    expect(wadahZoom).toHaveAttribute('data-slot', 'kontrol-peta')
     expect(wadahZoom).toHaveClass('top-14', 'right-3')
+    const barisZoom = zoomIn.closest('[data-slot="kontrol-zoom"]')
+    expect(barisZoom).not.toBeNull()
+    expect(barisZoom).toBe(zoomOut.closest('[data-slot="kontrol-zoom"]'))
+    expect(barisZoom).toHaveClass('flex-row')
+    expect(zoomIn.parentElement).toBe(barisZoom)
+    expect(zoomOut.parentElement).toBe(barisZoom)
+    expect(screen.queryByRole('button', { name: /Semua Bali/ })).not.toBeInTheDocument()
+    expect(zoomIn.querySelector('.lucide-maximize-2')).toBeNull()
     const barisChip = document.querySelector('[data-slot="baris-chip"]')
     expect(barisChip).toHaveClass('right-28')
     expect(barisChip).not.toHaveClass('right-16')
@@ -438,7 +422,7 @@ describe('Panel Info: toggle di AreaPeta', () => {
         toJSON: () => ({}),
       }) as DOMRect
     const kotakChip = buatKotak(12, 12, 452, 90)
-    const kotakKontrol = buatKotak(468, 56, 48, 110)
+    const kotakKontrol = buatKotak(468, 56, 66, 34)
     const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(
       function (this: Element) {
         if (this.matches('[data-slot="baris-chip"]')) {

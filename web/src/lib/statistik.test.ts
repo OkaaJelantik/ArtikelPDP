@@ -116,7 +116,7 @@ describe('statistikKatalog', () => {
     expect(hasil.tanpaRegion).toBe(1)
   })
 
-  it('Recent maksimal 8 Artikel, urut tanggal terbaru lalu id terbesar', () => {
+  it('Recent maksimal 2 Artikel, urut tanggal terbaru lalu id terbesar', () => {
     const data = [
       artikelUji(1, '2026-01-01'),
       artikelUji(2, '2026-03-01'),
@@ -128,13 +128,15 @@ describe('statistikKatalog', () => {
       artikelUji(8, '2026-04-01'),
       artikelUji(9, '2026-06-01'),
       artikelUji(10, '2025-12-01'),
+      artikelUji(11, '2026-07-01'),
     ]
     const hasil = statistikKatalog(data)
 
+    expect(MAKS_RECENT).toBe(2)
     expect(hasil.recent).toHaveLength(MAKS_RECENT)
-    expect(hasil.recent.map((a) => a.id)).toEqual([7, 9, 4, 8, 5, 2, 3, 6])
+    expect(hasil.recent.map((a) => a.id)).toEqual([11, 7])
     // id lebih besar menang saat tanggal sama.
-    expect(hasil.recent[4].id).toBe(5)
+    expect(hasil.recent[0].id).toBe(11)
   })
 
   it('mengembalikan Statistik Katalog kosong untuk kumpulan Artikel kosong', () => {

@@ -4,8 +4,8 @@ import { kodeKabupatenDariArea } from '@/lib/area'
 import type { IndexBatas } from '@/lib/batas-wilayah'
 import { daftarKategori, type KategoriCount } from '@/lib/katalog'
 
-/** Jumlah maksimum Artikel pada tab Recent. */
-export const MAKS_RECENT = 8
+/** Jumlah maksimum Artikel pada kartu Recent. */
+export const MAKS_RECENT = 2
 
 /** Label kelompok Artikel yang tidak punya Region (Bali Umum/luar Bali). */
 export const LABEL_TANPA_REGION = 'Tanpa Region'
@@ -23,7 +23,7 @@ export interface StatistikKatalog {
   perKabupaten: KabupatenCount[]
   /** Artikel tanpa Region (atau dengan kode Region yang tidak bisa dipetakan). */
   tanpaRegion: number
-  /** Maksimal 8 Artikel terbaru, urut tanggal terbaru lalu id terbesar. */
+  /** Maksimal 2 Artikel terbaru, urut tanggal terbaru lalu id terbesar. */
   recent: Artikel[]
 }
 
@@ -42,7 +42,7 @@ function namaKabupaten(kode: string, index: IndexBatas | null | undefined): stri
  * - `perKabupaten` jumlah per kabupaten/kota dari prefix 4 digit kode Region,
  *   dengan nama dari `IndexBatas` bila tersedia (fallback `Kabupaten <kode>`);
  * - `tanpaRegion` Artikel tanpa Region dihitung terpisah;
- * - `recent` maksimal 8 Artikel, urut `tanggal` terbaru lalu `id` terbesar.
+ * - `recent` maksimal 2 Artikel, urut `tanggal` terbaru lalu `id` terbesar.
  */
 export function statistikKatalog(
   artikel: readonly Artikel[],

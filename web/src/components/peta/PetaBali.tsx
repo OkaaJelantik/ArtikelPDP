@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { Maximize2, Minus, Plus } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   BBOX_BALI,
@@ -443,7 +443,7 @@ export function PetaBali({
   }, [siap, index])
 
   // Sinyal reset dari Katalog (Escape) mengembalikan peta ke seluruh Bali dengan
-  // `fitBounds` yang sama seperti tombol "Semua Bali". Nilai awal mount diabaikan.
+  // `fitBounds` Bali. Nilai awal mount diabaikan.
   useEffect(() => {
     if (sinyalSebelumnyaRef.current === sinyalTampilkanSemuaBali) return
     sinyalSebelumnyaRef.current = sinyalTampilkanSemuaBali
@@ -563,9 +563,12 @@ export function PetaBali({
       {/* Mulai di bawah tombol toggle Panel Info (top-3 right-3) agar tidak menabrak. */}
       <div
         data-slot="kontrol-peta"
-        className="pointer-events-none absolute top-14 right-3 z-[500] flex flex-col items-end gap-1.5"
+        className="pointer-events-none absolute top-14 right-3 z-[500] flex items-center"
       >
-        <div className="pointer-events-auto flex flex-col overflow-hidden rounded-lg border border-basalt/10 bg-white shadow-md">
+        <div
+          data-slot="kontrol-zoom"
+          className="pointer-events-auto flex flex-row overflow-hidden rounded-lg border border-basalt/10 bg-white shadow-md"
+        >
           <Button
             type="button"
             variant="ghost"
@@ -583,22 +586,12 @@ export function PetaBali({
             size="icon"
             aria-label="Perkecil peta"
             title="Perkecil peta"
-            className="rounded-none border-t border-basalt/10"
+            className="rounded-none border-l border-basalt/10"
             onClick={() => petaRef.current?.zoomOut()}
           >
             <Minus aria-hidden="true" />
           </Button>
         </div>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          className="pointer-events-auto shadow-md"
-          onClick={() => tampilkanSeluruhBali(petaRef.current)}
-        >
-          <Maximize2 aria-hidden="true" />
-          Semua Bali
-        </Button>
       </div>
     </div>
   )
