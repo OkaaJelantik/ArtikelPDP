@@ -43,3 +43,19 @@ _Avoid_: Pin, label harga
 **Label Region**:
 Keterangan kontekstual yang muncul saat kursor berada di atas sebuah Region di peta, menampilkan nama wilayah sesuai Level Area aktif (desa/kecamatan/kabupaten) dan jumlah Artikel di cakupan itu yang cocok dengan filter kategori + pencarian aktif (Area aktif tidak memengaruhi angka; cakupan tanpa Artikel cocok menampilkan `0 Artikel`) tanpa mengubah Area aktif. Hanya wilayah yang sedang di-hover yang diberi label dan highlight cakupannya.
 _Avoid_: Legend, tooltip, label peta
+
+**Mode Sebaran**:
+Mode tampilan peta yang mewarnai setiap Region menurut jumlah Artikel yang cocok dengan filter kategori + pencarian aktif, diagregasi sesuai Level Area aktif. Sebaran selalu mencakup seluruh Bali; Area aktif tidak membatasi warna. Mode ini bisa dinyalakan/dimatikan dan disimpan di URL.
+_Avoid_: Heatmap, choropleth, peta panas
+
+**Panel Info**:
+Panel mengambang di kanan peta berisi dua tab, Recent dan Statistik, yang isinya mengikuti filter kategori + pencarian + Area aktif. Panel bisa dibuka/ditutup lewat ikon di pojok kanan atas peta dan diciutkan lewat tombol chevron di panel; di layar sempit panel tampil sebagai bottom sheet.
+_Avoid_: Sidebar, statistik panel
+
+**Recent**:
+Tab di Panel Info yang menampilkan daftar Artikel terbaru berdasarkan tanggal terbit dari kumpulan Artikel yang sedang tersaring.
+_Avoid_: Terbaru, latest
+
+**Statistik**:
+Tab di Panel Info yang merangkum jumlah Artikel tersaring: total, sebaran per kategori, dan sebaran per kabupaten.
+_Avoid_: Statistic, ringkasan
