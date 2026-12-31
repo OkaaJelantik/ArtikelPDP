@@ -92,7 +92,8 @@ export function AreaPeta({
         <div
           role="group"
           aria-label="Level Area"
-          className="pointer-events-auto inline-flex items-center gap-1.5"
+          data-slot="segmented-level"
+          className="pointer-events-auto inline-flex items-center gap-0.5 rounded-lg bg-white p-0.5 shadow-md ring-1 ring-basalt/20 backdrop-blur-sm"
         >
           {LEVEL_AREA.map((level) => {
             const aktif = levelArea === level
@@ -106,10 +107,10 @@ export function AreaPeta({
                 title={`Pilih Area level ${LABEL_LEVEL_AREA[level]}`}
                 onClick={() => onLevelChange?.(level)}
                 className={cn(
-                  'h-7 rounded-full px-2.5 text-[11px] font-semibold shadow-sm ring-1 backdrop-blur-sm',
+                  'h-6 rounded-md px-2 text-[11px] font-semibold shadow-none transition-colors',
                   aktif
-                    ? 'bg-terra text-primary-foreground ring-terra hover:bg-terra-dark hover:text-primary-foreground'
-                    : 'bg-white/90 text-ink-secondary ring-basalt/10 hover:bg-parchment hover:text-basalt',
+                    ? 'bg-terra text-primary-foreground shadow-sm hover:bg-terra-dark hover:text-primary-foreground'
+                    : 'bg-transparent text-ink-secondary hover:bg-parchment hover:text-basalt',
                 )}
               >
                 {LABEL_LEVEL_AREA[level]}
