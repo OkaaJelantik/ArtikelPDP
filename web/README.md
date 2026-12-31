@@ -163,10 +163,14 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   (`fill` + `stroke`) dan Panel Daftar langsung terfilter ke Artikel dengan
   `region.kode === area`. Hanya satu Area aktif; klik Region lain menggantikan, klik Region yang
   sama atau tombol "Hapus Area" menghapus Area (parameter `area` hilang dari URL).
-- Setiap klik/tap Region (termasuk klik Region aktif untuk men-deselect Area) memusatkan peta ke
-  centroid luas Region itu dengan animasi pan tanpa mengubah level zoom. Centroid dihitung dari
+- Setiap klik/tap Region memusatkan peta ke centroid luas Region itu dengan animasi. Saat Region
+  dipilih menjadi Area atau menggantikan Area lain, peta sekaligus zoom in ringan dalam satu
+  animasi: naik maksimal 2 level dari zoom saat ini, dibatasi ceiling zoom 12, tidak pernah zoom
+  out, dan tidak berubah bila zoom saat ini sudah di atas ceiling. Klik Region aktif untuk
+  men-deselect Area tetap memusatkan peta tetapi tidak mengubah zoom. Centroid dihitung dari
   geometri batas kabupaten yang sudah dimuat, bukan tengah bbox; di ponsel saat bottom sheet Panel
-  Daftar terbuka, pusat mengacu pada area peta yang terlihat di atas sheet. Pemilihan/penggantian/
+  Daftar terbuka, pusat mengacu pada area peta yang terlihat di atas sheet. Aturan target zoom ada
+  di fungsi murni `src/lib/zoom-region.ts` (`targetZoomKlikRegion`). Pemilihan/penggantian/
   penghapusan Area, Badge Area, tombol "Semua Bali", dan state URL tidak berubah.
 - Area digabung dengan filter kategori, pencarian, dan sort (#4). Artikel tanpa `region` (termasuk
   "Bali (Umum)", `null`, atau luar Bali) hanya muncul saat tidak ada Area aktif. Saat Area aktif
@@ -230,9 +234,10 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   Saat panel tertutup, PetaBali menampilkan Badge Area di centroid Region (overlay Leaflet) dan
   memanggil `onBukaPanel` saat diklik. Handler `click` tiap polygon Region memanggil
   `pusatkanKeRegion`: menghitung centroid luas Region lewat `centroidRegionDariKoleksi`, lalu
-  `panTo` beranimasi ke centroid pada zoom yang sama (klik Region aktif/deselect juga memusatkan
-  peta). Di ponsel, padding `main` di `Katalog` sudah menyisihkan ruang bottom sheet sehingga
-  pusat wadah peta adalah pusat area peta yang terlihat di atas sheet.
+  `flyTo` beranimasi ke centroid pada zoom target `targetZoomKlikRegion` saat Region dipilih/
+  diganti menjadi Area, atau `panTo` beranimasi pada zoom yang sama saat Region aktif diklik untuk
+  melepas Area. Di ponsel, padding `main` di `Katalog` sudah menyisihkan ruang bottom sheet
+  sehingga pusat wadah peta adalah pusat area peta yang terlihat di atas sheet.
 - **Hover Region & Label Region**: `PetaBali` memasang `mouseover`/`mousemove`/`mouseout` pada
   tiap polygon Region untuk memperbarui Region hover + koordinat kursor relatif wadah peta.
   Hanya pointer mouse yang memicu hover: pointer sentuh/pen dan mouse event kompatibilitas
@@ -296,6 +301,9 @@ onHapusArea, onBukaPanel, tampilan }`; test menginjeksi peta palsu lewat prop in
   `panelTerbuka`, `jumlahArtikelArea`, dan `onBukaPanel` di samping `area`, `namaArea`,
   `onPilihRegion`, `onHapusArea`.
 - `src/lib/centroid.ts` — logika murni centroid geometri Region (poligon/multipolygon + lubang).
+- `src/lib/zoom-region.ts` — logika murni target zoom saat klik Region (`targetZoomKlikRegion`,
+  ceiling `CEILING_ZOOM_KLIK_REGION = 12`): naik maksimal 2 level, dibatasi ceiling, tidak pernah
+  zoom out.
 - `src/lib/gaya-region.ts` — logika murni gaya Region (normal/hover/Area aktif, prioritas hover
   dan status panel) + komponen `src/components/LabelRegion.tsx` untuk Label Region yang mengikuti
   kursor di peta.
