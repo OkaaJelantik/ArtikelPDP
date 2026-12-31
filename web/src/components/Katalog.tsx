@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ChevronUp, List } from 'lucide-react'
 import type { DataWeb } from '@/types'
-import { daftarKategori, filterArtikel, sortArtikel } from '@/lib/katalog'
+import {
+  daftarKategori,
+  filterArtikel,
+  hitungArtikelPerRegion,
+  sortArtikel,
+} from '@/lib/katalog'
 import { muatNamaRegion, normalisasiKodeArea } from '@/lib/area'
 import { parseStateUrl, serializeStateUrl, type KatalogState } from '@/lib/state-url'
 import { adapterUrlBrowser, type AdapterUrlState } from '@/lib/adapter-url'
@@ -94,6 +99,13 @@ export function Katalog({
     [data.artikel, state.kategori, state.q, state.area, state.sort],
   )
   const jumlahArtikelArea = hitungJumlahBadgeArea(artikel, state.area)
+  // Preview jumlah Artikel per Region untuk Label Region: ikut kategori +
+  // pencarian, tetapi tidak memfilter Area aktif (sort juga tidak berpengaruh).
+  const jumlahArtikelPerRegion = useMemo(
+    () =>
+      hitungArtikelPerRegion(data.artikel, { kategori: state.kategori, q: state.q }),
+    [data.artikel, state.kategori, state.q],
+  )
 
   function perbarui(perubahan: Partial<KatalogState>, opsi?: { replace?: boolean }) {
     const baru = { ...state, ...perubahan }
@@ -125,6 +137,7 @@ export function Katalog({
       tampilan={tampilan}
       panelTerbuka={panelTerbuka}
       jumlahArtikelArea={jumlahArtikelArea}
+      jumlahArtikelPerRegion={jumlahArtikelPerRegion}
       onPilihRegion={pilihRegion}
       onHapusArea={hapusArea}
       onBukaPanel={() => setPanelTerbuka(true)}

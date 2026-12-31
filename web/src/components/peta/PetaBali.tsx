@@ -19,11 +19,7 @@ import { kodeKabupatenDariArea } from '@/lib/area'
 import { centroidRegionDariKoleksi } from '@/lib/centroid'
 import { gayaRegion } from '@/lib/gaya-region'
 import { targetZoomKlikRegion } from '@/lib/zoom-region'
-import {
-  LabelRegion,
-  type LabelRegionProps,
-  type PosisiLabelRegion,
-} from '@/components/LabelRegion'
+import { LabelRegion, type PosisiLabelRegion } from '@/components/LabelRegion'
 import type { RegionDipilih } from '@/lib/adapter-peta'
 
 /** Jarak Label Region dari ujung kursor agar tidak menutupi polygon yang ditunjuk. */
@@ -91,6 +87,11 @@ export interface PetaBaliProps {
   panelTerbuka: boolean
   /** Jumlah Artikel yang lolos filter aktif di Area (termasuk 0) untuk Badge Area. */
   jumlahArtikelArea: number
+  /**
+   * Jumlah Artikel yang cocok dengan filter kategori + pencarian aktif per
+   * `region.kode` (tanpa memfilter Area), untuk Label Region saat hover.
+   */
+  jumlahArtikelPerRegion: Record<string, number>
   /** Dipanggil saat Badge Area diklik untuk membuka kembali Panel Daftar. */
   onBukaPanel?: () => void
   /** Dipanggil saat polygon Region diklik (klik region yang sama ditangani Katalog). */
@@ -109,6 +110,7 @@ export function PetaBali({
   sempit = false,
   panelTerbuka,
   jumlahArtikelArea,
+  jumlahArtikelPerRegion,
   onBukaPanel,
   onPilihRegion,
 }: PetaBaliProps) {
@@ -127,7 +129,13 @@ export function PetaBali({
   const pointerTerakhirRef = useRef<string | null>(null)
   const [siap, setSiap] = useState(false)
   const [versiKoleksi, setVersiKoleksi] = useState(0)
-  const [hover, setHover] = useState<LabelRegionProps | null>(null)
+  // Simpan kode Region, bukan jumlahnya, agar angka di Label Region yang
+  // sedang tampil ikut berubah saat filter berubah tanpa keluar-masuk hover.
+  const [hover, setHover] = useState<{
+    kode: string
+    nama: string
+    posisi: PosisiLabelRegion
+  } | null>(null)
 
   // Sinkronkan nilai terbaru ke ref lewat effect (bukan saat render) agar
   // handler klik & style lapisan yang sudah terpasang membaca nilai terkini.
@@ -174,9 +182,8 @@ export function PetaBali({
     setHover((sebelumnya) =>
       berubah || !sebelumnya
         ? {
+            kode: properti.kode,
             nama: properti.nama,
-            kecamatan: properti.kecamatan,
-            kabupaten: properti.kabupaten,
             posisi,
           }
         : { ...sebelumnya, posisi },
@@ -477,8 +484,7 @@ export function PetaBali({
       {hover ? (
         <LabelRegion
           nama={hover.nama}
-          kecamatan={hover.kecamatan}
-          kabupaten={hover.kabupaten}
+          jumlahArtikel={jumlahArtikelPerRegion[hover.kode] ?? 0}
           posisi={hover.posisi}
         />
       ) : null}

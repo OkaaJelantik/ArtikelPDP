@@ -157,10 +157,12 @@ agar peta lega, tetapi atribusi Leaflet tetap tampil).
 - **Hover Region & Label Region**: saat kursor mouse di atas sebuah Region (perangkat sentuh tidak
   memicu hover), hanya Region itu yang mendapat highlight halus (fill gelap transparan tipis +
   stroke lebih tegas) dan muncul **Label Region** yang mengikuti kursor berisi nama Region serta
-  "kecamatan, kabupaten". Area aktif tetap terakota saat di-hover ketika Panel Daftar terbuka;
-  saat panel tertutup Area aktif kembali ke gaya normal tetapi hover tetap tampil. Highlight dan
-  Label Region hilang saat kursor keluar Region/peta, peta digeser/di-zoom, Panel Daftar
-  dibuka/ditutup, atau lapisan kabupaten dimuat ulang. Logika gaya ada di fungsi murni
+  jumlah Artikel di Region itu yang cocok dengan filter kategori + pencarian aktif (Area aktif tidak
+  memfilter angka; Region tanpa Artikel cocok menampilkan `0 Artikel`; angka ikut berubah saat
+  filter berubah tanpa harus keluar-masuk hover). Area aktif tetap terakota saat di-hover ketika
+  Panel Daftar terbuka; saat panel tertutup Area aktif kembali ke gaya normal tetapi hover tetap
+  tampil. Highlight dan Label Region hilang saat kursor keluar Region/peta, peta digeser/di-zoom,
+  Panel Daftar dibuka/ditutup, atau lapisan kabupaten dimuat ulang. Logika gaya ada di fungsi murni
   `web/src/lib/gaya-region.ts`; Label Region adalah komponen React presentasional
   `web/src/components/LabelRegion.tsx`, bukan tooltip bawaan Leaflet.
 - **Klik/tap Region & pemusatan peta**: setiap klik/tap polygon Region menggerakkan peta dengan

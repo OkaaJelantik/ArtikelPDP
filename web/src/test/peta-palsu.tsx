@@ -38,6 +38,7 @@ export function buatPetaPalsu(
     tampilan = 'lebar',
     panelTerbuka,
     jumlahArtikelArea,
+    jumlahArtikelPerRegion,
     onPilihRegion,
     onHapusArea,
     onBukaPanel,
@@ -53,6 +54,7 @@ export function buatPetaPalsu(
             type="button"
             aria-label={`Region ${r.nama}`}
             aria-pressed={tampilkanHighlight && area === r.kode}
+            data-jumlah-artikel={jumlahArtikelPerRegion[r.kode] ?? 0}
             onClick={() => onPilihRegion(r)}
           >
             {r.nama}

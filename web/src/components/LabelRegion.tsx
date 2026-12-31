@@ -7,18 +7,19 @@ export interface PosisiLabelRegion {
 
 export interface LabelRegionProps {
   nama: string
-  kecamatan: string
-  kabupaten: string
+  /** Jumlah Artikel yang cocok dengan filter aktif (kategori + pencarian, tanpa Area). */
+  jumlahArtikel: number
   posisi: PosisiLabelRegion
 }
 
 /**
  * Label Region presentasional yang mengikuti kursor di atas peta: nama Region
- * sebagai baris utama, kecamatan dan kabupaten sebagai baris sekunder. Dirender
- * PetaBali sebagai overlay React (bukan tooltip Leaflet) dan tidak menangkap
- * pointer agar hover polygon di bawahnya tetap berjalan.
+ * sebagai baris utama, jumlah Artikel yang cocok dengan filter aktif sebagai
+ * baris sekunder. Dirender PetaBali sebagai overlay React (bukan tooltip
+ * Leaflet) dan tidak menangkap pointer agar hover polygon di bawahnya tetap
+ * berjalan.
  */
-export function LabelRegion({ nama, kecamatan, kabupaten, posisi }: LabelRegionProps) {
+export function LabelRegion({ nama, jumlahArtikel, posisi }: LabelRegionProps) {
   return (
     <div
       role="tooltip"
@@ -26,9 +27,7 @@ export function LabelRegion({ nama, kecamatan, kabupaten, posisi }: LabelRegionP
       style={{ left: posisi.x, top: posisi.y }}
     >
       <p className="font-serif text-sm leading-tight font-semibold text-basalt">{nama}</p>
-      <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
-        {kecamatan}, {kabupaten}
-      </p>
+      <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">{jumlahArtikel} Artikel</p>
     </div>
   )
 }

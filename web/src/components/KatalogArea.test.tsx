@@ -30,6 +30,48 @@ const judulKartu = () =>
 
 const PetaPalsu = buatPetaPalsu()
 
+describe('Katalog: jumlah Artikel per Region untuk Label Region', () => {
+  beforeEach(() => {
+    pasangFetchBatas()
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const jumlahRegion = (nama: string) =>
+    screen.getByRole('button', { name: `Region ${nama}` }).getAttribute('data-jumlah-artikel')
+
+  it('meneruskan jumlah Artikel per Region sesuai filter kategori/pencarian tanpa terpengaruh Area aktif', async () => {
+    const user = userEvent.setup()
+    const url = buatAdapterUrl()
+    render(<Katalog data={dataArea} adapterPeta={PetaPalsu} adapterUrl={url.adapter} />)
+
+    expect(jumlahRegion('Bedulu')).toBe('2')
+    expect(jumlahRegion('Mas')).toBe('1')
+
+    // Area aktif tidak memengaruhi angka preview Region mana pun.
+    await user.click(screen.getByRole('button', { name: 'Region Bedulu' }))
+    expect(jumlahRegion('Bedulu')).toBe('2')
+    expect(jumlahRegion('Mas')).toBe('1')
+
+    // Filter kategori memengaruhi angka; Area tetap diabaikan.
+    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    expect(jumlahRegion('Bedulu')).toBe('1')
+    expect(jumlahRegion('Mas')).toBe('1')
+
+    // Pencarian ikut memengaruhi; Region tanpa Artikel cocok menjadi 0.
+    const cari = screen.getByRole('searchbox', { name: 'Cari Artikel' })
+    await user.type(cari, 'tradisi')
+    expect(jumlahRegion('Bedulu')).toBe('0')
+    expect(jumlahRegion('Mas')).toBe('0')
+
+    // Tanpa filter kategori, pencarian saja menghasilkan hitungan per Region.
+    await user.click(screen.getByRole('button', { name: 'Pura' }))
+    expect(jumlahRegion('Bedulu')).toBe('1')
+    expect(jumlahRegion('Mas')).toBe('0')
+  })
+})
+
 describe('Katalog: seleksi Region menjadi Area', () => {
   beforeEach(() => {
     pasangFetchBatas()

@@ -53,6 +53,26 @@ export function filterArtikel(artikel: readonly Artikel[], filter: FilterArtikel
   })
 }
 
+/**
+ * Jumlah Artikel per Region sesuai filter kategori dan pencarian. Area aktif
+ * sengaja diabaikan agar Label Region bisa menampilkan calon jumlah Artikel
+ * untuk Region yang sedang di-hover. Artikel tanpa Region dilewati; Region yang
+ * tidak punya Artikel cocok tidak masuk ke map.
+ */
+export function hitungArtikelPerRegion(
+  artikel: readonly Artikel[],
+  filter: FilterArtikel,
+): Record<string, number> {
+  const cocok = filterArtikel(artikel, { kategori: filter.kategori, q: filter.q })
+  const jumlah: Record<string, number> = {}
+  for (const a of cocok) {
+    const kode = a.region?.kode
+    if (!kode) continue
+    jumlah[kode] = (jumlah[kode] ?? 0) + 1
+  }
+  return jumlah
+}
+
 export const LABEL_SORT: Record<SortArtikel, string> = {
   terbaru: 'Terbaru',
   terlama: 'Terlama',

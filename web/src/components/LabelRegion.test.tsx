@@ -3,33 +3,31 @@ import { render, screen } from '@testing-library/react'
 import { LabelRegion } from '@/components/LabelRegion'
 
 describe('LabelRegion', () => {
-  it('menampilkan nama Region sebagai baris utama serta kecamatan, kabupaten sebagai baris sekunder', () => {
+  it('menampilkan nama Region sebagai baris utama serta jumlah Artikel sebagai baris sekunder', () => {
     render(
-      <LabelRegion
-        nama="Bedulu"
-        kecamatan="Blahbatuh"
-        kabupaten="Kabupaten Gianyar"
-        posisi={{ x: 120, y: 48 }}
-      />,
+      <LabelRegion nama="Bedulu" jumlahArtikel={2} posisi={{ x: 120, y: 48 }} />,
     )
 
     const label = screen.getByRole('tooltip')
     expect(label).toHaveTextContent('Bedulu')
-    expect(label).toHaveTextContent('Blahbatuh, Kabupaten Gianyar')
+    expect(label).toHaveTextContent('2 Artikel')
 
     const [utama, sekunder] = Array.from(label.querySelectorAll('p'))
     expect(utama).toHaveTextContent(/^Bedulu$/)
-    expect(sekunder).toHaveTextContent(/^Blahbatuh, Kabupaten Gianyar$/)
+    expect(sekunder).toHaveTextContent(/^2 Artikel$/)
+  })
+
+  it('menampilkan 0 Artikel untuk Region tanpa Artikel yang cocok', () => {
+    render(<LabelRegion nama="Bedulu" jumlahArtikel={0} posisi={{ x: 10, y: 20 }} />)
+
+    const [utama, sekunder] = Array.from(screen.getByRole('tooltip').querySelectorAll('p'))
+    expect(utama).toHaveTextContent(/^Bedulu$/)
+    expect(sekunder).toHaveTextContent(/^0 Artikel$/)
   })
 
   it('diposisikan sesuai koordinat tampilan relatif wadah peta tanpa menghalangi pointer', () => {
     render(
-      <LabelRegion
-        nama="Gilimanuk"
-        kecamatan="Melaya"
-        kabupaten="Kabupaten Jembrana"
-        posisi={{ x: 240, y: 96 }}
-      />,
+      <LabelRegion nama="Gilimanuk" jumlahArtikel={3} posisi={{ x: 240, y: 96 }} />,
     )
 
     const label = screen.getByRole('tooltip')
@@ -41,23 +39,11 @@ describe('LabelRegion', () => {
 
   it('mengikuti perubahan posisi kursor saat dirender ulang', () => {
     const { rerender } = render(
-      <LabelRegion
-        nama="Bedulu"
-        kecamatan="Blahbatuh"
-        kabupaten="Kabupaten Gianyar"
-        posisi={{ x: 10, y: 20 }}
-      />,
+      <LabelRegion nama="Bedulu" jumlahArtikel={2} posisi={{ x: 10, y: 20 }} />,
     )
     expect(screen.getByRole('tooltip')).toHaveStyle({ left: '10px', top: '20px' })
 
-    rerender(
-      <LabelRegion
-        nama="Bedulu"
-        kecamatan="Blahbatuh"
-        kabupaten="Kabupaten Gianyar"
-        posisi={{ x: 180, y: 130 }}
-      />,
-    )
+    rerender(<LabelRegion nama="Bedulu" jumlahArtikel={2} posisi={{ x: 180, y: 130 }} />)
     expect(screen.getByRole('tooltip')).toHaveStyle({ left: '180px', top: '130px' })
   })
 })
