@@ -111,7 +111,7 @@ export function Katalog({
     return adapter.langgan(() => setState(parseStateUrl(adapter.baca())))
   }, [adapter])
 
-  // Ukur bagian bawah baris chip dan tumpukan kontrol peta agar Panel Info
+  // Ukur bagian bawah baris chip dan kontrol peta agar Panel Info
   // mengambang selalu dimulai di bawahnya, termasuk saat chip membungkus.
   useEffect(() => {
     if (sempit || !panelInfoTerbuka) return
@@ -438,7 +438,7 @@ export function Katalog({
               style={{ top: topPanelInfo }}
               className="pointer-events-none absolute right-3 bottom-3 z-[550] flex max-w-[calc(100%-1.5rem)] items-start justify-end"
             >
-              <div className="pointer-events-auto flex max-h-full min-h-0">
+              <div className="pointer-events-auto flex h-full min-h-0">
                 {panelInfo('mengambang')}
               </div>
             </div>

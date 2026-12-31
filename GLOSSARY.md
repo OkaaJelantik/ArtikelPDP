@@ -53,7 +53,7 @@ Mode tampilan peta yang mewarnai setiap Region menurut jumlah Artikel yang cocok
 _Avoid_: Heatmap, choropleth, peta panas
 
 **Panel Info**:
-Panel mengambang di kanan peta berisi dua kartu floating terpisah dengan jarak, Recent dan Statistik, yang isinya mengikuti filter kategori + pencarian + Area aktif. Panel bisa dibuka/ditutup lewat ikon di pojok kanan atas peta dan diciutkan lewat tombol chevron di kartu Recent; di layar sempit panel tampil sebagai bottom sheet berisi kedua kartu terpisah.
+Panel mengambang di kanan peta berisi dua kartu mengambang terpisah dengan jarak, Recent dan Statistik, yang isinya mengikuti filter kategori + pencarian + Area aktif. Panel bisa dibuka/ditutup lewat ikon di pojok kanan atas peta dan diciutkan lewat tombol chevron di kartu Recent; di layar sempit panel tampil sebagai bottom sheet berisi kedua kartu terpisah.
 _Avoid_: Sidebar, statistik panel
 
 **Recent**:

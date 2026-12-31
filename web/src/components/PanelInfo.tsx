@@ -82,7 +82,6 @@ export function PanelInfo({
       ) : null}
 
       <div
-        data-slot="panel-info-kartu"
         className={cn(
           'flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain',
           dalamLembar ? 'flex-1 px-3 pb-3' : '',
